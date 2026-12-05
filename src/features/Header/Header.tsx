@@ -12,7 +12,7 @@ export const Header = () => {
       <a className={buttonVariants({ variant: 'secondary'})} href="#">Melodify</a>
 
       <InputGroup className="max-w-[500px]">
-        <InputGroupInput placeholder="Search..." />
+        <InputGroupInput placeholder="Поиск..." />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
