@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/src/shared/ui/kit/button"
 
 export default function Page() {
   return (
