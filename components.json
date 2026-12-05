@@ -15,7 +15,7 @@
   "aliases": {
     "components": "@/shared/ui",
     "utils": "@/shared/lib",
-    "ui": "@/shared/ui/kit",
+    "ui": "@/src/shared/ui/kit",
     "lib": "@/shared/lib",
     "hooks": "@/shared/lib"
   },
