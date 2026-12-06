@@ -1,30 +1,21 @@
 'use client'
 
 import { Track } from '@/src/shared/api/tracks'
-import { useRef } from 'react'
 import Image from 'next/image'
-
-export const TrackCard = ({ track }: { track: Track}) => {
-  const audioRef = useRef<HTMLAudioElement>(null)
-
-  const handlePlayback = () => {
-    const audio = audioRef.current
-
-    if (!audio) return
-
-    if (audio.paused) {
-      audio.play().catch((error) => console.error('Playback failed:', error))
-    } else {
-      audio.pause()
-    }
-  }
+import { cn } from '@/src/shared/lib/utils'
 
 
+type TrackCardProps = {
+  className?: string
+  track: Track
+  onTrackCardClick: () => void
+}
+
+export const TrackCard = ({ className, track, onTrackCardClick }: TrackCardProps) => {
   return (
     <div
-      className="w-50 flex flex-col items-center p-3 h-full gap-2 rounded-md hover:bg-gray-500"
-      onClick={handlePlayback}
-      key={track.id}>
+      className={cn("w-50 flex flex-col items-center p-3 h-full gap-2 rounded-md hover:bg-gray-500", className)} onClick={onTrackCardClick}
+    >
       <Image
         className="rounded-md w-40 h-40 object-cover"
         src={track.image}
@@ -36,7 +27,6 @@ export const TrackCard = ({ track }: { track: Track}) => {
         <h2>{track.title}</h2>
         <h3>{track.author}</h3>
       </div>
-      <audio ref={audioRef} src={track.audio} preload="none" />
     </div>
   )
 }
