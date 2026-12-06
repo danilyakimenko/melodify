@@ -1,0 +1,11 @@
+import { tracksSchema } from '@/src/shared/api/tracks'
+
+export const getTracks = async () => {
+  const response = await fetch("http://localhost:3001/tracks")
+
+  if (!response.ok) {
+    throw new Error("Не удалось загрузить треки!")
+  }
+
+  return tracksSchema.parse(await response.json())
+}

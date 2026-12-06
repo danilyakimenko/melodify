@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "tracks": [
+    {
+      "id": "1",
+      "title": "Midnight Drive",
+      "author": "Neon Waves",
+      "image": "/images/1.jpg",
+      "audio": "/audio/1.mp3"
+    },
+    {
+      "id": "2",
+      "title": "Sunset Boulevard",
+      "author": "The Velvet Keys",
+      "image": "/images/2.jpg",
+      "audio": "/audio/2.mp3"
+    },
+    {
+      "id": "3",
+      "title": "Echoes of Tomorrow",
+      "author": "Luna Ray",
+      "image": "/images/3.jpg",
+      "audio": "/audio/3.mp3"
+    },
+    {
+      "id": "4",
+      "title": "Crystal Rain",
+      "author": "Aurora Skies",
+      "image": "/images/4.jpg",
+      "audio": "/audio/4.mp3"
+    },
+    {
+      "id": "5",
+      "title": "Electric Dreams",
+      "author": "Pulse Machine",
+      "image": "/images/5.jpg",
+      "audio": "/audio/5.mp3"
+    }
+  ]
+}
