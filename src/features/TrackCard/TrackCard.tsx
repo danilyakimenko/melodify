@@ -13,7 +13,7 @@ export const TrackCard = ({ track }: { track: Track}) => {
     if (!audio) return
 
     if (audio.paused) {
-      audio.play()
+      audio.play().catch((error) => console.error('Playback failed:', error))
     } else {
       audio.pause()
     }
