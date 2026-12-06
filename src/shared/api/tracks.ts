@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const trackSchema = z.object({
+export const trackSchema = z.object({
   id: z.string(),
   title: z.string(),
   author: z.string(),
@@ -9,3 +9,6 @@ const trackSchema = z.object({
 })
 
 export const tracksSchema = z.array(trackSchema)
+
+export type Track = z.infer<typeof trackSchema>
+export type Tracks = z.infer<typeof tracksSchema>

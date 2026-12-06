@@ -1,6 +1,6 @@
-import { tracksSchema } from '@/src/shared/api/tracks'
+import { Tracks, tracksSchema } from '@/src/shared/api/tracks'
 
-export const getTracks = async () => {
+export const getTracks = async (): Promise<Tracks> => {
   const response = await fetch("http://localhost:3001/tracks")
 
   if (!response.ok) {
