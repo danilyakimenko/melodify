@@ -135,7 +135,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
         {/* 3. Нижняя панель (Now Playing Bar) */}
         <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-7xl">
-          <div className="flex h-20 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/60 px-4 shadow-2xl backdrop-blur-2xl md:px-6">
+          <div className="flex h-21 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/60 px-4 shadow-2xl backdrop-blur-2xl md:px-6">
 
             {/* Левая часть: Инфо о треке */}
             <div className="flex w-[30%] min-w-[180px] items-center gap-4">
@@ -163,11 +163,12 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
             </div>
 
             {/* Центральная часть: Плеер */}
-            <div className="flex max-w-2xl flex-1 flex-col items-center justify-center gap-2">
+            <div className="flex max-w-2xl flex-1 flex-col items-center justify-center gap-2 pt-1">
               <button
                 onClick={() => currentTrack && handlePlayback(currentTrack)}
                 disabled={!currentTrack}
-                className="group flex h-12 w-12 items-center justify-center rounded-full bg-white text-black shadow-lg transition-all hover:scale-105 hover:bg-fuchsia-400 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-white"
+                className="group flex h-10 w-10 items-center justify-center rounded-full bg-white
+                 text-black shadow-lg transition-all hover:scale-105 hover:bg-fuchsia-400 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-white"
               >
                 {isPlaying ? (
                   <Pause size={22} fill="currentColor" className="text-black" />
