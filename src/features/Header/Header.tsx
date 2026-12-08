@@ -47,7 +47,6 @@ export const Header = () => {
             Регистрация
           </Button>
         </div>
-
       </div>
     </header>
   )

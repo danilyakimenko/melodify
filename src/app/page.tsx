@@ -1,7 +1,6 @@
 import { getTracks } from '@/src/shared/api/getTracks'
 import { TracksPlayer } from '@/src/features/TracksPlayer'
 
-
 export default async function Page() {
  const tracks = await getTracks()
 

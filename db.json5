@@ -35,6 +35,43 @@
       "author": "Yōsei Teikoku",
       "image": "/images/Filament.jpg",
       "audio": "/audio/Filament.mp3"
-    }
+    },
+
+    {
+      "id": "6",
+      "title": "Sweet Dreams",
+      "author": "Kensuke Ushio",
+      "image": "/images/Sweet_Dreams.jpg",
+      "audio": "/audio/Sweet_Dreams.mp3"
+    },
+    {
+      "id": "7",
+      "title": "Yofukashi No Uta",
+      "author": "Creepy Nuts",
+      "image": "/images/Yofukashi_No_Uta.jpg",
+      "audio": "/audio/Yofukashi_No_Uta.mp3"
+    },
+    {
+      "id": "8",
+      "title": "Welcome To Chaos",
+      "author": "(K)NoW_NAME",
+      "image": "/images/Welcome_To_Chaos.jpg",
+      "audio": "/audio/Welcome_To_Chaos.mp3"
+    },
+    {
+      "id": "9",
+      "title": "Higurashi When They Cry",
+      "author": "Eiko Shimamiya",
+      "image": "/images/Higurashi_When_They_Cry.jpg",
+      "audio": "/audio/Higurashi_When_They_Cry.mp3"
+    },
+    {
+      "id": "10",
+      "title": "Filament",
+      "author": "Yōsei Teikoku",
+      "image": "/images/Filament.jpg",
+      "audio": "/audio/Filament.mp3"
+    },
+
   ]
 }

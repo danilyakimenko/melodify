@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Track } from '@/src/shared/api/tracks'
-import { TrackCard } from '@/src/features/TrackCard/TrackCard'
+import { TrackCard } from '@/src/features/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
 import { Volume2 } from 'lucide-react'
 import Image from 'next/image'
@@ -21,6 +21,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
   useEffect(() => {
     const audio = audioRef.current
+
     if (!audio) return
 
     audio.volume = volume
@@ -51,6 +52,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
   const handlePlayback = useCallback((track: Track) => {
     const audio = audioRef.current
+
     if (!audio) return
 
     if (currentTrack?.id === track.id) {
@@ -114,11 +116,9 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
       <div className="fixed inset-0 z-0 pointer-events-none">
         {currentTrack ? (
           <div
-            className="absolute inset-0 opacity-40 blur-[120px] transition-all duration-1000 ease-in-out scale-110"
+            className="absolute inset-0 opacity-40 blur-[120px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
             style={{
               backgroundImage: `url(${currentTrack.image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
             }}
           />
         ) : (
@@ -221,7 +221,6 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                 color="white"
               />
             </div>
-
           </div>
         </div>
       </div>
