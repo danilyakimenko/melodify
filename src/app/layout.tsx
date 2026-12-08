@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/src/shared/ui/ThemeProvider"
 import { cn } from "@/src/shared/lib/utils";
 import { Header } from '@/src/features/Header/Header'
+import React from 'react'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 

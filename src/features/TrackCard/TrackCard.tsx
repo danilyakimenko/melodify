@@ -27,11 +27,11 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         // Активное состояние (когда трек играет)
         isActive && "border-fuchsia-500/30 bg-gradient-to-b from-fuchsia-500/20 to-violet-600/10 shadow-[0_0_20px_rgba(232,121,249,0.15)]"
       )}
-      onClick={() => onPlay(track)}
+
     >
       {/* Обложка и оверлей */}
       <div
-        className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl"
+        className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl" onClick={() => onPlay(track)}
       >
         <Image
           className="object-cover transition-transform duration-500 group-hover:scale-110"
