@@ -4,8 +4,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Track } from '@/src/shared/api/tracks'
 import { TrackCard } from '@/src/features/TrackCard/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
-import { Pause, Play, Volume2 } from 'lucide-react'
+import { Volume2 } from 'lucide-react'
 import Image from 'next/image'
+import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
+import { PlayButton } from '@/src/shared/ui/PlayButton'
+import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
 
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -14,6 +17,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.7)
+  const [previousVolume, setPreviousVolume] = useState(0.7)
 
   useEffect(() => {
     const audio = audioRef.current
@@ -79,6 +83,24 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     setVolume(newVolume)
     if (audioRef.current) {
       audioRef.current.volume = newVolume
+    }
+  }
+
+  const toggleMute = () => {
+    if (volume > 0) {
+      setPreviousVolume(volume)
+      setVolume(0)
+
+      if (audioRef.current) {
+        audioRef.current.volume = 0
+      }
+    } else {
+        const newVolume = previousVolume > 0 ? previousVolume : 0.5
+        setVolume(newVolume)
+
+        if (audioRef.current) {
+          audioRef.current.volume = newVolume
+        }
     }
   }
 
@@ -164,45 +186,18 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
             {/* Центральная часть: Плеер */}
             <div className="flex max-w-2xl flex-1 flex-col items-center justify-center gap-2 pt-1">
-              <button
-                onClick={() => currentTrack && handlePlayback(currentTrack)}
-                disabled={!currentTrack}
-                className="group flex h-10 w-10 items-center justify-center rounded-full bg-white
-                 text-black shadow-lg transition-all hover:scale-105 hover:bg-fuchsia-400 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-white"
-              >
-                {isPlaying ? (
-                  <Pause size={22} fill="currentColor" className="text-black" />
-                ) : (
-                  <Play size={22} fill="currentColor" className="ml-[2px] text-black" />
-                )}
-              </button>
+              <PlayButton isPlaying={isPlaying} onClick={() => currentTrack && handlePlayback(currentTrack)} disabled={!currentTrack} />
 
               <div className="flex w-full items-center gap-3">
                 <span className="w-10 text-right text-[11px] font-medium tabular-nums text-white/50">{formatTime(currentTime)}</span>
 
-                <div className="group relative flex h-4 flex-1 items-center">
-                  <div className="absolute h-1.5 w-full rounded-full bg-white/10" />
-                  <div
-                    className="absolute h-1.5 rounded-full bg-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.5)] transition-all group-hover:bg-fuchsia-300"
-                    style={{ width: `${progress}%` }}
-                  />
-                  <input
-                    type="range"
-                    min={0}
-                    max={duration || 0}
-                    step={0.1}
-                    value={currentTime}
-                    onChange={handleSeek}
-                    disabled={!currentTrack}
-                    className="absolute h-4 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-default
-                    [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none
-                    [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
-                    [&::-webkit-slider-thumb]:opacity-0 group-hover:[&::-webkit-slider-thumb]:opacity-100
-                    [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:rounded-full
-                    [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white
-                    [&::-moz-range-thumb]:opacity-0 group-hover:[&::-moz-range-thumb]:opacity-100"
-                  />
-                </div>
+                <PlayerSlider
+                  value={currentTime}
+                  max={duration || 0}
+                  onChange={handleSeek}
+                  disabled={!currentTrack}
+                  color="fuchsia"
+                />
 
                 <span className="w-10 text-left text-[11px] font-medium tabular-nums text-white/50">{formatTime(duration)}</span>
               </div>
@@ -210,31 +205,21 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
             {/* Правая часть: Громкость */}
             <div className="flex w-[30%] min-w-[120px] items-center justify-end gap-3 text-white/60">
-              <Volume2 size={20} className="hover:text-white transition-colors" />
+              <button
+                className="hover:text-white transition-colors focus:outline-none"
+                onClick={toggleMute}
+                title={volume === 0 ? 'Включить звук' : 'Выключить звук'}
+              >
+                <VolumeIcon volume={volume} size={20} />
+              </button>
 
-              <div className="group relative flex h-4 w-24 items-center">
-                <div className="absolute h-1.5 w-full rounded-full bg-white/10" />
-                <div
-                  className="absolute h-1.5 rounded-full bg-white transition-all group-hover:bg-fuchsia-400"
-                  style={{ width: `${volume * 100}%` }}
-                />
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={volume}
-                  onChange={handleVolume}
-                  aria-label="Громкость"
-                  className="absolute h-4 w-full cursor-pointer appearance-none bg-transparent
-                  [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none
-                  [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
-                  [&::-webkit-slider-thumb]:opacity-0 group-hover:[&::-webkit-slider-thumb]:opacity-100
-                  [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:rounded-full
-                  [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white
-                  [&::-moz-range-thumb]:opacity-0 group-hover:[&::-moz-range-thumb]:opacity-100"
-                />
-              </div>
+              <PlayerSlider
+                value={volume}
+                max={1}
+                onChange={handleVolume}
+                className="w-24 flex-none"
+                color="white"
+              />
             </div>
 
           </div>
