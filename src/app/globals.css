@@ -130,3 +130,35 @@
     @apply font-sans;
     }
 }
+
+/* Анимации для переливающегося фона */
+@keyframes float-blob-1 {
+    0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+    33% { transform: translate(30%, 20%) scale(1.2) rotate(30deg); }
+    66% { transform: translate(-15%, 30%) scale(0.9) rotate(-20deg); }
+}
+
+@keyframes float-blob-2 {
+    0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+    33% { transform: translate(-20%, 30%) scale(0.9) rotate(-30deg); }
+    66% { transform: translate(20%, -30%) scale(1.3) rotate(20deg); }
+}
+
+@keyframes float-blob-3 {
+    0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+    33% { transform: translate(20%, -40%) scale(1.1) rotate(45deg); }
+    66% { transform: translate(-30%, 20%) scale(1.2) rotate(-45deg); }
+}
+
+/* Классы для применения анимаций */
+.animate-blob-1 {
+    animation: float-blob-1 20s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+    animation: float-blob-2 25s ease-in-out infinite;
+}
+
+.animate-blob-3 {
+    animation: float-blob-3 30s ease-in-out infinite;
+}

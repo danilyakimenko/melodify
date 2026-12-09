@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
+import { useSession } from 'next-auth/react'
 
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -18,6 +19,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.7)
   const [previousVolume, setPreviousVolume] = useState(0.7)
+
 
   useEffect(() => {
     const audio = audioRef.current

@@ -3,6 +3,8 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { Music2, Mail, Lock, ArrowRight } from 'lucide-react'
+import { signIn } from 'next-auth/react'
+import { FaGithub } from 'react-icons/fa'
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
@@ -101,6 +103,15 @@ export default function LoginPage() {
             <span className="text-xs text-white/40">или</span>
             <div className="h-px flex-1 bg-white/10" />
           </div>
+
+          <button
+            type="button"
+            onClick={() => signIn('github', { callbackUrl: '/' })}
+            className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
+          >
+            <FaGithub size={20} />
+            GitHub
+          </button>
 
           {/* Ссылка на регистрацию */}
           <p className="text-center text-sm text-white/60">

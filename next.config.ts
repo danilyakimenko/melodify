@@ -1,5 +1,16 @@
 import type { NextConfig } from "next"
 
-const nextConfig: NextConfig = {}
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        port: '',
+        pathname: '/**', // Разрешаем любые пути на этом домене
+      },
+    ],
+  },
+}
 
 export default nextConfig

@@ -1,14 +1,15 @@
 import { getTracks } from '@/src/shared/api/getTracks'
 import { TracksPlayer } from '@/src/features/TracksPlayer'
+import { UnauthorizedPrompt } from '@/src/shared/ui/UnauthorizedPrompt'
+import { getServerSession } from 'next-auth'
 
 export default async function Page() {
- const tracks = await getTracks()
+  const tracks = await getTracks()
+  const session = await getServerSession()
 
   return (
-    <main className="pt-5 bg-gray-700 min-h-screen">
-      <div className="container mx-auto">
-          <TracksPlayer tracks={tracks} />
-      </div>
+    <main className="min-h-screen bg-[#0a0a0a]">
+      {session ? <TracksPlayer tracks={tracks} /> : <UnauthorizedPrompt />}
     </main>
   )
 }

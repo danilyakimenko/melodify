@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { Inter } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/src/shared/ui/ThemeProvider"
+
 import { cn } from "@/src/shared/lib/utils";
 import { Header } from '@/src/features/Header'
 import React from 'react'
+import { Providers } from '@/src/app/Providers'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -26,10 +27,10 @@ export default function RootLayout({
       className={cn("antialiased", "font-sans", inter.variable)}
     >
       <body className="bg-[#0a0a0a] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-fuchsia-900/20 via-[#0a0a0a] to-[#0a0a0a] text-white">
-        <ThemeProvider>
+        <Providers>
           <Header />
-            {children}
-        </ThemeProvider>
+          {children}
+        </Providers>
       </body>
     </html>
   )
