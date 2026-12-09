@@ -59,7 +59,7 @@ export const Header = () => {
               <Button
                 variant="ghost"
                 className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
-                onClick={() => signIn("github", call)}
+                onClick={() => signIn("github",)}
               >
                 Войти
               </Button>
