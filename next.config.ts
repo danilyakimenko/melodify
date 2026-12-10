@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**', // Разрешаем любые пути на этом домене
       },
+      {
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+        port: '',
+        pathname: '/**', // Разрешаем любые пути на этом домене
+      },
     ],
   },
 }

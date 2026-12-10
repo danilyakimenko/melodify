@@ -1,8 +1,13 @@
-import Image from 'next/image'
+'use client'
 
-import { Settings, LogOut, Play, MoreHorizontal, Clock, Heart, ListMusic, Star } from 'lucide-react'
+import Image from 'next/image'
+import { Settings, LogOut, Play, MoreHorizontal, Clock, ListMusic, Star, Disc3, Hash } from 'lucide-react'
+import { signOut, useSession } from 'next-auth/react'
 
 export default function ProfilePage() {
+  const { data: session } = useSession()
+  console.log(session)
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 
@@ -25,20 +30,27 @@ export default function ProfilePage() {
             {/* Аватар */}
             <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border-4 border-[#0a0a0a] shadow-2xl">
               <Image
-                src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop"
+                src={session?.user.image || '/images/Default_Avatar.png'}
                 alt="Аватар пользователя"
                 fill
                 className="object-cover"
               />
-              {/* Статус онлайн */}
-              <div className="absolute bottom-1 right-1 h-5 w-5 rounded-full border-4 border-[#181818] bg-green-500" />
             </div>
 
             {/* Инфо */}
             <div className="flex flex-col items-center md:items-start">
               <span className="text-xs font-medium uppercase tracking-wider text-fuchsia-400">Слушатель</span>
-              <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">Алексей</h1>
-              <p className="mt-2 text-sm text-white/50">@alexey_music • Присоединился в 2024</p>
+              <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">{session?.user.name}</h1>
+
+              {/* Строка с ID, ником и датой */}
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-sm text-white/50">
+                <span className="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-xs">
+                  <Hash size={12} className="text-fuchsia-400" />
+                  ID: {session?.user.id}
+                </span>
+                <span className="hidden sm:inline">•</span>
+                <span>Присоединился в 2024</span>
+              </div>
             </div>
           </div>
 
@@ -48,7 +60,10 @@ export default function ProfilePage() {
               <Settings size={16} />
               Настройки
             </button>
-            <button className="flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-transparent px-4 text-sm font-semibold text-red-400 transition-all hover:border-red-500/30 hover:bg-red-500/10">
+            <button
+              className="flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-transparent px-4 text-sm font-semibold text-red-400 transition-all hover:border-red-500/30 hover:bg-red-500/10"
+              onClick={() => signOut({ callbackUrl: '/'})}
+            >
               <LogOut size={16} />
               Выйти
             </button>
@@ -68,9 +83,9 @@ export default function ProfilePage() {
             <span className="text-xs text-white/50">Плейлистов</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-            <Heart size={20} className="mb-2 text-blue-400" />
-            <span className="text-2xl font-bold">342</span>
-            <span className="text-xs text-white/50">Лайков</span>
+            <Disc3 size={20} className="mb-2 text-blue-400" />
+            <span className="text-2xl font-bold">1 248</span>
+            <span className="text-xs text-white/50">Треков в медиатеке</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Star size={20} className="mb-2 text-yellow-400" />
