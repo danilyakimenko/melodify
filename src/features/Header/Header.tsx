@@ -10,8 +10,6 @@ import { SearchIcon } from 'lucide-react'
 import { signOut, useSession } from 'next-auth/react'
 import Link from 'next/link'
 
-
-
 export const Header = () => {
   const { data: session } = useSession()
 
