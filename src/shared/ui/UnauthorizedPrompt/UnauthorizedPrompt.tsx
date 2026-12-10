@@ -39,14 +39,14 @@ export const UnauthorizedPrompt = () => {
 
           <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
-              href="/register"
+              href="/auth/register"
               className="group flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-black shadow-lg transition-all hover:scale-105 hover:bg-fuchsia-400"
             >
               Создать аккаунт
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/login"
+              href="/auth/login"
               className="flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"
             >
               Войти

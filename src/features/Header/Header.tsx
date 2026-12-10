@@ -7,7 +7,8 @@ import {
   InputGroupInput,
 } from "@/src/shared/ui/kit/InputGroup"
 import { SearchIcon } from 'lucide-react'
-import { signIn, signOut, useSession } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
+import Link from 'next/link'
 
 
 
@@ -20,7 +21,7 @@ export const Header = () => {
 
         {/* Логотип с градиентом */}
         <a
-          href="#"
+          href="/"
           className={buttonVariants({
             variant: 'ghost',
             className: "text-xl font-black tracking-tighter bg-gradient-to-r from-fuchsia-400 to-violet-500 bg-clip-text text-transparent hover:bg-white/10 transition-colors"
@@ -58,13 +59,14 @@ export const Header = () => {
           : (<>
               <Button
                 variant="ghost"
+                render={<Link href="/auth/login"></Link>}
                 className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
-                onClick={() => signIn("github",)}
               >
                 Войти
               </Button>
               <Button
                 className="rounded-full bg-white text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all  hover:bg-fuchsia-400 hover:shadow-[0_0_20px_rgba(232,121,249,0.4)] hover:text-white"
+                render={<Link href="/auth/register"></Link>}
               >
                 Зарегистрироваться
               </Button></>)}
