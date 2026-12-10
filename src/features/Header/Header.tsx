@@ -12,6 +12,7 @@ import Link from 'next/link'
 
 export const Header = () => {
   const { data: session } = useSession()
+  const profileId = session?.user?.id
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -43,8 +44,10 @@ export const Header = () => {
         <div className="flex items-center gap-3">
           {session ? (<>
             <Button
-              variant="ghost"
               className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
+              variant="ghost"
+              nativeButton={false}
+              render={<Link href={`/profile/${profileId}`}></Link>}
             >
               Профиль
             </Button>
@@ -57,6 +60,7 @@ export const Header = () => {
           : (<>
               <Button
                 variant="ghost"
+                nativeButton={false}
                 render={<Link href="/auth/login"></Link>}
                 className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
               >
@@ -64,6 +68,7 @@ export const Header = () => {
               </Button>
               <Button
                 className="rounded-full bg-white text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all  hover:bg-fuchsia-400 hover:shadow-[0_0_20px_rgba(232,121,249,0.4)] hover:text-white"
+                nativeButton={false}
                 render={<Link href="/auth/register"></Link>}
               >
                 Зарегистрироваться

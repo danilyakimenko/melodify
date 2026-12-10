@@ -8,12 +8,28 @@ export const authOptions: AuthOptions = {
       clientSecret: process.env.GITHUB_SECRET || "",
       profile(profile) {
         return {
-          id: profile.id,
+          id: profile.id.toString(),
           name: profile.name || profile.login,
           email: profile.email,
           image: profile.avatar_url
         }
       }
     })
-  ]
+  ],
+  callbacks: {
+    async jwt({ token, user}) {
+      if (user) {
+        token.id = user.id
+      }
+      return token
+    },
+
+    async session({ session, token}) {
+      if (session.user) {
+        session.user.id = token.id as string
+      }
+
+      return session
+    }
+  }
 }
