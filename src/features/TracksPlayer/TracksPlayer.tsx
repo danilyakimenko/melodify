@@ -9,7 +9,13 @@ import Image from 'next/image'
 import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
-import { useSession } from 'next-auth/react'
+
+const randomTrack = (tracks: Track[], min: number = 0, max: number = tracks.length - 1) => {
+  min = Math.ceil(min)
+  max = Math.floor(max)
+
+  return tracks[Math.floor(Math.random() * (max - min + 1)) + min]
+}
 
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -20,13 +26,21 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [volume, setVolume] = useState(0.7)
   const [previousVolume, setPreviousVolume] = useState(0.7)
 
+  useEffect(() => {
+    const randomSong = randomTrack(tracks)
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    setCurrentTrack(randomSong)
+    audio.src = randomSong.audio
+
+  }, [])
 
   useEffect(() => {
     const audio = audioRef.current
 
     if (!audio) return
-
-    audio.volume = volume
 
     const onTimeUpdate = () => setCurrentTime(audio.currentTime)
     const onLoadedMetadata = () => setDuration(audio.duration)

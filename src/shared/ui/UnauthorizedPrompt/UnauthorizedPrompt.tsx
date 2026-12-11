@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Headphones, ArrowRight, Music, ListMusic, Sparkles, CheckCircle2 } from 'lucide-react'
+import { Headphones, ArrowRight, Music, ListMusic, Sparkles } from 'lucide-react'
 
 
 export const UnauthorizedPrompt = () => {
