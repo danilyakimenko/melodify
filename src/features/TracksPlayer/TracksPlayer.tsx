@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Track } from '@/src/shared/api/tracks'
 import { TrackCard } from '@/src/features/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
-import { Volume2 } from 'lucide-react'
+import { SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import Image from 'next/image'
 import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
@@ -17,6 +17,8 @@ const randomTrack = (tracks: Track[], min: number = 0, max: number = tracks.leng
   return tracks[Math.floor(Math.random() * (max - min + 1)) + min]
 }
 
+
+
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null)
@@ -25,6 +27,12 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.7)
   const [previousVolume, setPreviousVolume] = useState(0.7)
+
+
+  const nextTrack = () => {
+    setCurrentTrack(tracks[currentTrack.id  + 2])
+    console.log(currentTrack)
+  }
 
   useEffect(() => {
     const randomSong = randomTrack(tracks)
@@ -202,7 +210,30 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
             {/* Центральная часть: Плеер */}
             <div className="flex max-w-2xl flex-1 flex-col items-center justify-center gap-2 pt-1">
-              <PlayButton isPlaying={isPlaying} onClick={() => currentTrack && handlePlayback(currentTrack)} disabled={!currentTrack} />
+
+              {/* Блок управления (Prev, Play, Next) */}
+              <div className="flex items-center gap-6">
+                <button
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
+                  aria-label="Предыдущий трек"
+                >
+                  <SkipBack size={20} fill="currentColor" />
+                </button>
+
+                <PlayButton
+                  isPlaying={isPlaying}
+                  onClick={() => currentTrack && handlePlayback(currentTrack)}
+                  disabled={!currentTrack}
+                />
+
+                <button
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
+                  aria-label="Следующий трек"
+                  onClick={nextTrack}
+                >
+                  <SkipForward size={20} fill="currentColor" />
+                </button>
+              </div>
 
               <div className="flex w-full items-center gap-3">
                 <span className="w-10 text-right text-[11px] font-medium tabular-nums text-white/50">{formatTime(currentTime)}</span>
