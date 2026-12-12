@@ -46,7 +46,6 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     if (!audio || !currentTrack) return
 
     const currentTrackIndex =  tracks.findIndex((track: Track) => track.id === currentTrack?.id)
-
     let nextIndex
 
     if (direction === 'next') {
@@ -83,7 +82,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     const onPause = () => setIsPlaying(false)
     const onEnded = () => {
       if (isShuffle) {
-        playRandomTrack()
+        playRandomTrack(true)
       } else {
         playTrackByDirection("next")
       }
@@ -102,7 +101,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
       audio.removeEventListener('pause', onPause)
       audio.removeEventListener('ended', onEnded)
     }
-  }, [volume, currentTrack, isShuffle])
+  }, [volume, isShuffle])
 
   const handlePlayback = useCallback((track: Track) => {
     const audio = audioRef.current
@@ -269,7 +268,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
                   aria-label="Следующий трек"
-                  onClick={() => playTrackByDirection('next')}
+                  onClick={isShuffle ? () => playRandomTrack(true) : () => playTrackByDirection('next')}
                 >
                   <SkipForward size={20} fill="currentColor" />
                 </button>
