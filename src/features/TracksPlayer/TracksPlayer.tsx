@@ -10,13 +10,6 @@ import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
 
-const randomTrack = (tracks: Track[], min: number = 0, max: number = tracks.length - 1) => {
-  min = Math.ceil(min)
-  max = Math.floor(max)
-
-  return tracks[Math.floor(Math.random() * (max - min + 1)) + min]
-}
-
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null)
@@ -26,6 +19,26 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [volume, setVolume] = useState(0.1)
   const [previousVolume, setPreviousVolume] = useState(0.1)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
+
+  const playRandomTrack = (shouldPlay?: boolean) => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    const min = Math.ceil(0)
+    const max = Math.floor(tracks.length - 1)
+
+    const randomTrack = tracks[Math.floor(Math.random() * (max - min + 1)) + min]
+
+    audio.src = randomTrack.audio
+
+    if (shouldPlay) {
+      audio.play().catch(console.error)
+      setIsPlaying(true)
+    }
+
+    setCurrentTrack(randomTrack)
+  }
 
   const playTrackByDirection = (direction: 'next' | 'prev') => {
     const audio = audioRef.current
@@ -47,18 +60,14 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     audio.src = nextTrack.audio
     audio.play().catch(console.error)
     setIsPlaying(true)
-
   }
 
   useEffect(() => {
-    const randomSong = randomTrack(tracks)
     const audio = audioRef.current
 
     if (!audio) return
 
-    setCurrentTrack(randomSong)
-    audio.src = randomSong.audio
-
+    playRandomTrack(false)
   }, [])
 
   useEffect(() => {
@@ -73,14 +82,11 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     const onPlay = () => setIsPlaying(true)
     const onPause = () => setIsPlaying(false)
     const onEnded = () => {
-      // setCurrentTime(0)
-      // const trackIndex = getCurrentTrackIndex(tracks)
-      // const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
-      // const randomSong = randomTrack(tracks)
-      // setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
-      // audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
-      //
-      // audio.play()
+      if (isShuffle) {
+        playRandomTrack()
+      } else {
+        playTrackByDirection("next")
+      }
     }
 
     audio.addEventListener('timeupdate', onTimeUpdate)
