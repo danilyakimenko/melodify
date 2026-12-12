@@ -17,7 +17,10 @@ interface Props {
 }
 
 export const HeaderClient = ({ session, profileId, tracks }:Props) => {
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
+  const [inputValue, setInputValue] = useState<string>('')
+
+  const filteredTracks = tracks.filter(track => track.title.toLowerCase().includes(inputValue.toLowerCase()) || track.author.toLowerCase().includes(inputValue.toLowerCase()))
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -44,12 +47,13 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
               className="bg-transparent text-sm text-white placeholder:text-white/40 focus-visible:ring-0"
               onFocus={() => setIsSearchOpen(true)}
               onBlur={() => setIsSearchOpen(false)}
+              value={inputValue}
+              onChange={(event) => setInputValue(event.target.value)}
             />
             <InputGroupAddon className="text-white/40">
               <SearchIcon size={18} />
             </InputGroupAddon>
           </InputGroup>
-
           {/* ВЫПАДАЮЩИЙ СПИСОК */}
           {isSearchOpen && (
             <div
@@ -66,7 +70,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                   Результаты поиска
                 </div>
 
-                {tracks.map(({ id, image, title, author }) => (
+                {filteredTracks.map(({ id, image, title, author }) => (
                   <button
                     key={id}
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
