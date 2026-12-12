@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Track } from '@/src/shared/api/tracks'
 import { TrackCard } from '@/src/features/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
-import { SkipBack, SkipForward, Volume2 } from 'lucide-react'
+import { Repeat, Shuffle, SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import Image from 'next/image'
 import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
@@ -23,9 +23,9 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
-  const [volume, setVolume] = useState(0.7)
-  const [previousVolume, setPreviousVolume] = useState(0.7)
-
+  const [volume, setVolume] = useState(0.1)
+  const [previousVolume, setPreviousVolume] = useState(0.1)
+  const [isShuffle, setIsShuffle] = useState<boolean>(false)
 
   const previousTrack = () => {
     const audio = audioRef.current
@@ -69,13 +69,19 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
     if (!audio) return
 
+    audio.volume = volume
+
     const onTimeUpdate = () => setCurrentTime(audio.currentTime)
     const onLoadedMetadata = () => setDuration(audio.duration)
     const onPlay = () => setIsPlaying(true)
     const onPause = () => setIsPlaying(false)
     const onEnded = () => {
-      setIsPlaying(false)
       setCurrentTime(0)
+      const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+      const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
+      setCurrentTrack(tracks[nextTrackIndex])
+      audio.src = tracks[nextTrackIndex].audio
+      audio.play()
     }
 
     audio.addEventListener('timeupdate', onTimeUpdate)
@@ -91,7 +97,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
       audio.removeEventListener('pause', onPause)
       audio.removeEventListener('ended', onEnded)
     }
-  }, [volume])
+  }, [volume, currentTrack])
 
   const handlePlayback = useCallback((track: Track) => {
     const audio = audioRef.current
@@ -231,7 +237,16 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
             <div className="flex max-w-2xl flex-1 flex-col items-center justify-center gap-2 pt-1">
 
               {/* Блок управления (Prev, Play, Next) */}
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-3">
+                <button
+                  className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full
+                   text-white/50 transition-all hover:scale-105 hover:bg-white/10 hover:text-white active:scale-95"
+                  aria-label="Перемешать"
+                  onClick={() => setIsShuffle(!isShuffle)}
+                >
+                  <Shuffle className={isShuffle ? 'text-fuchsia-400' : ''} size={20} />
+                </button>
+
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
                   aria-label="Предыдущий трек"
@@ -252,6 +267,13 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                   onClick={nextTrack}
                 >
                   <SkipForward size={20} fill="currentColor" />
+                </button>
+
+                <button
+                  className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-white/50 transition-all hover:scale-105 hover:bg-white/10 hover:text-white active:scale-95"
+                  aria-label="Повтор"
+                >
+                  <Repeat size={20} />
                 </button>
               </div>
 
