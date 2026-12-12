@@ -27,39 +27,27 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [previousVolume, setPreviousVolume] = useState(0.1)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
 
-  const getCurrentTrackIndex = () => {
-    return tracks.findIndex((track: Track) => track.id === currentTrack?.id)
-  }
-
-  const getPreviousTrackIndex = () => {
-    const currentTrackIndex = getCurrentTrackIndex()
-
-    return currentTrackIndex === 0 ? tracks.length - 1 : currentTrackIndex - 1
-  }
-
-  const previousTrack = () => {
+  const playTrackByDirection = (direction: 'next' | 'prev') => {
     const audio = audioRef.current
 
-    if (!audio) return
+    if (!audio || !currentTrack) return
 
-    setCurrentTrack(tracks[getPreviousTrackIndex()])
-    audio.src = tracks[getPreviousTrackIndex()].audio
-    audio.play()
+    const currentTrackIndex =  tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+
+    let nextIndex
+
+    if (direction === 'next') {
+      nextIndex =  currentTrackIndex === tracks.length - 1 ? 0 : + currentTrackIndex + 1
+    } else {
+      nextIndex = currentTrackIndex === 0 ? tracks.length - 1 : currentTrackIndex - 1
+    }
+
+    const nextTrack = tracks[nextIndex]
+    setCurrentTrack(nextTrack)
+    audio.src = nextTrack.audio
+    audio.play().catch(console.error)
     setIsPlaying(true)
-  }
 
-  const nextTrack = () => {
-    const audio = audioRef.current
-
-    if (!audio) return
-
-    const trackIndex = getCurrentTrackIndex(tracks)
-    const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
-    const randomSong = randomTrack(tracks)
-    setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
-    audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
-    setIsPlaying(true)
-    audio.play()
   }
 
   useEffect(() => {
@@ -85,14 +73,14 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     const onPlay = () => setIsPlaying(true)
     const onPause = () => setIsPlaying(false)
     const onEnded = () => {
-      setCurrentTime(0)
-      const trackIndex = getCurrentTrackIndex(tracks)
-      const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
-      const randomSong = randomTrack(tracks)
-      setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
-      audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
-
-      audio.play()
+      // setCurrentTime(0)
+      // const trackIndex = getCurrentTrackIndex(tracks)
+      // const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
+      // const randomSong = randomTrack(tracks)
+      // setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
+      // audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
+      //
+      // audio.play()
     }
 
     audio.addEventListener('timeupdate', onTimeUpdate)
@@ -261,7 +249,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
                   aria-label="Предыдущий трек"
-                  onClick={previousTrack}
+                  onClick={() => playTrackByDirection('prev')}
                 >
                   <SkipBack size={20} fill="currentColor" />
                 </button>
@@ -275,7 +263,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
                   aria-label="Следующий трек"
-                  onClick={nextTrack}
+                  onClick={() => playTrackByDirection('next')}
                 >
                   <SkipForward size={20} fill="currentColor" />
                 </button>
