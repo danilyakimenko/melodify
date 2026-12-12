@@ -17,8 +17,6 @@ const randomTrack = (tracks: Track[], min: number = 0, max: number = tracks.leng
   return tracks[Math.floor(Math.random() * (max - min + 1)) + min]
 }
 
-
-
 export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null)
@@ -29,9 +27,30 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [previousVolume, setPreviousVolume] = useState(0.7)
 
 
+  const previousTrack = () => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+    const previousTrackIndex = trackIndex === 0 ? tracks.length - 1 : trackIndex - 1
+    setCurrentTrack(tracks[previousTrackIndex])
+    audio.src = tracks[previousTrackIndex].audio
+    audio.play()
+    setIsPlaying(true)
+  }
+
   const nextTrack = () => {
-    setCurrentTrack(tracks[currentTrack.id  + 2])
-    console.log(currentTrack)
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+    const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
+    setCurrentTrack(tracks[nextTrackIndex])
+    audio.src = tracks[nextTrackIndex].audio
+    audio.play()
+    setIsPlaying(true)
   }
 
   useEffect(() => {
@@ -216,6 +235,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
                 <button
                   className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-all hover:scale-105 hover:text-white hover:bg-white/10 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent"
                   aria-label="Предыдущий трек"
+                  onClick={previousTrack}
                 >
                   <SkipBack size={20} fill="currentColor" />
                 </button>
