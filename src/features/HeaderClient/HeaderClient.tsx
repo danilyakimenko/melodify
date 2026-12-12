@@ -56,8 +56,8 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
               <SearchIcon size={18} />
             </InputGroupAddon>
           </InputGroup>
-          {/* ВЫПАДАЮЩИЙ СПИСОК */}
-          {isSearchOpen && (
+
+          {isSearchOpen && session && (
             <div
               className="absolute max-h-115 top-full overflow-y-auto left-0 right-0 z-50 mt-2 overflow-hidden
                rounded-xl border border-white/10 bg-[#181818]/95 shadow-2xl backdrop-blur-xl
@@ -72,10 +72,11 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                   Результаты поиска
                 </div>
 
+
                 {filteredTracks.map(({ id, image, title, author }) => (
                   <Link
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
-                    href={`track/${id}`}
+                    href={`/track/${id}`}
                     key={id}
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
@@ -88,6 +89,21 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                   </Link>
                 ))}
               </div>
+            </div>
+          )}
+
+          {isSearchOpen && !session && (
+            <div
+              className="absolute top-full left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#181818]/95 p-6 text-center shadow-2xl backdrop-blur-xl"
+              onMouseDown={(e) => e.preventDefault()}
+            >
+              <p className="text-sm text-white/60">
+                Чтобы воспользоваться поиском,{' '}
+                <a href="/auth/login" className="font-medium text-fuchsia-400 hover:text-fuchsia-300 hover:underline">
+                  войдите в аккаунт
+                </a>
+                .
+              </p>
             </div>
           )}
         </div>
