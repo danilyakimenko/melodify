@@ -47,10 +47,11 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
     const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
     const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
-    setCurrentTrack(tracks[nextTrackIndex])
-    audio.src = tracks[nextTrackIndex].audio
-    audio.play()
+    const randomSong = randomTrack(tracks)
+    setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
+    audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
     setIsPlaying(true)
+    audio.play()
   }
 
   useEffect(() => {
@@ -79,8 +80,10 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
       setCurrentTime(0)
       const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
       const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
-      setCurrentTrack(tracks[nextTrackIndex])
-      audio.src = tracks[nextTrackIndex].audio
+      const randomSong = randomTrack(tracks)
+      setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
+      audio.src = isShuffle ? randomSong.audio : tracks[nextTrackIndex].audio
+
       audio.play()
     }
 
@@ -97,7 +100,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
       audio.removeEventListener('pause', onPause)
       audio.removeEventListener('ended', onEnded)
     }
-  }, [volume, currentTrack])
+  }, [volume, currentTrack, isShuffle])
 
   const handlePlayback = useCallback((track: Track) => {
     const audio = audioRef.current
