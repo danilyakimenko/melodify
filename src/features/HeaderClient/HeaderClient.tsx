@@ -20,7 +20,9 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
   const [inputValue, setInputValue] = useState<string>('')
 
-  const filteredTracks = tracks.filter(track => track.title.toLowerCase().includes(inputValue.toLowerCase()) || track.author.toLowerCase().includes(inputValue.toLowerCase()))
+  const filteredTracks = tracks.filter(track =>
+    track.title.toLowerCase().includes(inputValue.toLowerCase()) ||
+    track.author.toLowerCase().includes(inputValue.toLowerCase()))
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -71,9 +73,10 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                 </div>
 
                 {filteredTracks.map(({ id, image, title, author }) => (
-                  <button
-                    key={id}
+                  <Link
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
+                    href={`track/${id}`}
+                    key={id}
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
                       <Image src={image} alt={title} fill className="object-cover" />
@@ -82,7 +85,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                       <span className="truncate text-base font-semibold text-white">{title}</span>
                       <span className="truncate text-sm text-white/50">{author}</span>
                     </div>
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
