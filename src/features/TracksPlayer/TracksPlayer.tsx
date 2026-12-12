@@ -27,15 +27,23 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
   const [previousVolume, setPreviousVolume] = useState(0.1)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
 
+  const getCurrentTrackIndex = () => {
+    return tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+  }
+
+  const getPreviousTrackIndex = () => {
+    const currentTrackIndex = getCurrentTrackIndex()
+
+    return currentTrackIndex === 0 ? tracks.length - 1 : currentTrackIndex - 1
+  }
+
   const previousTrack = () => {
     const audio = audioRef.current
 
     if (!audio) return
 
-    const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
-    const previousTrackIndex = trackIndex === 0 ? tracks.length - 1 : trackIndex - 1
-    setCurrentTrack(tracks[previousTrackIndex])
-    audio.src = tracks[previousTrackIndex].audio
+    setCurrentTrack(tracks[getPreviousTrackIndex()])
+    audio.src = tracks[getPreviousTrackIndex()].audio
     audio.play()
     setIsPlaying(true)
   }
@@ -45,7 +53,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
 
     if (!audio) return
 
-    const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+    const trackIndex = getCurrentTrackIndex(tracks)
     const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
     const randomSong = randomTrack(tracks)
     setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
@@ -78,7 +86,7 @@ export const TracksPlayer = ({ tracks }: { tracks: Track[] }) => {
     const onPause = () => setIsPlaying(false)
     const onEnded = () => {
       setCurrentTime(0)
-      const trackIndex = tracks.findIndex((track: Track) => track.id === currentTrack?.id)
+      const trackIndex = getCurrentTrackIndex(tracks)
       const nextTrackIndex = trackIndex === tracks.length - 1 ? 0 : + trackIndex + 1
       const randomSong = randomTrack(tracks)
       setCurrentTrack(isShuffle ? randomSong : tracks[nextTrackIndex])
