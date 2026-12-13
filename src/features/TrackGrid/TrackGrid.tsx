@@ -1,0 +1,47 @@
+'use client'
+
+import { useEffect } from 'react'
+import { TrackCard } from '@/src/features/TrackCard'
+import { formatTime } from '@/src/shared/lib/formatTime'
+import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import { Track } from '@/src/shared/api/tracks'
+
+export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
+  const { tracks, currentTrack, isPlaying, currentTime, duration, playTrack, setCurrentTime, audio, initPlayer } = usePlayerStore()
+
+  // Инициализируем треки при первом рендере
+  useEffect(() => {
+    if (initialTracks.length > 0) {
+      initPlayer(initialTracks)
+    }
+  }, [initialTracks, initPlayer])
+
+  const progress = duration ? (currentTime / duration) * 100 : 0
+  const timeText = `${formatTime(currentTime)} / ${formatTime(duration)}` // Не забудьте импорт
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        {tracks.map((track) => {
+          const isActive = currentTrack?.id === track.id
+          return (
+            <TrackCard
+              track={track}
+              isActive={isActive}
+              playing={isActive && isPlaying}
+              progress={isActive ? progress : undefined}
+              timeText={isActive ? timeText : undefined}
+              onPlay={() => playTrack(track)}
+              onSeek={(e) => {
+                const time = Number(e.target.value)
+                if (audio) audio.currentTime = time
+                setCurrentTime(time)
+              }}
+              key={track.id}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}

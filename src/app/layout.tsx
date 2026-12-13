@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import { Inter } from "next/font/google"
 
 import "./globals.css"
-
 import { cn } from "@/src/shared/lib/utils";
 import { Header } from '@/src/features/Header'
 import React from 'react'
 import { Providers } from '@/src/app/Providers'
+import { PlayerBar } from '@/src/features/PlayerBar'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -30,6 +30,7 @@ export default function RootLayout({
         <Providers>
           <Header />
           {children}
+          <PlayerBar />
         </Providers>
       </body>
     </html>

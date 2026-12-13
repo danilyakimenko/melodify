@@ -1,7 +1,8 @@
 import { getTracks } from '@/src/shared/api/getTracks'
-import { TracksPlayer } from '@/src/features/TracksPlayer'
+
 import { UnauthorizedPrompt } from '@/src/shared/ui/UnauthorizedPrompt'
 import { getServerSession } from 'next-auth'
+import { TrackGrid } from '@/src/features/TrackGrid'
 
 export default async function Page() {
   const tracks = await getTracks()
@@ -9,7 +10,9 @@ export default async function Page() {
 
   return (
     <main className="min-h-screen bg-[#0a0a0a]">
-      {session ? <TracksPlayer tracks={tracks} /> : <UnauthorizedPrompt />}
+      <div className="container mx-auto px-4 pt-10 md:px-8">
+        {session ? <TrackGrid initialTracks={tracks} /> : <UnauthorizedPrompt />}
+      </div>
     </main>
   )
 }

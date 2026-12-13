@@ -1,5 +1,3 @@
-// 'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
 import { Play, Heart, MoreHorizontal, Share2, Plus, Clock, Disc3, Mic2 } from 'lucide-react'
