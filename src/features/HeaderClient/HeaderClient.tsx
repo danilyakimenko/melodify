@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Session } from 'next-auth'
 import { Track } from '@/src/shared/api/tracks'
 import { Button, buttonVariants } from '@/src/shared/ui/kit/Button'
@@ -17,6 +17,7 @@ interface Props {
 }
 
 export const HeaderClient = ({ session, profileId, tracks }:Props) => {
+  const inputRef = useRef<HTMLInputElement>(null)
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
   const [inputValue, setInputValue] = useState<string>('')
 
@@ -24,6 +25,13 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
     track.title.toLowerCase().includes(inputValue.toLowerCase()) ||
     track.author.toLowerCase().includes(inputValue.toLowerCase()))
 
+  const handleTrackClick = () => {
+    setIsSearchOpen(false)
+    setInputValue('')
+    const input = inputRef.current
+    if (!input) return
+    input.blur()
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -52,6 +60,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
               onBlur={() => setIsSearchOpen(false)}
               value={inputValue}
               onChange={(event) => setInputValue(event.target.value)}
+              ref={inputRef}
             />
             <InputGroupAddon className="text-white/40">
               <SearchIcon size={18} />
@@ -79,6 +88,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
                     href={`/track/${id}`}
                     key={id}
+                    onClick={handleTrackClick}
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
                       <Image src={image} alt={title} fill className="object-cover" />
@@ -88,6 +98,8 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                       <span className="truncate text-sm text-white/50">{author}</span>
                     </div>
                   </Link>
+
+
                 )) : (
                   <div className="flex flex-col items-center justify-center py-10 text-center">
                     <SearchIcon size={32} className="mb-3 text-white/20" />
