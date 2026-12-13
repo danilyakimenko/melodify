@@ -1,12 +1,16 @@
-'use client'
-
 import Image from 'next/image'
-import { Settings, LogOut, Play, MoreHorizontal, Clock, ListMusic, Star, Disc3, Hash } from 'lucide-react'
-import { signOut, useSession } from 'next-auth/react'
+import { Settings, Clock, Star, Hash, Heart } from 'lucide-react'
+import { LikedTracksList } from '@/src/features/LikedTracksList'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/src/shared/api/authOptions'
+import { SignOutButton } from '@/src/shared/ui/SignOutButton'
+import { getLikedTracks } from '@/src/shared/api/getLikedTracks'
 
-export default function ProfilePage() {
-  const { data: session } = useSession()
-  console.log(session)
+export default async function ProfilePage() {
+  const session = await getServerSession(authOptions)
+  const likedTracks = await getLikedTracks()
+
+  console.log(likedTracks)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -60,32 +64,21 @@ export default function ProfilePage() {
               <Settings size={16} />
               Настройки
             </button>
-            <button
-              className="flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-transparent px-4 text-sm font-semibold text-red-400 transition-all hover:border-red-500/30 hover:bg-red-500/10"
-              onClick={() => signOut({ callbackUrl: '/'})}
-            >
-              <LogOut size={16} />
-              Выйти
-            </button>
+            <SignOutButton />
           </div>
         </div>
 
-        {/* Статистика */}
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {/* Статистика (теперь 3 карточки) */}
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Clock size={20} className="mb-2 text-fuchsia-400" />
             <span className="text-2xl font-bold">128</span>
             <span className="text-xs text-white/50">Часов прослушано</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-            <ListMusic size={20} className="mb-2 text-violet-400" />
+            <Heart size={20} className="mb-2 text-violet-400" />
             <span className="text-2xl font-bold">14</span>
-            <span className="text-xs text-white/50">Плейлистов</span>
-          </div>
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-            <Disc3 size={20} className="mb-2 text-blue-400" />
-            <span className="text-2xl font-bold">1 248</span>
-            <span className="text-xs text-white/50">Треков в медиатеке</span>
+            <span className="text-xs text-white/50">Любимых треков</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Star size={20} className="mb-2 text-yellow-400" />
@@ -94,78 +87,14 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Навигация по вкладкам */}
-        <div className="mt-10 flex items-center gap-8 border-b border-white/10">
-          <button className="relative pb-4 text-sm font-semibold text-white">
-            Недавно прослушано
-            <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-fuchsia-500" />
-          </button>
-          <button className="pb-4 text-sm font-medium text-white/50 transition-colors hover:text-white">
-            Плейлисты
-          </button>
-          <button className="pb-4 text-sm font-medium text-white/50 transition-colors hover:text-white">
-            Любимые треки
-          </button>
+        {/* Заголовок списка */}
+        <div className="mt-12 mb-6 flex items-center gap-3">
+          <Heart className="text-fuchsia-400" size={24} />
+          <h2 className="text-2xl font-bold tracking-tight">Любимые треки</h2>
         </div>
 
-        {/* Список треков (История) */}
-        <div className="mt-6 flex flex-col gap-2">
-
-          {/* Заголовок таблицы */}
-          <div className="grid grid-cols-[auto_1fr_1fr_auto] gap-4 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white/40">
-            <span className="w-8 text-center">#</span>
-            <span>Название</span>
-            <span>Альбом</span>
-            <span className="pr-12 text-right">Время</span>
-          </div>
-
-          {/* Строки треков */}
-          {[1, 2, 3, 4, 5].map((item, idx) => (
-            <div
-              key={item}
-              className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
-            >
-              {/* Номер / Кнопка Play */}
-              <div className="flex w-8 items-center justify-center">
-                <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
-                <button className="hidden text-white group-hover:block">
-                  <Play size={16} fill="currentColor" />
-                </button>
-              </div>
-
-              {/* Обложка и название */}
-              <div className="flex items-center gap-3 truncate">
-                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                  <Image src={`https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=100&h=100&fit=crop&q=${idx + 1}`} alt="" fill className="object-cover" />
-                </div>
-                <div className="flex flex-col truncate">
-                  <span className="truncate text-sm font-semibold text-white">Neon Skyline {idx + 1}</span>
-                  <span className="truncate text-xs text-white/50">Aurora Waves</span>
-                </div>
-              </div>
-
-              {/* Альбом */}
-              <div className="truncate text-sm text-white/50">
-                Synthwave Dreams
-              </div>
-
-              {/* Время + Действия */}
-              <div className="flex items-center justify-end gap-4 pr-2">
-                <span className="text-sm tabular-nums text-white/40">3:42</span>
-                <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
-                  <MoreHorizontal size={18} />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Кнопка "Показать все" */}
-        <div className="mt-8 flex justify-center">
-          <button className="rounded-full border border-white/10 bg-white/5 px-6 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white">
-            Показать больше
-          </button>
-        </div>
+        {/* Список треков (Любимые) */}
+        <LikedTracksList likedTracks={likedTracks} />
 
       </div>
     </div>

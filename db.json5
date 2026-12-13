@@ -72,6 +72,22 @@
       "image": "/images/Filament.jpg",
       "audio": "/audio/Filament.mp3"
     },
+  ],
+  "likedTracks": [
+      {
+        "id": "1",
+        "title": "Night Fishing",
+        "author": "mitsume",
+        "image": "/images/Sonny_Boy.jpg",
+        "audio": "/audio/Filament.mp3"
+      },
+      {
+        "id": "2",
+        "title": "Spare",
+        "author": "mitsume",
+        "image": "/images/Sonny_Boy.jpg",
+        "audio": "/audio/Spare.mp3"
+      },
 
   ]
 }
