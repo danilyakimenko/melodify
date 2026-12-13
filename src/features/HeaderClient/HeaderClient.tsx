@@ -20,9 +20,10 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
   const [inputValue, setInputValue] = useState<string>('')
 
-  const filteredTracks = tracks.filter(track =>
+  const filteredTracks = inputValue.trim().length === 0 ? [] : tracks.filter(track =>
     track.title.toLowerCase().includes(inputValue.toLowerCase()) ||
     track.author.toLowerCase().includes(inputValue.toLowerCase()))
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -57,7 +58,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
             </InputGroupAddon>
           </InputGroup>
 
-          {isSearchOpen && session && (
+          {isSearchOpen && session && inputValue.length > 0 && (
             <div
               className="absolute max-h-115 top-full overflow-y-auto left-0 right-0 z-50 mt-2 overflow-hidden
                rounded-xl border border-white/10 bg-[#181818]/95 shadow-2xl backdrop-blur-xl
@@ -68,12 +69,12 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
               onMouseDown={(e) => e.preventDefault()}
             >
               <div className="p-3">
-                <div className="px-3 py-2 text-sm font-semibold uppercase tracking-wider text-white/40">
-                  Результаты поиска
-                </div>
+                  <div className="px-3 py-2 text-sm font-semibold uppercase tracking-wider text-white/40">
+                    Результаты поиска
+                  </div>
 
 
-                {filteredTracks.map(({ id, image, title, author }) => (
+                {filteredTracks.length > 0 ? filteredTracks.map(({ id, image, title, author }) => (
                   <Link
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
                     href={`/track/${id}`}
@@ -87,7 +88,12 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                       <span className="truncate text-sm text-white/50">{author}</span>
                     </div>
                   </Link>
-                ))}
+                )) : (
+                  <div className="flex flex-col items-center justify-center py-10 text-center">
+                    <SearchIcon size={32} className="mb-3 text-white/20" />
+                    <p className="text-sm font-medium text-white/80">Ничего не найдено</p>
+                  </div>
+                )}
               </div>
             </div>
           )}
