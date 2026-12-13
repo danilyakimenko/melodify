@@ -4,7 +4,8 @@ import { Track } from '@/src/shared/api/tracks'
 import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'
-import { Pause, Play, Heart, ListPlus, Share2, Trash2 } from 'lucide-react'
+import { Pause, Play, Heart, ListPlus, Share2, Trash2, ExternalLink } from 'lucide-react'
+import { useRouter } from 'next/navigation' // Импортируем роутер
 import {
   ContextMenu,
   ContextMenuContent,
@@ -24,20 +25,17 @@ type TrackCardProps = {
 }
 
 export const TrackCard = memo(({ track, isActive, playing, progress, timeText, onPlay, onSeek }: TrackCardProps) => {
-  // Выносим классы в переменную, чтобы передать их в проп render
+  const router = useRouter() // Хук для навигации
+
   const cardClasses = cn(
     "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
     "border border-white/5 bg-white/5 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 hover:border-white/10",
-
-    // Добавляем условия для открытого контекстного меню
     "data-[popup-open]:bg-white/10 data-[popup-open]:-translate-y-1 data-[popup-open]:shadow-xl data-[popup-open]:shadow-black/20 data-[popup-open]:border-white/10",
-
     isActive && "border-fuchsia-500/30 bg-gradient-to-b from-fuchsia-500/20 to-violet-600/10 shadow-[0_0_20px_rgba(232,121,249,0.15)]"
   )
 
   return (
     <ContextMenu>
-      {/* Используем render вместо asChild и передаем классы внутрь */}
       <ContextMenuTrigger render={<div className={cardClasses} />}>
 
         {/* Обложка и оверлей */}
@@ -57,7 +55,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
           <div
             className={cn(
               "absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px] transition-opacity duration-300",
-              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-data-[popup-open]:opacity-100'
             )}
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white shadow-xl backdrop-blur-md transition-transform duration-300">
@@ -75,13 +73,11 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
           <h2 className="w-full truncate text-sm font-semibold text-white">{track.title}</h2>
           <h3 className="w-full truncate text-xs text-white/50">{track.author}</h3>
 
-          {/* Прогресс-бар (появляется только у активного трека) */}
+          {/* Прогресс-бар */}
           {progress !== undefined && timeText && (
             <div className="mt-2 flex w-full flex-col gap-1.5">
               <div className="relative flex h-3 items-center">
-                {/* Фоновая дорожка */}
                 <div className="absolute h-1 w-full rounded-full bg-white/10" />
-                {/* Заполненная часть */}
                 <div
                   className="absolute h-1 rounded-full bg-fuchsia-400 transition-all"
                   style={{ width: `${progress}%` }}
@@ -114,24 +110,42 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
       {/* Выпадающее меню при клике правой кнопкой мыши */}
       <ContextMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
+
+        {/* 1. Воспроизвести / Пауза */}
         <ContextMenuItem onClick={() => onPlay(track)}>
           {playing ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
           {playing ? 'Пауза' : 'Воспроизвести'}
         </ContextMenuItem>
+
+        {/* 2. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
+        <ContextMenuItem onClick={() => router.push(`/track/${track.id}`)}>
+          <ExternalLink className="mr-2 h-4 w-4" />
+          Перейти к треку
+        </ContextMenuItem>
+
+        {/* 3. Добавить в избранное */}
         <ContextMenuItem>
           <Heart className="mr-2 h-4 w-4" />
           Добавить в избранное
         </ContextMenuItem>
+
+        {/* 4. Добавить в плейлист */}
         <ContextMenuItem>
           <ListPlus className="mr-2 h-4 w-4" />
           Добавить в плейлист
         </ContextMenuItem>
+
         <ContextMenuSeparator className="bg-white/10" />
+
+        {/* 5. Поделиться */}
         <ContextMenuItem>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
         </ContextMenuItem>
+
         <ContextMenuSeparator className="bg-white/10" />
+
+        {/* 6. Удалить */}
         <ContextMenuItem className="text-red-400 focus:bg-red-500/10 focus:text-red-400">
           <Trash2 className="mr-2 h-4 w-4" />
           Удалить из медиатеки
