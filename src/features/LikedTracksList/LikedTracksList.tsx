@@ -1,9 +1,10 @@
 import { MoreHorizontal, Play } from 'lucide-react'
 import Image from 'next/image'
-import { Tracks } from '@/src/shared/api/tracks'
+
+import { LikedTracks } from '@/src/shared/api/likedTracks'
 
 interface Props {
-  likedTracks: Tracks
+  likedTracks: LikedTracks
 }
 
 export const LikedTracksList = ({ likedTracks }:Props) => {
@@ -19,44 +20,48 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
       </div>
 
       {/* Строки треков */}
-      {likedTracks.map((item, idx) => (
-        <div
-          key={item.id}
-          className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
-        >
-          {/* Номер / Кнопка Play */}
-          <div className="flex w-8 items-center justify-center">
-            <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
-            <button className="hidden text-white group-hover:block">
-              <Play size={16} fill="currentColor" />
-            </button>
-          </div>
+      {likedTracks.map((item, idx) => {
+        const track = item.track
 
-          {/* Обложка и название */}
-          <div className="flex items-center gap-3 truncate">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-              <Image src={item.image} alt="" fill className="object-cover" />
+        return (
+          <div
+            key={item.id}
+            className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
+          >
+            {/* Номер / Кнопка Play */}
+            <div className="flex w-8 items-center justify-center">
+              <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
+              <button className="hidden text-white group-hover:block">
+                <Play size={16} fill="currentColor" />
+              </button>
             </div>
-            <div className="flex flex-col truncate">
-              <span className="truncate text-sm font-semibold text-white">{item.title}</span>
-              <span className="truncate text-xs text-white/50">{item.author}</span>
+
+            {/* Обложка и название */}
+            <div className="flex items-center gap-3 truncate">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
+                <Image src={track.image} alt="" fill className="object-cover" />
+              </div>
+              <div className="flex flex-col truncate">
+                <span className="truncate text-sm font-semibold text-white">{track.title}</span>
+                <span className="truncate text-xs text-white/50">{track.author}</span>
+              </div>
+            </div>
+
+            {/* Альбом */}
+            <div className="truncate text-sm text-white/50">
+              Sonny Boy
+            </div>
+
+            {/* Время + Действия */}
+            <div className="flex items-center justify-end gap-4 pr-2">
+              <span className="text-sm tabular-nums text-white/40">3:42</span>
+              <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
+                <MoreHorizontal size={18} />
+              </button>
             </div>
           </div>
-
-          {/* Альбом */}
-          <div className="truncate text-sm text-white/50">
-            Sonny Boy
-          </div>
-
-          {/* Время + Действия */}
-          <div className="flex items-center justify-end gap-4 pr-2">
-            <span className="text-sm tabular-nums text-white/40">3:42</span>
-            <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
-              <MoreHorizontal size={18} />
-            </button>
-          </div>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

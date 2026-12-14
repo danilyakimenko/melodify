@@ -7,9 +7,10 @@ import { addTrackToLiked } from '@/src/shared/api/addTrackToLiked'
 
 interface Props {
   track: Track
+  isLiked: boolean
 }
 
-export const LikeButton = ({ track }: Props) => {
+export const LikeButton = ({ track, isLiked }: Props) => {
   const [isPending, setIsPending] = useState(false)
 
   const handleClick = async () => {
@@ -27,11 +28,15 @@ export const LikeButton = ({ track }: Props) => {
   return (
     <button
       className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-      title="В любимое"
+      title={isLiked ? 'Удалить из любимых треков' : 'Добавить в любимые треки'}
       onClick={handleClick}
       disabled={isPending}
     >
-      <Heart size={20} />
+      <Heart
+        className={isLiked ? 'text-fuchsia-400' : ''}
+        size={20}
+        fill={isLiked ? 'currentColor' : 'none'}
+      />
     </button>
   )
 }
