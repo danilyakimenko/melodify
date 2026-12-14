@@ -7,10 +7,11 @@ import { addTrackToLiked } from '@/src/shared/api/addTrackToLiked'
 
 interface Props {
   track: Track
-  isLiked: boolean
+  isLikedTrack: boolean
 }
 
-export const LikeButton = ({ track, isLiked }: Props) => {
+export const LikeButton = ({ track, isLikedTrack: initialLiked }: Props) => {
+  const [isLiked, setIsLiked ] = useState<boolean>(initialLiked)
   const [isPending, setIsPending] = useState(false)
 
   const handleClick = async () => {
@@ -18,6 +19,7 @@ export const LikeButton = ({ track, isLiked }: Props) => {
     setIsPending(true)
     try {
       await addTrackToLiked(track)
+      setIsLiked(true)
     } catch (e) {
       console.error(e)
     } finally {

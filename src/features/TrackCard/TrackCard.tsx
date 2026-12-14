@@ -13,6 +13,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
+import { addTrackToLiked } from '@/src/shared/api/addTrackToLiked'
 
 type TrackCardProps = {
   track: Track
@@ -124,9 +125,12 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         </ContextMenuItem>
 
         {/* 3. Добавить в избранное */}
-        <ContextMenuItem>
+        {/* 3. Добавить в избранное */}
+        <ContextMenuItem onClick={() => addTrackToLiked(track)}>
+        <span className="flex items-center gap-2.5">
           <Heart className="mr-2 h-4 w-4" />
-          Добавить в избранное
+          Добавить в любимое
+        </span>
         </ContextMenuItem>
 
         {/* 4. Добавить в плейлист */}

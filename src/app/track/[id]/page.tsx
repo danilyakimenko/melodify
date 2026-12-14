@@ -13,7 +13,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
   if (!track)  notFound()
 
-  const isLiked = !!(await getLikedTrackById(track.id))
+  const isLikedTrack = !!(await getLikedTrackById(track.id))
 
 
   return (
@@ -82,7 +82,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
               </button>
 
               <div className="flex items-center gap-3">
-                <LikeButton track={track} isLiked={isLiked} />
+                <LikeButton track={track} isLikedTrack={isLikedTrack} />
                 <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white" title="Добавить в плейлист">
                   <Plus size={20} />
                 </button>
