@@ -9,6 +9,7 @@ import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
 import { formatTime } from '@/src/shared/lib/formatTime'
 import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import Link from 'next/link'
 
 export const PlayerBar = () => {
   // Селективный подход: берем только нужные части стейта
@@ -80,7 +81,12 @@ export const PlayerBar = () => {
                   <Image src={currentTrack.image} fill alt={currentTrack.title} className="object-cover" />
                 </div>
                 <div className="flex flex-col overflow-hidden">
-                  <span className="truncate text-sm font-semibold text-white">{currentTrack.title}</span>
+                  <Link
+                    className="truncate text-sm font-semibold text-white hover:underline"
+                    href={`/track/${currentTrack.id}`}
+                  >
+                    {currentTrack.title}
+                  </Link>
                   <span className="truncate text-xs text-white/60">{currentTrack.author}</span>
                 </div>
               </>

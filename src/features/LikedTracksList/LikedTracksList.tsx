@@ -20,17 +20,17 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
       </div>
 
       {/* Строки треков */}
-      {likedTracks.map((item, idx) => {
-        const track = item.track
+      {likedTracks.map((likedTrack, index) => {
+
 
         return (
           <div
-            key={item.id}
+            key={likedTrack.id}
             className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
           >
             {/* Номер / Кнопка Play */}
             <div className="flex w-8 items-center justify-center">
-              <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
+              <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
               <button className="hidden text-white group-hover:block">
                 <Play size={16} fill="currentColor" />
               </button>
@@ -39,11 +39,11 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
             {/* Обложка и название */}
             <div className="flex items-center gap-3 truncate">
               <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                <Image src={track.image} alt="" fill className="object-cover" />
+                <Image src={likedTrack.image} alt="" fill className="object-cover" />
               </div>
               <div className="flex flex-col truncate">
-                <span className="truncate text-sm font-semibold text-white">{track.title}</span>
-                <span className="truncate text-xs text-white/50">{track.author}</span>
+                <span className="truncate text-sm font-semibold text-white">{likedTrack.title}</span>
+                <span className="truncate text-xs text-white/50">{likedTrack.author}</span>
               </div>
             </div>
 
