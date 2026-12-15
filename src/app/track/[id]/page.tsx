@@ -4,7 +4,6 @@ import { Play, MoreHorizontal, Share2, Plus, Disc3, Mic2 } from 'lucide-react'
 import { getTrackById } from '@/src/shared/api/getTrackById'
 
 import { LikeButton } from '@/src/shared/ui/LikeButton'
-import { getLikedTrackById } from '@/src/shared/api/getLikedTrackById'
 import { notFound } from 'next/navigation'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
@@ -12,9 +11,6 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
   const track = await getTrackById(id)
 
   if (!track)  notFound()
-
-  const isLikedTrack = !!(await getLikedTrackById(track.id))
-
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -82,7 +78,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
               </button>
 
               <div className="flex items-center gap-3">
-                <LikeButton track={track} isLikedTrack={isLikedTrack} />
+                <LikeButton track={track} />
                 <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white" title="Добавить в плейлист">
                   <Plus size={20} />
                 </button>

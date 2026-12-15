@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { trackSchema, type Track } from '@/src/shared/api/tracks'
 
-export const likedTrackSchema = z.object({
+export const likedTrackSchema = trackSchema.extend({
+  trackId: z.string(),
   id: z.string(),
-  track: trackSchema,
 })
 
 export const likedTracksSchema = z.array(likedTrackSchema)

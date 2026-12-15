@@ -11,5 +11,5 @@ export const getLikedTrackById = async (
   }
   const items = likedTracksSchema.parse(await res.json())
 
-  return items.find(item => item.track.id === trackId) ?? null
+  return items.find(item => item.trackId === trackId) ?? null
 }

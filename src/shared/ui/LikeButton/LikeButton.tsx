@@ -1,29 +1,19 @@
 'use client'
 
-import { useState } from 'react'
 import { Heart } from 'lucide-react'
 import { Track } from '@/src/shared/api/tracks'
-import { addTrackToLiked } from '@/src/shared/api/addTrackToLiked'
+import { useLikedStore } from '@/src/shared/model/useLikedStore'
 
-interface Props {
-  track: Track
-  isLikedTrack: boolean
-}
+export const LikeButton = ({ track }: {track: Track}) => {
+  const isLiked = useLikedStore(state => state.isTrackLiked(track.id))
+  const addLikedTrack = useLikedStore(state => state.addLikedTrack)
+  const removeLikedTrack = useLikedStore(state => state.removeLikedTrack)
 
-export const LikeButton = ({ track, isLikedTrack: initialLiked }: Props) => {
-  const [isLiked, setIsLiked ] = useState<boolean>(initialLiked)
-  const [isPending, setIsPending] = useState(false)
-
-  const handleClick = async () => {
-    if (isPending) return
-    setIsPending(true)
-    try {
-      await addTrackToLiked(track)
-      setIsLiked(true)
-    } catch (e) {
-      console.error(e)
-    } finally {
-      setIsPending(false)
+  const handleToggleLike = () => {
+    if (isLiked) {
+      removeLikedTrack(track.id)
+    } else {
+      addLikedTrack(track)
     }
   }
 
@@ -31,8 +21,8 @@ export const LikeButton = ({ track, isLikedTrack: initialLiked }: Props) => {
     <button
       className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
       title={isLiked ? 'Удалить из любимых треков' : 'Добавить в любимые треки'}
-      onClick={handleClick}
-      disabled={isPending}
+      onClick={handleToggleLike}
+
     >
       <Heart
         className={isLiked ? 'text-fuchsia-400' : ''}
