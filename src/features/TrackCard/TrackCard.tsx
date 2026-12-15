@@ -13,7 +13,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
-import { addTrackToLiked } from '@/src/shared/api/addTrackToLiked'
+import { useLikedStore } from '@/src/shared/model/useLikedStore'
 
 type TrackCardProps = {
   track: Track
@@ -28,6 +28,17 @@ type TrackCardProps = {
 export const TrackCard = memo(({ track, isActive, playing, progress, timeText, onPlay, onSeek }: TrackCardProps) => {
   const router = useRouter()
 
+  const isLiked = useLikedStore(state => state.isTrackLiked(track.id))
+  const addLikedTrack = useLikedStore(state => state.addLikedTrack)
+  const removeLikedTrack = useLikedStore(state => state.removeLikedTrack)
+
+  const handleToggleLike = () => {
+    if (isLiked) {
+      removeLikedTrack(track.id)
+    } else {
+      addLikedTrack(track)
+    }
+  }
 
   const cardClasses = cn(
     "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
@@ -126,10 +137,12 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         </ContextMenuItem>
 
         {/* 3. Добавить в избранное */}
-        <ContextMenuItem onClick={() => addTrackToLiked(track)}>
+        <ContextMenuItem onClick={handleToggleLike}>
         <span className="flex items-center gap-2.5">
-          <Heart className="mr-2 h-4 w-4" />
-          Добавить в любимое
+          <Heart
+            className={cn("mr-2 h-4 w-4", isLiked && "fill-fuchsia-500 text-fuchsia-500")}
+          />
+          {isLiked ? 'Удалить из любимых' : 'Добавить в любимое'}
         </span>
         </ContextMenuItem>
 

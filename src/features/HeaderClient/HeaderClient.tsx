@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Session } from 'next-auth'
 import { Track } from '@/src/shared/api/tracks'
 import { Button, buttonVariants } from '@/src/shared/ui/kit/Button'
@@ -9,6 +9,7 @@ import { SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { signOut } from 'next-auth/react'
 import Image from 'next/image'
+import { useLikedStore } from '@/src/shared/model/useLikedStore'
 
 interface Props {
   session: Session | null
@@ -32,6 +33,12 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
     if (!input) return
     input.blur()
   }
+
+  const fetchLikedTracks = useLikedStore(state => state.fetchLikedTracks)
+
+  useEffect(() => {
+    fetchLikedTracks()
+  }, [fetchLikedTracks])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">

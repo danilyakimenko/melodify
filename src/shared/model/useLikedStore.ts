@@ -1,8 +1,12 @@
 import { create } from 'zustand'
 import { Track } from '@/src/shared/api/tracks'
 
+interface LikedTrack extends Track {
+  trackId: string
+}
+
 interface LikedState {
-  likedTracks: Track[]
+  likedTracks: LikedTrack[]
   isLoading: boolean
   error: string | null
 
@@ -32,32 +36,52 @@ export const useLikedStore = create<LikedState>((set, get) => ({
   },
 
   addLikedTrack: async (track: Track) => {
-    const isAlreadyLiked = get().likedTracks.some(t => t.id === track.id)
+    const isAlreadyLiked = get().likedTracks.some(t => t.trackId === track.id)
     if (isAlreadyLiked) return
-    set(state => ({ likedTracks: [...state.likedTracks, track] }))
+
+    const { id, ...rest } = track
+    const body: Omit<LikedTrack, 'id'> = {
+      ...rest,
+      trackId: id
+    }
+    const tempId = `temp-${Date.now()}`
+    set(state => ({
+      likedTracks: [...state.likedTracks, { ...body, id: tempId }]}
+    ))
 
     try {
       const response = await fetch('http://localhost:3001/likedTracks', {
         method: "POST",
         headers: { 'Content-Tyoe': 'application/json' },
-        body: JSON.stringify(track)
+        body: JSON.stringify({ ...track, trackId: track.id})
       })
       if (!response.ok) throw new Error('Не удалось добавить трек в любимое')
+
+      const created: LikedTrack = await response.json()
+
+      set(state => ({
+        likedTracks: state.likedTracks.map(t =>
+          t.id === tempId ? created : t
+        )
+      }))
     } catch (error) {
         set(state => ({
-          likedTracks: state.likedTracks.filter(t => t.id !== track.id),
+          likedTracks: state.likedTracks.filter(t => t.id !== tempId),
           error: (error as Error).message
         }))
     }
   },
 
-  removeLikedTrack: async (id: string) => {
+  removeLikedTrack: async (trackId: string) => {
+    const likedEntry = get().likedTracks.find(t => t.trackId === trackId)
+    if (!likedEntry) return
+
     set(state => ({
-      likedTracks: state.likedTracks.filter(t => t.id !== id)
+      likedTracks: state.likedTracks.filter(t => t.id !== likedEntry.id)
     }))
 
     try {
-      const response = await fetch(`http://localhost:3001/likedTracks/${id}`, {
+      const response = await fetch(`http://localhost:3001/likedTracks/${likedEntry.id}`, {
         method: 'DELETE'
       })
 
@@ -67,7 +91,7 @@ export const useLikedStore = create<LikedState>((set, get) => ({
       await get().fetchLikedTracks()
     }
 },
-  isTrackLiked: (id: string) => {
-    return get().likedTracks.some(t => t.id === id)
+  isTrackLiked: (trackId: string) => {
+    return get().likedTracks.some(t => t.trackId === trackId)
   }
 }))
