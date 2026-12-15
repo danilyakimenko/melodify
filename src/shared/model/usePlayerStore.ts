@@ -10,6 +10,7 @@ interface PlayerState {
   volume: number
   isShuffle: boolean
 
+
   initPlayer: (tracks: Track[]) => void
   playTrack: (track: Track) => void
   playRandomTrack: (shouldPlay?: boolean) => void
@@ -21,6 +22,7 @@ interface PlayerState {
   setVolume: (volume: number) => void
   toggleShuffle: () => void
   toggleMute: () => void
+
 
   audio: HTMLAudioElement | null
   setAudio: (audio: HTMLAudioElement) => void

@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'
 import { Pause, Play, Heart, ListPlus, Share2, Trash2, ExternalLink } from 'lucide-react'
-import { useRouter } from 'next/navigation' // Импортируем роутер
+import { useRouter } from 'next/navigation'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -26,7 +26,8 @@ type TrackCardProps = {
 }
 
 export const TrackCard = memo(({ track, isActive, playing, progress, timeText, onPlay, onSeek }: TrackCardProps) => {
-  const router = useRouter() // Хук для навигации
+  const router = useRouter()
+
 
   const cardClasses = cn(
     "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
@@ -124,7 +125,6 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
           Перейти к треку
         </ContextMenuItem>
 
-        {/* 3. Добавить в избранное */}
         {/* 3. Добавить в избранное */}
         <ContextMenuItem onClick={() => addTrackToLiked(track)}>
         <span className="flex items-center gap-2.5">

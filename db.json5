@@ -37,6 +37,16 @@
     }
   ],
   likedTracks: [
+    {
+      track: {
+        id: '1',
+        title: 'Sweet Dreams',
+        author: 'Kensuke Ushio',
+        image: '/images/Sweet_Dreams.jpg',
+        audio: '/audio/Sweet_Dreams.mp3'
+      },
+      id: '4F2bmXSPp-E'
+    }
   ],
   $schema: './node_modules/json-server/schema.json'
 }
