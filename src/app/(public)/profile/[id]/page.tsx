@@ -95,7 +95,6 @@ export default async function ProfilePage() {
 
         {/* Список треков (Любимые) */}
         <LikedTracksList likedTracks={likedTracks} />
-
       </div>
     </div>
   )

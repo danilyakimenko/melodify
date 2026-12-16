@@ -162,3 +162,17 @@
 .animate-blob-3 {
     animation: float-blob-3 30s ease-in-out infinite;
 }
+
+@keyframes eq-bounce {
+    0%, 100% {
+        transform: scaleY(0.4);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.animate-eq-bounce {
+    animation: eq-bounce 0.8s ease-in-out infinite;
+    transform-origin: bottom;
+}

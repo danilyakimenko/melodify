@@ -1,14 +1,18 @@
-import { MoreHorizontal, Play } from 'lucide-react'
-import Image from 'next/image'
+'use client'
 
+import { MoreHorizontal, Pause, Play } from 'lucide-react'
+import Image from 'next/image'
 import { LikedTracks } from '@/src/shared/api/likedTracks'
 import Link from 'next/link'
+import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
 
 interface Props {
   likedTracks: LikedTracks
 }
 
-export const LikedTracksList = ({ likedTracks }:Props) => {
+export const LikedTracksList = ({ likedTracks }: Props) => {
+  const { playTrack, isPlaying, currentTrack } = usePlayerStore()
+
   return (
     <div className="flex flex-col gap-2">
 
@@ -21,17 +25,51 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
       </div>
 
       {/* Строки треков */}
-      {likedTracks.map((likedTrack, index) => (
+      {likedTracks.map((likedTrack, index) => {
+        const isCurrent = currentTrack?.id === likedTrack.trackId
+        const playing = isCurrent && isPlaying
+        const trackToPlay = { ...likedTrack, id: likedTrack.trackId}
+
+        return (
           <div
-            key={likedTrack.id}
             className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
+            onDoubleClick={() => playTrack(trackToPlay)}
+            key={likedTrack.id}
           >
-            {/* Номер / Кнопка Play */}
+            {/* Номер / Кнопка Play / Эквалайзер */}
             <div className="flex w-8 items-center justify-center">
-              <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
-              <button className="hidden text-white group-hover:block">
-                <Play size={16} fill="currentColor" />
-              </button>
+              {playing ? (
+                // Контейнер с групповым ховером
+                <button
+                  onClick={() => playTrack(trackToPlay)}
+                  className="group/eq relative flex h-4 w-4 items-center justify-center"
+                  aria-label="Пауза"
+                >
+                  {/* Эквалайзер (виден по умолчанию, скрывается при ховере) */}
+                  <div className="flex h-4 items-end gap-[2px] group-hover/eq:hidden">
+                    <span className="h-3 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '0ms' }} />
+                    <span className="h-4 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '150ms' }} />
+                    <span className="h-2 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '300ms' }} />
+                  </div>
+
+                  {/* Иконка паузы (скрыта по умолчанию, появляется при ховере) */}
+                  <Pause
+                    size={16}
+                    fill="currentColor"
+                    className="hidden text-white group-hover/eq:block"
+                  />
+                </button>
+              ) : (
+                <>
+                  <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
+                  <button
+                    onClick={() => playTrack(trackToPlay)}
+                    className="hidden text-white group-hover:block"
+                  >
+                    <Play size={16} fill="currentColor" />
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Обложка и название */}
@@ -40,8 +78,18 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
                 <Image src={likedTrack.image} alt="" fill className="object-cover" />
               </div>
               <div className="flex flex-col truncate">
-                <Link className="truncate text-sm font-semibold text-white hover:underline" href={`/track/${likedTrack.trackId}`}>{likedTrack.title}</Link>
-                <Link className="truncate text-xs text-white/50 hover:underline" href={`/artist/${likedTrack.artistId}`}>{likedTrack.artist}</Link>
+                <Link
+                  className="truncate text-sm font-semibold text-white hover:underline"
+                  href={`/track/${likedTrack.trackId}`}
+                >
+                  {likedTrack.title}
+                </Link>
+                <Link
+                  className="truncate text-xs text-white/50 hover:underline"
+                  href={`/artist/${likedTrack.artistId}`}
+                >
+                  {likedTrack.artist}
+                </Link>
               </div>
             </div>
 
@@ -59,7 +107,7 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
             </div>
           </div>
         )
-      )}
+      })}
     </div>
   )
 }
