@@ -36,8 +36,9 @@ export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
       {/* Сетка карточек */}
       <div className="relative z-10 rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {tracks.map((track) => {
+          {tracks.slice(0, 6).map((track) => { // Рендер только 6 карточек
             const isActive = currentTrack?.id === track.id
+
             return (
               <TrackCard
                 track={track}

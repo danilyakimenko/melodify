@@ -25,7 +25,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
       {/* 1. Динамический фон от обложки */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          className="absolute inset-0 opacity-40 blur-[120px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
+          className="absolute inset-0 opacity-60 blur-[60px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
           style={{
             backgroundImage: `url(${album.image})`,
           }}
@@ -136,6 +136,14 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
                 </div>
 
                 <div className="flex items-center gap-3 truncate">
+                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
+                    <Image
+                      src={track.image}
+                      alt={track.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="flex flex-col truncate">
                     <span className="truncate text-sm font-semibold text-white">{track.title}</span>
                   </div>

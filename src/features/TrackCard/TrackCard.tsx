@@ -142,12 +142,18 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         </ContextMenuItem>
 
         {/* 3. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
+        <ContextMenuItem onClick={() => router.push(`/album/${track.albumId}`)}>
+          <ExternalLink className="mr-2 h-4 w-4" />
+          Перейти к альбому
+        </ContextMenuItem>
+
+        {/* 4. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
         <ContextMenuItem onClick={() => router.push(`/artist/${track.artistId}`)}>
           <ExternalLink className="mr-2 h-4 w-4" />
           Перейти к артисту
         </ContextMenuItem>
 
-        {/* 4. Добавить в избранное */}
+        {/* 5. Добавить в избранное */}
         <ContextMenuItem onClick={handleToggleLike}>
         <span className="flex items-center gap-2.5">
           <Heart
@@ -157,7 +163,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         </span>
         </ContextMenuItem>
 
-        {/* 5. Добавить в плейлист */}
+        {/* 6. Добавить в плейлист */}
         <ContextMenuItem>
           <ListPlus className="mr-2 h-4 w-4" />
           Добавить в плейлист
@@ -165,7 +171,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
         <ContextMenuSeparator className="bg-white/10" />
 
-        {/* 6. Поделиться */}
+        {/* 7. Поделиться */}
         <ContextMenuItem>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
@@ -173,7 +179,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
         <ContextMenuSeparator className="bg-white/10" />
 
-        {/* 7. Удалить */}
+        {/* 8. Удалить */}
         <ContextMenuItem className="text-red-400 focus:bg-red-500/10 focus:text-red-400">
           <Trash2 className="mr-2 h-4 w-4" />
           Удалить из медиатеки
