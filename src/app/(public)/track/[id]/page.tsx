@@ -1,11 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { MoreHorizontal, Share2, Plus, Disc3, Mic2, Play } from 'lucide-react'
+import { MoreHorizontal, Share2, Plus, Disc3, Mic2 } from 'lucide-react'
 import { getTrackById } from '@/src/shared/api/getTrackById'
 
 import { LikeButton } from '@/src/shared/ui/LikeButton'
 import { notFound } from 'next/navigation'
-import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
@@ -63,7 +62,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
             {/* Исполнитель и инфа */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/70 md:justify-start">
-              <Link href="#" className="flex items-center gap-1 font-semibold text-white hover:underline">
+              <Link href={`/artist/${track.artistId}`} className="flex items-center gap-1 font-semibold text-white hover:underline">
                 <Mic2 size={16} />
                 {track.artist}
               </Link>

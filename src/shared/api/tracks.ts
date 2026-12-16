@@ -6,6 +6,7 @@ export const trackSchema = z.object({
   artist: z.string(),
   artistId: z.string(),
   album: z.string(),
+  albumId: z.string(),
   listeners: z.number(),
   duration: z.string(), // формат "m:ss"
   image: z.string(),
