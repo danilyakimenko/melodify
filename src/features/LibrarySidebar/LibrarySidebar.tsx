@@ -1,13 +1,16 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
 import { Plus, Search, Library, ChevronRight, ListMusic } from 'lucide-react'
+import { getAlbums } from '@/src/services/albums/getAlbums'
+import { getArtists } from '@/src/services/artists/getArtists'
 
-export const LibrarySidebar = () => {
+export const LibrarySidebar = async () => {
+  const albums = await getAlbums()
+  const artists = await getArtists()
+
   return (
     <aside
-      className="fixed left-0 top-14 bottom-0 z-40 hidden w-80 flex-col gap-4 overflow-hidden rounded-md  bg-black/40 p-4 backdrop-blur-xl lg:flex"
+      className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden rounded-md  bg-black/40 p-4 backdrop-blur-xl lg:flex"
     >
       {/* Заголовок библиотеки */}
       <div className="flex items-center justify-between">
@@ -36,10 +39,10 @@ export const LibrarySidebar = () => {
       {/* Фильтры */}
       <div className="flex flex-wrap gap-2">
         <button className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-white/20">
-          Плейлисты
+          Альбомы
         </button>
         <button className="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white">
-          Альбомы
+          Плейлисты
         </button>
         <button className="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white">
           Артисты
@@ -71,7 +74,7 @@ export const LibrarySidebar = () => {
             </div>
             <div className="flex min-w-0 flex-col">
               <span className="truncate text-sm font-semibold text-white">{album.title}</span>
-              <span className="truncate text-xs text-white/50">{album.type} • {album.artist}</span>
+              <span className="truncate text-xs text-white/50">{album.year} • {album.artist}</span>
             </div>
           </Link>
         ))}
