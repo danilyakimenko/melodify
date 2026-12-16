@@ -14,6 +14,7 @@ interface Props {
   initialCount?: number
 }
 
+
 const COLUMN_TITLES: Record<Props['columnName'], string> = {
   artist: 'Исполнитель',
   listeners: 'Прослушивания',

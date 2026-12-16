@@ -6,12 +6,16 @@ import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { TracksList } from '@/src/features/TracksList'
+import { Track } from '@/src/services/tracks/tracks'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
   const likedTracks = await getLikedTracks()
 
-  console.log(likedTracks)
+  const normalizedTracks: Track[] = likedTracks.map(track => ({
+    ...track,
+    id: track.trackId
+  }))
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -95,7 +99,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Список треков (Любимые) */}
-        <TracksList tracks={likedTracks} columnName="album" />
+        <TracksList tracks={normalizedTracks} columnName="album" />
       </div>
     </div>
   )
