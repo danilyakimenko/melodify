@@ -43,7 +43,7 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
               </div>
               <div className="flex flex-col truncate">
                 <span className="truncate text-sm font-semibold text-white">{likedTrack.title}</span>
-                <span className="truncate text-xs text-white/50">{likedTrack.author}</span>
+                <span className="truncate text-xs text-white/50">{likedTrack.artist}</span>
               </div>
             </div>
 

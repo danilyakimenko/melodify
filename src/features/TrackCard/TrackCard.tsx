@@ -84,7 +84,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         {/* Текстовая информация */}
         <div className="flex flex-col items-start w-full gap-0.5 px-1 overflow-hidden">
           <h2 className="w-full truncate text-sm font-semibold text-white">{track.title}</h2>
-          <h3 className="w-full truncate text-xs text-white/50">{track.author}</h3>
+          <h3 className="w-full truncate text-xs text-white/50">{track.artist}</h3>
 
           {/* Прогресс-бар */}
           {progress !== undefined && timeText && (

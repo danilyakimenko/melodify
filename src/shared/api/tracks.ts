@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const trackSchema = z.object({
   id: z.string(),
   title: z.string(),
-  author: z.string(),
+  artist: z.string(),
   image: z.string(),
   audio: z.string(),
 })

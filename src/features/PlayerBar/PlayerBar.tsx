@@ -87,7 +87,7 @@ export const PlayerBar = () => {
                   >
                     {currentTrack.title}
                   </Link>
-                  <span className="truncate text-xs text-white/60">{currentTrack.author}</span>
+                  <span className="truncate text-xs text-white/60">{currentTrack.artist}</span>
                 </div>
               </>
             ) : (

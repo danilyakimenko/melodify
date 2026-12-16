@@ -3,35 +3,35 @@
     {
       id: '1',
       title: 'Sweet Dreams',
-      author: 'Kensuke Ushio',
+      artist: 'Kensuke Ushio',
       image: '/images/Sweet_Dreams.jpg',
       audio: '/audio/Sweet_Dreams.mp3'
     },
     {
       id: '2',
       title: 'Yofukashi No Uta',
-      author: 'Creepy Nuts',
+      artist: 'Creepy Nuts',
       image: '/images/Yofukashi_No_Uta.jpg',
       audio: '/audio/Yofukashi_No_Uta.mp3'
     },
     {
       id: '3',
       title: 'Welcome To Chaos',
-      author: '(K)NoW_NAME',
+      artist: '(K)NoW_NAME',
       image: '/images/Welcome_To_Chaos.jpg',
       audio: '/audio/Welcome_To_Chaos.mp3'
     },
     {
       id: '4',
       title: 'Higurashi When They Cry',
-      author: 'Eiko Shimamiya',
+      artist: 'Eiko Shimamiya',
       image: '/images/Higurashi_When_They_Cry.jpg',
       audio: '/audio/Higurashi_When_They_Cry.mp3'
     },
     {
       id: '5',
       title: 'Filament',
-      author: 'Yōsei Teikoku',
+      artist: 'Yōsei Teikoku',
       image: '/images/Filament.jpg',
       audio: '/audio/Filament.mp3'
     }
@@ -40,7 +40,7 @@
     {
       id: '0lnrAN_2d-s',
       title: 'Yofukashi No Uta',
-      author: 'Creepy Nuts',
+      artist: 'Creepy Nuts',
       image: '/images/Yofukashi_No_Uta.jpg',
       audio: '/audio/Yofukashi_No_Uta.mp3',
       trackId: '2'
@@ -48,7 +48,7 @@
     {
       id: 'ie-gY922NtI',
       title: 'Welcome To Chaos',
-      author: '(K)NoW_NAME',
+      artist: '(K)NoW_NAME',
       image: '/images/Welcome_To_Chaos.jpg',
       audio: '/audio/Welcome_To_Chaos.mp3',
       trackId: '3'
@@ -56,7 +56,7 @@
     {
       id: 'JoSMJtYSX58',
       title: 'Higurashi When They Cry',
-      author: 'Eiko Shimamiya',
+      artist: 'Eiko Shimamiya',
       image: '/images/Higurashi_When_They_Cry.jpg',
       audio: '/audio/Higurashi_When_They_Cry.mp3',
       trackId: '4'
@@ -64,18 +64,129 @@
     {
       id: 'AUnxNKtkuOY',
       title: 'Filament',
-      author: 'Yōsei Teikoku',
+      artist: 'Yōsei Teikoku',
       image: '/images/Filament.jpg',
       audio: '/audio/Filament.mp3',
       trackId: '5'
     },
     {
-      id: 'sy97MhyQKAA',
+      id: 'pW0elyGoAFQ',
       title: 'Sweet Dreams',
-      author: 'Kensuke Ushio',
+      artist: 'Kensuke Ushio',
       image: '/images/Sweet_Dreams.jpg',
       audio: '/audio/Sweet_Dreams.mp3',
       trackId: '1'
+    }
+  ],
+  "artists": [
+    {
+      "id": "1",
+      "name": "Kensuke Ushio",
+      "image": "/images/artists/kensuke_ushio.jpg",
+      "bio": "Японский композитор и музыкант, известный своими работами для аниме, включая «Форму голоса», «Человек-бензопила» и «Звук! Эуфониум». Также выступает под псевдонимом Agraph.",
+      "genres": [
+        "Electronic",
+        "Ambient",
+        "Soundtrack"
+      ],
+      "country": "Japan",
+      "members": [],
+      "website": "https://agraph.jp/",
+      "socials": {
+        "x": "https://x.com/agraph",
+        "soundcloud": "https://soundcloud.com/agraph"
+      },
+      "monthlyListeners": 1800000,
+      "followers": 150000
+    },
+    {
+      "id": "2",
+      "name": "Creepy Nuts",
+      "image": "/images/artists/creepy_nuts.jpg",
+      "bio": "Хип-хоп дуэт из Токио в составе рэпера R-指定 (R-Shitei) и диджея DJ松永 (DJ Matsunaga). Известны мировым хитом «Bling-Bang-Bang-Born» и опенингом к аниме «Дандадан».",
+      "genres": [
+        "Hip-Hop",
+        "Rap"
+      ],
+      "country": "Japan",
+      "members": [
+        "R-Shitei",
+        "DJ Matsunaga"
+      ],
+      "website": "https://creepynuts.com/",
+      "socials": {
+        "x": "https://x.com/Creepy_Nuts_",
+        "instagram": "https://www.instagram.com/creepynuts_official/",
+        "youtube": "https://www.youtube.com/@creepy_nuts"
+      },
+      "monthlyListeners": 5200000,
+      "followers": 800000
+    },
+    {
+      "id": "3",
+      "name": "(K)NoW_NAME",
+      "image": "/images/artists/know_name.jpg",
+      "bio": "Креативный музыкальный коллектив, созданный в 2016 году для работы над музыкой к аниме. В составе — вокалисты и композиторы, работавшие над «SPY×FAMILY», «Дорохедоро» и «Гримгар».",
+      "genres": [
+        "Anime",
+        "J-Pop",
+        "Soundtrack"
+      ],
+      "country": "Japan",
+      "members": [
+        "Ayaka Tachibana",
+        "NIKIIE",
+        "AIJ",
+        "R.O.N",
+        "Makoto Miyazaki"
+      ],
+      "website": "https://knowname.jp/",
+      "socials": {
+        "x": "https://x.com/KNoW_NAME"
+      },
+      "monthlyListeners": 950000,
+      "followers": 80000
+    },
+    {
+      "id": "4",
+      "name": "Eiko Shimamiya",
+      "image": "/images/artists/eiko_shimamiya.jpg",
+      "bio": "Японская певица и автор песен из Саппоро. Была вокалисткой лейбла I've (1999–2011). Известна исполнением主题歌 для серии аниме «Когда плачут цикады».",
+      "genres": [
+        "J-Pop",
+        "Anime",
+        "Electronic"
+      ],
+      "country": "Japan",
+      "members": [],
+      "website": "http://www.eiko-shimamiya.com/",
+      "socials": {},
+      "monthlyListeners": 450000,
+      "followers": 40000
+    },
+    {
+      "id": "5",
+      "name": "Yōsei Teikoku",
+      "image": "/images/artists/yosei_teikoku.jpg",
+      "bio": "Японская рок-группа, основанная в 1997 году. Смешивает готик-метал, электронику и классику. Лидер — вокалистка Yui, носящая титул «Пожизненного диктатора». Известны песней «Filament» (эндинг «Дневник будущего»).",
+      "genres": [
+        "Gothic Metal",
+        "Symphonic Rock",
+        "Electronic"
+      ],
+      "country": "Japan",
+      "members": [
+        "Yui (Vo.)",
+        "Nanami (Ba.)",
+        "Gight (Dr.)",
+        "XiVa (Gt.)"
+      ],
+      "website": "https://yosei-teikoku.jp/",
+      "socials": {
+        "x": "https://x.com/yosei_teikoku"
+      },
+      "monthlyListeners": 700000,
+      "followers": 60000
     }
   ],
   $schema: './node_modules/json-server/schema.json'

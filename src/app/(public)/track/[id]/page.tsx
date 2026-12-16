@@ -63,7 +63,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/70 md:justify-start">
               <Link href="#" className="flex items-center gap-1 font-semibold text-white hover:underline">
                 <Mic2 size={16} />
-                {track.author}
+                {track.artist}
               </Link>
               <span>•</span>
               <span>2024</span>

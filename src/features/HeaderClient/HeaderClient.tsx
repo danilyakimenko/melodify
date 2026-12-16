@@ -24,7 +24,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
 
   const filteredTracks = inputValue.trim().length === 0 ? [] : tracks.filter(track =>
     track.title.toLowerCase().includes(inputValue.toLowerCase()) ||
-    track.author.toLowerCase().includes(inputValue.toLowerCase()))
+    track.artist.toLowerCase().includes(inputValue.toLowerCase()))
 
   const handleTrackClick = () => {
     setIsSearchOpen(false)
@@ -90,7 +90,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                   </div>
 
 
-                {filteredTracks.length > 0 ? filteredTracks.map(({ id, image, title, author }) => (
+                {filteredTracks.length > 0 ? filteredTracks.map(({ id, image, title, artist }) => (
                   <Link
                     className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
                     href={`/track/${id}`}
@@ -102,7 +102,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
                     </div>
                     <div className="flex flex-col overflow-hidden">
                       <span className="truncate text-base font-semibold text-white">{title}</span>
-                      <span className="truncate text-sm text-white/50">{author}</span>
+                      <span className="truncate text-sm text-white/50">{artist}</span>
                     </div>
                   </Link>
 
