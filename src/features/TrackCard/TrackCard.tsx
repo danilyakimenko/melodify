@@ -14,6 +14,7 @@ import {
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
 import { useLikedStore } from '@/src/shared/model/useLikedStore'
+import Link from 'next/link'
 
 type TrackCardProps = {
   track: Track
@@ -83,8 +84,12 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
         {/* Текстовая информация */}
         <div className="flex flex-col items-start w-full gap-0.5 px-1 overflow-hidden">
-          <h2 className="w-full truncate text-sm font-semibold text-white">{track.title}</h2>
-          <h3 className="w-full truncate text-xs text-white/50">{track.artist}</h3>
+          <h2 className="w-full truncate text-sm font-semibold text-white hover:underline">
+            <Link href={`/track/${track.id}`}>{track.title}</Link>
+          </h2>
+          <h3 className="w-full truncate text-xs text-white/50 hover:underline">
+            <Link href={`/artist/${track.artistId}`}>{track.artist}</Link>
+          </h3>
 
           {/* Прогресс-бар */}
           {progress !== undefined && timeText && (
@@ -136,7 +141,13 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
           Перейти к треку
         </ContextMenuItem>
 
-        {/* 3. Добавить в избранное */}
+        {/* 3. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
+        <ContextMenuItem onClick={() => router.push(`/artist/${track.artistId}`)}>
+          <ExternalLink className="mr-2 h-4 w-4" />
+          Перейти к артисту
+        </ContextMenuItem>
+
+        {/* 4. Добавить в избранное */}
         <ContextMenuItem onClick={handleToggleLike}>
         <span className="flex items-center gap-2.5">
           <Heart
@@ -146,7 +157,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
         </span>
         </ContextMenuItem>
 
-        {/* 4. Добавить в плейлист */}
+        {/* 5. Добавить в плейлист */}
         <ContextMenuItem>
           <ListPlus className="mr-2 h-4 w-4" />
           Добавить в плейлист
@@ -154,7 +165,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
         <ContextMenuSeparator className="bg-white/10" />
 
-        {/* 5. Поделиться */}
+        {/* 6. Поделиться */}
         <ContextMenuItem>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
@@ -162,7 +173,7 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
 
         <ContextMenuSeparator className="bg-white/10" />
 
-        {/* 6. Удалить */}
+        {/* 7. Удалить */}
         <ContextMenuItem className="text-red-400 focus:bg-red-500/10 focus:text-red-400">
           <Trash2 className="mr-2 h-4 w-4" />
           Удалить из медиатеки
