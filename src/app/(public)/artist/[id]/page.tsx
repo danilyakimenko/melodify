@@ -10,8 +10,14 @@ import {
   Globe,
 } from 'lucide-react'
 import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
+import { notFound } from 'next/navigation'
 
-export default function ArtistPage() {
+export default async function ArtistPage({ params}: { params: Promise<{ id: string}>}) {
+  const { id } = await params
+  const artist = await getArtistById(id)
+
+  if (!artist) notFound()
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 
