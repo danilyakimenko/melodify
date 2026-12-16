@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -10,6 +11,7 @@ import { Track } from '@/src/services/tracks/tracks'
 interface Props {
   tracks: Track[]
   columnName: 'artist' | 'listeners' | 'album'
+  initialCount?: number
 }
 
 const COLUMN_TITLES: Record<Props['columnName'], string> = {
@@ -18,8 +20,12 @@ const COLUMN_TITLES: Record<Props['columnName'], string> = {
   album: 'Альбом',
 }
 
-export const TracksList = ({ tracks, columnName }: Props) => {
+export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  const visibleTracks = isExpanded ? tracks : tracks.slice(0, initialCount)
+  const hasMore = tracks.length > initialCount
 
   const renderColumn = (track: Track) => {
     switch (columnName) {
@@ -55,7 +61,7 @@ export const TracksList = ({ tracks, columnName }: Props) => {
       </div>
 
       {/* Строки */}
-      {tracks.map((track, index) => {
+      {visibleTracks.map((track, index) => {
         const isCurrent = currentTrack?.id === track.id
         const playing = isCurrent && isPlaying
 
@@ -137,6 +143,18 @@ export const TracksList = ({ tracks, columnName }: Props) => {
           </TrackContextMenu>
         )
       })}
+
+      {/* Кнопка "Показать все" / "Свернуть" */}
+      {hasMore && (
+        <div className="mt-4 flex justify-center">
+          <button
+            onClick={() => setIsExpanded((prev) => !prev)}
+            className="rounded-full border border-white/10 bg-white/5 px-6 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {isExpanded ? 'Свернуть' : 'Показать все'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

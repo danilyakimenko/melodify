@@ -10,6 +10,7 @@ import {
 import { getAlbumById } from '@/src/services/albums/getAlbumById'
 import { notFound } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
+import { TracksList } from '@/src/features/TracksList'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -112,55 +113,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
             <h2 className="text-2xl font-bold tracking-tight">Треки</h2>
           </div>
 
-          <div className="flex flex-col gap-2">
-            {/* Заголовок таблицы */}
-            <div className="grid grid-cols-[auto_1fr_1fr_auto_auto] gap-6 border-b border-white/10 px-4 pb-2 text-xs font-medium uppercase tracking-wider text-white/40">
-              <span className="w-8 text-center">#</span>
-              <span>Название</span>
-              <span>Исполнитель</span>
-              <span className="w-24 text-right">Прослушивания</span>
-              <span className="w-16 text-right">Время</span>
-            </div>
-
-            {/* Строки */}
-            {tracksFromAlbum.map((track, idx) => (
-              <div
-                key={track.id}
-                className="group grid grid-cols-[auto_1fr_1fr_auto_auto] items-center gap-6 rounded-xl px-4 py-3 transition-colors hover:bg-white/5"
-              >
-                <div className="flex w-8 items-center justify-center">
-                  <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
-                  <button className="hidden text-white group-hover:block">
-                    <Play size={16} fill="currentColor" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-3 truncate">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                    <Image
-                      src={track.image}
-                      alt={track.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-col truncate">
-                    <span className="truncate text-sm font-semibold text-white">{track.title}</span>
-                  </div>
-                </div>
-
-                <div className="truncate text-sm text-white/50">{album.artist}</div>
-
-                <div className="w-24 text-right text-sm tabular-nums text-white/40">
-                  {track.listeners}
-                </div>
-
-                <div className="w-16 text-right text-sm tabular-nums text-white/40">
-                  {track.duration}
-                </div>
-              </div>
-            ))}
-          </div>
+          <TracksList tracks={tracksFromAlbum} columnName="artist" />
         </div>
 
       </div>
