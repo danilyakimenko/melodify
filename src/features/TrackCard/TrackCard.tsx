@@ -15,6 +15,7 @@ import {
 } from '@/src/shared/ui/kit/context-menu'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import Link from 'next/link'
+import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 
 type TrackCardProps = {
   track: Track
@@ -49,9 +50,8 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
   )
 
   return (
-    <ContextMenu>
-      <ContextMenuTrigger render={<div className={cardClasses} />}>
-
+    <TrackContextMenu track={track} isPlaying={playing} onPlay={onPlay}>
+      <div className={cardClasses}>
         {/* Обложка и оверлей */}
         <div
           className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl"
@@ -124,68 +124,8 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
             </div>
           )}
         </div>
-      </ContextMenuTrigger>
-
-      {/* Выпадающее меню при клике правой кнопкой мыши */}
-      <ContextMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
-
-        {/* 1. Воспроизвести / Пауза */}
-        <ContextMenuItem onClick={() => onPlay(track)}>
-          {playing ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
-          {playing ? 'Пауза' : 'Воспроизвести'}
-        </ContextMenuItem>
-
-        {/* 2. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
-        <ContextMenuItem onClick={() => router.push(`/track/${track.id}`)}>
-          <ExternalLink className="mr-2 h-4 w-4" />
-          Перейти к треку
-        </ContextMenuItem>
-
-        {/* 3. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
-        <ContextMenuItem onClick={() => router.push(`/album/${track.albumId}`)}>
-          <ExternalLink className="mr-2 h-4 w-4" />
-          Перейти к альбому
-        </ContextMenuItem>
-
-        {/* 4. Перейти на страницу трека (НОВЫЙ ПУНКТ) */}
-        <ContextMenuItem onClick={() => router.push(`/artist/${track.artistId}`)}>
-          <ExternalLink className="mr-2 h-4 w-4" />
-          Перейти к артисту
-        </ContextMenuItem>
-
-        {/* 5. Добавить в избранное */}
-        <ContextMenuItem onClick={handleToggleLike}>
-        <span className="flex items-center gap-2.5">
-          <Heart
-            className={cn("mr-2 h-4 w-4", isLiked && "fill-fuchsia-500 text-fuchsia-500")}
-          />
-          {isLiked ? 'Удалить из любимых' : 'Добавить в любимое'}
-        </span>
-        </ContextMenuItem>
-
-        {/* 6. Добавить в плейлист */}
-        <ContextMenuItem>
-          <ListPlus className="mr-2 h-4 w-4" />
-          Добавить в плейлист
-        </ContextMenuItem>
-
-        <ContextMenuSeparator className="bg-white/10" />
-
-        {/* 7. Поделиться */}
-        <ContextMenuItem>
-          <Share2 className="mr-2 h-4 w-4" />
-          Поделиться
-        </ContextMenuItem>
-
-        <ContextMenuSeparator className="bg-white/10" />
-
-        {/* 8. Удалить */}
-        <ContextMenuItem className="text-red-400 focus:bg-red-500/10 focus:text-red-400">
-          <Trash2 className="mr-2 h-4 w-4" />
-          Удалить из медиатеки
-        </ContextMenuItem>
-      </ContextMenuContent>
-    </ContextMenu>
+      </div>
+    </TrackContextMenu>
   )
 })
 
