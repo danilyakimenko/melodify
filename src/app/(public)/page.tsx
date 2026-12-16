@@ -1,6 +1,6 @@
-import { getTracks } from '@/src/shared/api/getTracks'
+import { getTracks } from '@/src/services/tracks/getTracks'
 
-import { UnauthorizedPrompt } from '@/src/shared/ui/UnauthorizedPrompt'
+import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
 import { getServerSession } from 'next-auth'
 import { TrackGrid } from '@/src/features/TrackGrid'
 

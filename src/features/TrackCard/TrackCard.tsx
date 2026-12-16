@@ -1,6 +1,6 @@
 'use client'
 
-import { Track } from '@/src/shared/api/tracks'
+import { Track } from '@/src/services/tracks/tracks'
 import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'

@@ -1,4 +1,4 @@
-import { tracksSchema } from '@/src/shared/api/tracks'
+import { tracksSchema } from '@/src/services/tracks/tracks'
 
 export const getTracksByArtistId = async (artistId: string) => {
   const response = await fetch("http://localhost:3001/tracks")

@@ -2,7 +2,7 @@
 
 import { Play, Pause } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
-import { Track } from '@/src/shared/api/tracks'
+import { Track } from '@/src/services/tracks/tracks'
 import { cn } from '@/src/shared/lib/utils'
 
 export const TrackPagePlayButton = ({ track }: { track: Track }) => {

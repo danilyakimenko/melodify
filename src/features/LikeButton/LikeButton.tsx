@@ -1,7 +1,7 @@
 'use client'
 
 import { Heart } from 'lucide-react'
-import { Track } from '@/src/shared/api/tracks'
+import { Track } from '@/src/services/tracks/tracks'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
 
 export const LikeButton = ({ track }: {track: Track}) => {

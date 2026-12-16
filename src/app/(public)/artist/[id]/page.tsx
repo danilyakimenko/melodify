@@ -11,8 +11,8 @@ import {
 } from 'lucide-react'
 import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
 import { notFound } from 'next/navigation'
-import { getArtistById } from '@/src/shared/api/getArtistById'
-import { getTracksByArtistId } from '@/src/shared/api/getTracksByArtistId'
+import { getArtistById } from '@/src/services/artists/getArtistById'
+import { getTracksByArtistId } from '@/src/services/tracks/getTracksByArtistId'
 
 export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params

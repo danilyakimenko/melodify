@@ -1,4 +1,4 @@
-import { Album, albumsSchema } from '@/src/shared/api/album'
+import { Album, albumsSchema } from '@/src/services/albums/album'
 
 export const getAlbumById = async (id: string): Promise<Album | undefined > => {
   const response = await fetch("http://localhost:3001/albums")

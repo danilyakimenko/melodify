@@ -1,4 +1,4 @@
-import { Track, tracksSchema } from '@/src/shared/api/tracks'
+import { Track, tracksSchema } from '@/src/services/tracks/tracks'
 
 export const getTrackById = async (id: string): Promise<Track | undefined > => {
   const response = await fetch("http://localhost:3001/tracks")

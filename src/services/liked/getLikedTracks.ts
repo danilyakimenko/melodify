@@ -1,4 +1,4 @@
-import { LikedTracks, likedTracksSchema } from '@/src/shared/api/likedTracks'
+import { LikedTracks, likedTracksSchema } from '@/src/services/liked/likedTracks'
 
 export const getLikedTracks = async (): Promise<LikedTracks> => {
   const response = await fetch("http://localhost:3001/likedTracks")

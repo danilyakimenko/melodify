@@ -1,4 +1,4 @@
-import { likedTracksSchema, type LikedTrack } from '@/src/shared/api/likedTracks'
+import { likedTracksSchema, type LikedTrack } from '@/src/services/liked/likedTracks'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'
 

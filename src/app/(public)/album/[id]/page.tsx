@@ -7,9 +7,9 @@ import {
   Disc3,
   Heart,
 } from 'lucide-react'
-import { getAlbumById } from '@/src/shared/api/getAlbumById'
+import { getAlbumById } from '@/src/services/albums/getAlbumById'
 import { notFound } from 'next/navigation'
-import { getTracksFromAlbum } from '@/src/shared/api/getTracksFromAlbum'
+import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

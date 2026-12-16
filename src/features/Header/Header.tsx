@@ -1,9 +1,9 @@
-import { getTracks } from '@/src/shared/api/getTracks'
+import { getTracks } from '@/src/services/tracks/getTracks'
 import { getServerSession } from 'next-auth'
 import { HeaderClient } from '@/src/features/HeaderClient'
 import { authOptions } from '@/src/shared/api/authOptions'
-import { getAlbums } from '@/src/shared/api/getAlbums'
-import { getArtists } from '@/src/shared/api/getArtists'
+import { getAlbums } from '@/src/services/albums/getAlbums'
+import { getArtists } from '@/src/services/artists/getArtists'
 
 export const Header = async () => {
   const session = await getServerSession(authOptions)

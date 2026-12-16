@@ -3,8 +3,8 @@ import { Settings, Clock, Star, Hash, Heart } from 'lucide-react'
 import { LikedTracksList } from '@/src/features/LikedTracksList'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
-import { SignOutButton } from '@/src/shared/ui/SignOutButton'
-import { getLikedTracks } from '@/src/shared/api/getLikedTracks'
+import { SignOutButton } from '@/src/features/SignOutButton'
+import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)

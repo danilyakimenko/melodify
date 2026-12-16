@@ -2,7 +2,7 @@
 
 import { MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
-import { LikedTracks } from '@/src/shared/api/likedTracks'
+import { LikedTracks } from '@/src/services/liked/likedTracks'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Track } from '@/src/shared/api/tracks'
+import { Track } from '@/src/services/tracks/tracks'
 
 interface LikedTrack extends Track {
   trackId: string

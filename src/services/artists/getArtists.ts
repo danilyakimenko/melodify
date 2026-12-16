@@ -1,4 +1,4 @@
-import { Artists, artistsSchema } from '@/src/shared/api/artist'
+import { Artists, artistsSchema } from '@/src/services/artists/artist'
 
 export const getArtists = async (): Promise<Artists> => {
   const response = await fetch("http://localhost:3001/artists")

@@ -1,6 +1,6 @@
-import { Track } from '@/src/shared/api/tracks'
+import { Track } from '@/src/services/tracks/tracks'
 import { getLikedTrackById} from './getLikedTrackById'
-import { LikedTrack } from '@/src/shared/api/likedTracks'
+import { LikedTrack } from '@/src/services/liked/likedTracks'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';1
 

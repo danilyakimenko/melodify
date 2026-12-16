@@ -1,9 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { MoreHorizontal, Share2, Plus, Disc3, Mic2 } from 'lucide-react'
-import { getTrackById } from '@/src/shared/api/getTrackById'
-
-import { LikeButton } from '@/src/shared/ui/LikeButton'
+import { getTrackById } from '@/src/services/tracks/getTrackById'
+import { LikeButton } from '@/src/features/LikeButton'
 import { notFound } from 'next/navigation'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 
