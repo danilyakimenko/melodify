@@ -77,7 +77,7 @@ export default async function ProfilePage() {
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Heart size={20} className="mb-2 text-violet-400" />
-            <span className="text-2xl font-bold">14</span>
+            <span className="text-2xl font-bold">{likedTracks.length}</span>
             <span className="text-xs text-white/50">Любимых треков</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">

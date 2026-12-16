@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { trackSchema, type Track } from '@/src/shared/api/tracks'
+import { trackSchema } from '@/src/shared/api/tracks'
 
 export const likedTrackSchema = trackSchema.extend({
   trackId: z.string(),

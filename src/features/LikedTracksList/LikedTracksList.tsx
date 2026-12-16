@@ -2,6 +2,7 @@ import { MoreHorizontal, Play } from 'lucide-react'
 import Image from 'next/image'
 
 import { LikedTracks } from '@/src/shared/api/likedTracks'
+import Link from 'next/link'
 
 interface Props {
   likedTracks: LikedTracks
@@ -20,10 +21,7 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
       </div>
 
       {/* Строки треков */}
-      {likedTracks.map((likedTrack, index) => {
-
-
-        return (
+      {likedTracks.map((likedTrack, index) => (
           <div
             key={likedTrack.id}
             className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
@@ -42,26 +40,26 @@ export const LikedTracksList = ({ likedTracks }:Props) => {
                 <Image src={likedTrack.image} alt="" fill className="object-cover" />
               </div>
               <div className="flex flex-col truncate">
-                <span className="truncate text-sm font-semibold text-white">{likedTrack.title}</span>
-                <span className="truncate text-xs text-white/50">{likedTrack.artist}</span>
+                <Link className="truncate text-sm font-semibold text-white hover:underline" href={`/track/${likedTrack.trackId}`}>{likedTrack.title}</Link>
+                <Link className="truncate text-xs text-white/50 hover:underline" href={`/artist/${likedTrack.artistId}`}>{likedTrack.artist}</Link>
               </div>
             </div>
 
             {/* Альбом */}
             <div className="truncate text-sm text-white/50">
-              Sonny Boy
+              {likedTrack.album}
             </div>
 
             {/* Время + Действия */}
             <div className="flex items-center justify-end gap-4 pr-2">
-              <span className="text-sm tabular-nums text-white/40">3:42</span>
+              <span className="text-sm tabular-nums text-white/40">{likedTrack.duration}</span>
               <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
                 <MoreHorizontal size={18} />
               </button>
             </div>
           </div>
         )
-      })}
+      )}
     </div>
   )
 }
