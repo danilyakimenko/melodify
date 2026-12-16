@@ -12,10 +12,9 @@ import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
 import Link from 'next/link'
 
 export const PlayerBar = () => {
-  // Селективный подход: берем только нужные части стейта
   const {
     currentTrack, isPlaying, currentTime, duration, volume, isShuffle,
-    playTrack, playRandomTrack, playTrackByDirection, togglePlayPause,
+    playRandomTrack, playTrackByDirection, togglePlayPause,
     setCurrentTime, setDuration, setIsPlaying, setVolume, toggleShuffle, toggleMute,
     audio, setAudio
   } = usePlayerStore()

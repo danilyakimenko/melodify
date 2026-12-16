@@ -1,10 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Play, MoreHorizontal, Share2, Plus, Disc3, Mic2 } from 'lucide-react'
+import { MoreHorizontal, Share2, Plus, Disc3, Mic2, Play } from 'lucide-react'
 import { getTrackById } from '@/src/shared/api/getTrackById'
 
 import { LikeButton } from '@/src/shared/ui/LikeButton'
 import { notFound } from 'next/navigation'
+import { PlayButton } from '@/src/shared/ui/PlayButton'
+import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -73,9 +75,8 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
             {/* Кнопки действий */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <button className="flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-500 text-white shadow-[0_0_30px_rgba(217,70,239,0.4)] transition-transform hover:scale-105 hover:bg-fuchsia-400">
-                <Play size={32} fill="currentColor" className="ml-1" />
-              </button>
+              <TrackPagePlayButton track={track} />
+
 
               <div className="flex items-center gap-3">
                 <LikeButton track={track} />

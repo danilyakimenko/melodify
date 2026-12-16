@@ -45,7 +45,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
       <div className="container mx-auto flex items-center justify-between gap-5 px-4 py-3 md:px-8">
 
         {/* Логотип с градиентом */}
-        <a
+        <Link
           href="/"
           className={buttonVariants({
             variant: 'ghost',
@@ -53,7 +53,7 @@ export const HeaderClient = ({ session, profileId, tracks }:Props) => {
           })}
         >
           Melodify
-        </a>
+        </Link>
 
         {/* Поиск с выпадающим меню */}
         <div className="relative w-full max-w-[500px]">
