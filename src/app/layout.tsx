@@ -34,7 +34,7 @@ export default function RootLayout({
           <DynamicBackground />
           <div className="relative z-10 flex">
             <LibrarySidebar />
-            <main className="flex-1">{children}</main>
+            <div className="flex-1">{children}</div>
           </div>
           <PlayerBar />
         </Providers>
