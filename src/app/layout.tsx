@@ -8,6 +8,7 @@ import React from 'react'
 import { Providers } from '@/src/app/Providers'
 import { PlayerBar } from '@/src/features/PlayerBar'
 import { DynamicBackground } from '@/src/features/DynamicBackground'
+import { LibrarySidebar } from '@/src/features/LibrarySidebar'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -31,7 +32,10 @@ export default function RootLayout({
         <Providers>
           <Header />
           <DynamicBackground />
-          <div className="relative z-10">{children}</div>
+          <div className="relative z-10 flex">
+            <LibrarySidebar />
+            <main className="flex-1">{children}</main>
+          </div>
           <PlayerBar />
         </Providers>
       </body>
