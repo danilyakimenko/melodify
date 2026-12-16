@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { TrackCard } from '@/src/features/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
-import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { Track } from '@/src/shared/api/tracks'
 
 export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {

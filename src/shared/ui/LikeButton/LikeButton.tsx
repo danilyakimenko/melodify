@@ -2,7 +2,7 @@
 
 import { Heart } from 'lucide-react'
 import { Track } from '@/src/shared/api/tracks'
-import { useLikedStore } from '@/src/shared/model/useLikedStore'
+import { useLikedStore } from '@/src/services/liked/useLikedStore'
 
 export const LikeButton = ({ track }: {track: Track}) => {
   const isLiked = useLikedStore(state => state.isTrackLiked(track.id))

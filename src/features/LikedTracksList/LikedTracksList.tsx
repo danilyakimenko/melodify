@@ -4,7 +4,7 @@ import { MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import { LikedTracks } from '@/src/shared/api/likedTracks'
 import Link from 'next/link'
-import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 
 interface Props {
   likedTracks: LikedTracks
@@ -94,9 +94,9 @@ export const LikedTracksList = ({ likedTracks }: Props) => {
             </div>
 
             {/* Альбом */}
-            <div className="truncate text-sm text-white/50">
+            <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${likedTrack.albumId}`}>
               {likedTrack.album}
-            </div>
+            </Link>
 
             {/* Время + Действия */}
             <div className="flex items-center justify-end gap-4 pr-2">

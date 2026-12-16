@@ -1,7 +1,7 @@
 'use client'
 
 import { Play, Pause } from 'lucide-react'
-import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { Track } from '@/src/shared/api/tracks'
 import { cn } from '@/src/shared/lib/utils'
 

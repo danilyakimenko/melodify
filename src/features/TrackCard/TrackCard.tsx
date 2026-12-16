@@ -13,7 +13,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
-import { useLikedStore } from '@/src/shared/model/useLikedStore'
+import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import Link from 'next/link'
 
 type TrackCardProps = {

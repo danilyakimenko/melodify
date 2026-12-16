@@ -8,7 +8,7 @@ import { PlayerSlider } from '@/src/shared/ui/PlayerSlider'
 import { PlayButton } from '@/src/shared/ui/PlayButton'
 import { VolumeIcon } from '@/src/shared/ui/VolumeIcon'
 import { formatTime } from '@/src/shared/lib/formatTime'
-import { usePlayerStore } from '@/src/shared/model/usePlayerStore'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import Link from 'next/link'
 
 export const PlayerBar = () => {

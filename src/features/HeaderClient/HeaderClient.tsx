@@ -9,7 +9,7 @@ import { SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { signOut } from 'next-auth/react'
 import Image from 'next/image'
-import { useLikedStore } from '@/src/shared/model/useLikedStore'
+import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { Album } from '@/src/shared/api/album'
 import { Artist } from '@/src/shared/api/artist'
 
