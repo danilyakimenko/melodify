@@ -9,12 +9,10 @@ export const artistSchema = z.object({
   country: z.string(),
   members: z.array(z.string()),
   website: z.string(),
-  socials: z.object({
-    x: z.string().url().optional(),
-    soundcloud: z.string().url().optional(),
-    youtube: z.string().url().optional(),
-    instagram: z.string().url().optional(),
-  }),
+  socials: z.array(z.object({
+    name: z.string(),
+    url: z.url(),
+  })),
   monthlyListeners: z.number(),
   followers: z.number(),
 })

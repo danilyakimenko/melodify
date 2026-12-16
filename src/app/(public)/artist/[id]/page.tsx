@@ -13,7 +13,7 @@ import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
 import { notFound } from 'next/navigation'
 import { getArtistById } from '@/src/shared/api/getArtistById'
 
-export default async function ArtistPage({ params}: { params: Promise<{ id: string}>}) {
+export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params
   const artist = await getArtistById(id)
   if (!artist) notFound()
@@ -41,8 +41,8 @@ export default async function ArtistPage({ params}: { params: Promise<{ id: stri
           {/* Аватар */}
           <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-full border-4 border-white/10 shadow-2xl md:h-64 md:w-64">
             <Image
-              src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5cb27?w=800&h=800&fit=crop"
-              alt="Аватар артиста"
+              src={artist.image}
+              alt={artist.name}
               fill
               className="object-cover"
               priority
@@ -54,34 +54,33 @@ export default async function ArtistPage({ params}: { params: Promise<{ id: stri
 
             {/* Жанры */}
             <div className="mb-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70">
-                Electronic
+              {artist.genres.map((genre, index) => (
+                <span
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70"
+                  key={index}
+                >
+                  {genre}
               </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70">
-                Ambient
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70">
-                Soundtrack
-              </span>
+              ))}
             </div>
 
             <h1 className="text-4xl font-black tracking-tight sm:text-6xl md:text-7xl">
-              Kensuke Ushio
+              {artist.name}
             </h1>
 
             {/* Статистика */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm text-white/70 md:justify-start">
               <span className="flex items-center gap-1.5">
                 <Globe size={16} className="text-fuchsia-400" />
-                Japan
+                {artist.country}
               </span>
               <span className="flex items-center gap-1.5">
                 <TrendingUp size={16} className="text-fuchsia-400" />
-                1.8M слушателей в месяц
+                {artist.monthlyListeners} слушателей в месяц
               </span>
               <span className="flex items-center gap-1.5">
                 <Users size={16} className="text-violet-400" />
-                150K подписчиков
+                {artist.followers} подписчиков
               </span>
             </div>
 
@@ -113,9 +112,7 @@ export default async function ArtistPage({ params}: { params: Promise<{ id: stri
           {/* Биография + страна */}
           <div className="col-span-1 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md md:col-span-2">
             <h2 className="mb-4 text-xl font-bold text-white">О исполнителе</h2>
-            <p className="text-sm leading-relaxed text-white/70">
-              Японский композитор и музыкант, известный своими работами для аниме, включая «Форму голоса», «Человек-бензопила» и «Звук! Эуфониум». Также выступает под псевдонимом Agraph.
-            </p>
+            <p className="text-sm leading-relaxed text-white/70">{artist.bio}</p>
           </div>
 
           {/* Детали */}
@@ -124,55 +121,48 @@ export default async function ArtistPage({ params}: { params: Promise<{ id: stri
               Детали
             </h3>
 
-            {/* Сайт — текстовая ссылка */}
             <a
-              href="https://agraph.jp/"
+              href={artist.website}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-fuchsia-400"
             >
               <Globe size={16} />
-              agraph.jp
+              {artist.website.slice(8, -1)}
             </a>
 
             {/* Соцсети — иконки-ссылки */}
             <div className="mt-2 flex flex-wrap gap-3">
-              <a
-                href="https://x.com/agraph"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="X / Twitter"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <FaTwitter size={18} />
-              </a>
-              <a
-                href="https://instagram.com/agraph"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <FaInstagram size={18} />
-              </a>
-              <a
-                href="https://youtube.com/@agraph"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="YouTube"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <FaYoutube size={18} />
-              </a>
-              <a
-                href="https://soundcloud.com/agraph"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="SoundCloud"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <FaSoundcloud size={18} />
-              </a>
+              {artist.socials.map((social) => {
+                const icon = (() => {
+                  switch (social.name.toLowerCase()) {
+                    case 'x':
+                    case 'twitter':
+                      return <FaTwitter size={18} />
+                    case 'instagram':
+                      return <FaInstagram size={18} />
+                    case 'youtube':
+                      return <FaYoutube size={18} />
+                    case 'soundcloud':
+                      return <FaSoundcloud size={18} />
+                    default:
+                      return <Globe size={18} />
+                  }
+                })()
+
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={social.name}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    {icon}
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>
