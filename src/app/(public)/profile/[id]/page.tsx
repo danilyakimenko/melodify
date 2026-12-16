@@ -1,10 +1,11 @@
 import Image from 'next/image'
 import { Settings, Clock, Star, Hash, Heart } from 'lucide-react'
-import { LikedTracksList } from '@/src/features/LikedTracksList'
+
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
+import { TracksList } from '@/src/features/TracksList'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
@@ -94,7 +95,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Список треков (Любимые) */}
-        <LikedTracksList likedTracks={likedTracks} />
+        <TracksList tracks={likedTracks} columnName="album" />
       </div>
     </div>
   )

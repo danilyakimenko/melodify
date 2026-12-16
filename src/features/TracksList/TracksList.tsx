@@ -2,19 +2,47 @@
 
 import { MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
-import { LikedTracks } from '@/src/services/liked/likedTracks'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { Track } from '@/src/services/tracks/tracks'
 
-
 interface Props {
-  likedTracks: LikedTracks
+  tracks: Track[]
+  columnName: 'artist' | 'listeners' | 'album'
 }
 
-export const LikedTracksList = ({ likedTracks }: Props) => {
+const COLUMN_TITLES: Record<Props['columnName'], string> = {
+  artist: 'Исполнитель',
+  listeners: 'Прослушивания',
+  album: 'Альбом',
+}
+
+export const TracksList = ({ tracks, columnName }: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
+
+  const renderColumn = (track: Track) => {
+    switch (columnName) {
+      case 'album':
+        return (
+          <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${track.albumId}`}>
+            {track.album}
+          </Link>
+        )
+      case 'artist':
+        return (
+          <Link className="truncate text-sm text-white/50 hover:underline" href={`/artist/${track.artistId}`}>
+            {track.artist}
+          </Link>
+        )
+      case 'listeners':
+        return (
+          <span className="truncate text-sm text-white/50 tabular-nums">
+            {track.listeners}
+          </span>
+        )
+    }
+  }
 
   return (
     <div className="flex flex-col gap-2">
@@ -22,19 +50,18 @@ export const LikedTracksList = ({ likedTracks }: Props) => {
       <div className="grid grid-cols-[auto_1fr_1fr_auto] gap-4 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white/40">
         <span className="w-8 text-center">#</span>
         <span>Название</span>
-        <span>Альбом</span>
+        <span>{COLUMN_TITLES[columnName]}</span>
         <span className="pr-12 text-right">Время</span>
       </div>
 
       {/* Строки */}
-      {likedTracks.map((likedTrack, index) => {
-        const track: Track = { ...likedTrack, id: likedTrack.trackId }
+      {tracks.map((track, index) => {
         const isCurrent = currentTrack?.id === track.id
         const playing = isCurrent && isPlaying
 
         return (
           <TrackContextMenu
-            key={likedTrack.id}
+            key={track.id}
             track={track}
             isPlaying={playing}
             onPlay={() => playTrack(track)}
@@ -78,32 +105,30 @@ export const LikedTracksList = ({ likedTracks }: Props) => {
               {/* Обложка и название */}
               <div className="flex items-center gap-3 truncate">
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                  <Image src={likedTrack.image} alt="" fill className="object-cover" />
+                  <Image src={track.image} alt="" fill className="object-cover" />
                 </div>
                 <div className="flex flex-col truncate">
                   <Link
                     className="truncate text-sm font-semibold text-white hover:underline"
-                    href={`/track/${likedTrack.trackId}`}
+                    href={`/track/${track.id}`}
                   >
-                    {likedTrack.title}
+                    {track.title}
                   </Link>
                   <Link
                     className="truncate text-xs text-white/50 hover:underline"
-                    href={`/artist/${likedTrack.artistId}`}
+                    href={`/artist/${track.artistId}`}
                   >
-                    {likedTrack.artist}
+                    {track.artist}
                   </Link>
                 </div>
               </div>
 
-              {/* Альбом */}
-              <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${likedTrack.albumId}`}>
-                {likedTrack.album}
-              </Link>
+              {/* Настраиваемая колонка */}
+              {renderColumn(track)}
 
               {/* Время + Действия */}
               <div className="flex items-center justify-end gap-4 pr-2">
-                <span className="text-sm tabular-nums text-white/40">{likedTrack.duration}</span>
+                <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
                 <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
                   <MoreHorizontal size={18} />
                 </button>
