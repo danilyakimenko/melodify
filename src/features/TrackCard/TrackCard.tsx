@@ -4,16 +4,7 @@ import { Track } from '@/src/services/tracks/tracks'
 import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'
-import { Pause, Play, Heart, ListPlus, Share2, Trash2, ExternalLink } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger
-} from '@/src/shared/ui/kit/context-menu'
-import { useLikedStore } from '@/src/services/liked/useLikedStore'
+import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 
@@ -28,20 +19,6 @@ type TrackCardProps = {
 }
 
 export const TrackCard = memo(({ track, isActive, playing, progress, timeText, onPlay, onSeek }: TrackCardProps) => {
-  const router = useRouter()
-
-  const isLiked = useLikedStore(state => state.isTrackLiked(track.id))
-  const addLikedTrack = useLikedStore(state => state.addLikedTrack)
-  const removeLikedTrack = useLikedStore(state => state.removeLikedTrack)
-
-  const handleToggleLike = () => {
-    if (isLiked) {
-      removeLikedTrack(track.id)
-    } else {
-      addLikedTrack(track)
-    }
-  }
-
   const cardClasses = cn(
     "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
     "border border-white/5 bg-white/5 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 hover:border-white/10",
