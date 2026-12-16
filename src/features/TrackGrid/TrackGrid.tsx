@@ -19,20 +19,7 @@ export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
   const timeText = `${formatTime(currentTime)} / ${formatTime(duration)}`
 
   return (
-    <>
-      {/* ДИНАМИЧЕСКИЙ ФОН */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        {currentTrack ? (
-          <div
-            className="absolute inset-0 opacity-50 blur-[2px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
-            style={{ backgroundImage: `url(${currentTrack.image})` }}
-          />
-        ) : (
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-fuchsia-900/40 via-[#0a0a0a] to-[#0a0a0a]" />
-        )}
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[50px]" />
-      </div>
-
+    <section>
       {/* Сетка карточек */}
       <div className="relative z-10 rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
@@ -58,6 +45,6 @@ export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
           })}
         </div>
       </div>
-    </>
+    </section>
   )
 }

@@ -7,6 +7,7 @@ import { Header } from '@/src/features/Header'
 import React from 'react'
 import { Providers } from '@/src/app/Providers'
 import { PlayerBar } from '@/src/features/PlayerBar'
+import { DynamicBackground } from '@/src/features/DynamicBackground'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -26,10 +27,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", "font-sans", inter.variable)}
     >
-      <body className="bg-[#0a0a0a] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-fuchsia-900/20 via-[#0a0a0a] to-[#0a0a0a] text-white">
+      <body className="text-white">
         <Providers>
           <Header />
-          {children}
+          <DynamicBackground />
+          <div className="relative z-10">{children}</div>
           <PlayerBar />
         </Providers>
       </body>
