@@ -12,24 +12,26 @@ import {
 import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
 import { notFound } from 'next/navigation'
 import { getArtistById } from '@/src/shared/api/getArtistById'
+import { getTracksByArtistId } from '@/src/shared/api/getTracksByArtistId'
 
 export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params
   const artist = await getArtistById(id)
   if (!artist) notFound()
+  const tracks = await getTracksByArtistId(id)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 
-      {/* 1. Динамический фон */}
+      {/* 1. Динамический фон от аватара артиста */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          className="absolute inset-0 opacity-40 blur-[120px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
+          className="absolute inset-0 opacity-50 blur-[100px] scale-110 bg-center bg-cover"
           style={{
-            backgroundImage: `url(https://images.unsplash.com/photo-1493225457124-a1a2a5f5cb27?w=1000&h=1000&fit=crop)`,
+            backgroundImage: `url(${artist.image})`,
           }}
         />
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-[50px]" />
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       {/* 2. Основной контент */}
@@ -184,13 +186,13 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
             </div>
 
             {/* Строки */}
-            {[1, 2, 3, 4, 5].map((item, idx) => (
+            {tracks.map((track, index) => (
               <div
-                key={item}
+                key={track.id}
                 className="group grid grid-cols-[auto_1fr_1fr_auto_auto] items-center gap-6 rounded-xl px-4 py-3 transition-colors hover:bg-white/5"
               >
                 <div className="flex w-8 items-center justify-center">
-                  <span className="text-sm text-white/40 group-hover:hidden">{idx + 1}</span>
+                  <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
                   <button className="hidden text-white group-hover:block">
                     <Play size={16} fill="currentColor" />
                   </button>
@@ -199,28 +201,28 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
                 <div className="flex items-center gap-3 truncate">
                   <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
                     <Image
-                      src={`https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=100&h=100&fit=crop&q=${idx + 1}`}
-                      alt=""
+                      src={track.image}
+                      alt={track.title}
                       fill
                       className="object-cover"
                     />
                   </div>
                   <div className="flex flex-col truncate">
-                    <span className="truncate text-sm font-semibold text-white">Neon Skyline {idx + 1}</span>
-                    <span className="truncate text-xs text-white/50">Kensuke Ushio</span>
+                    <span className="truncate text-sm font-semibold text-white">{track.title}</span>
+                    <span className="truncate text-xs text-white/50">{track.artist}</span>
                   </div>
                 </div>
 
                 <div className="truncate text-sm text-white/50">
-                  Synthwave Dreams
+                  {track.album}
                 </div>
 
                 <div className="w-24 text-right text-sm tabular-nums text-white/40">
-                  {['1.2M', '980K', '750K', '610K', '540K'][idx]}
+                  {track.listeners}
                 </div>
 
                 <div className="w-16 text-right text-sm tabular-nums text-white/40">
-                  3:42
+                  {track.duration}
                 </div>
               </div>
             ))}
