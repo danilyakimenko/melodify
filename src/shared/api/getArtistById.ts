@@ -1,11 +1,11 @@
-import { Track, tracksSchema } from '@/src/shared/api/tracks'
+import { Artist, artistsSchema } from '@/src/shared/api/artist'
 
-export const getArtistById = async (id: string): Promise<Track | undefined > => {
-  const response = await fetch("http://localhost:3001/tracks")
+export const getArtistById = async (id: string): Promise<Artist | undefined > => {
+  const response = await fetch("http://localhost:3001/artists")
 
   if (!response.ok) {
-    throw new Error("Не удалось загрузить трек!")
+    throw new Error("Не удалось загрузить артиста!")
   }
 
-  return tracksSchema.parse(await response.json()).find(track => track.id === id)
+  return artistsSchema.parse(await response.json()).find(artist => artist.id === id)
 }
