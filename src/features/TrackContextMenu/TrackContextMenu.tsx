@@ -44,6 +44,8 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, children }: TrackCo
           {isPlaying ? 'Пауза' : 'Воспроизвести'}
         </ContextMenuItem>
 
+        <ContextMenuSeparator className="bg-white/10" />
+
         <ContextMenuItem onClick={() => router.push(`/track/${track.id}`)}>
           <ExternalLink className="mr-2 h-4 w-4" />
           Перейти к треку
@@ -58,6 +60,8 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, children }: TrackCo
           <ExternalLink className="mr-2 h-4 w-4" />
           Перейти к артисту
         </ContextMenuItem>
+
+        <ContextMenuSeparator className="bg-white/10" />
 
         <ContextMenuItem onClick={handleToggleLike}>
           <Heart className={cn("mr-2 h-4 w-4", isLiked && "fill-fuchsia-500 text-fuchsia-500")} />
