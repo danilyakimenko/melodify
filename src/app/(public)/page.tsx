@@ -7,11 +7,14 @@ import { authOptions } from '@/src/shared/api/authOptions'
 import { AlbumGrid } from '@/src/features/AlbumGrid'
 import { getArtists } from '@/src/services/artists/getArtists'
 import { ArtistGrid } from '@/src/features/ArtistGrid'
+import { LikedTrackGrid } from '@/src/features/LikedTrackGrid'
+import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 
 export default async function Page() {
   const tracks = await getTracks()
   const albums = await getAlbums()
   const artists = await getArtists()
+  const likedTracks = await getLikedTracks()
   const session = await getServerSession(authOptions)
 
   return (
@@ -19,6 +22,7 @@ export default async function Page() {
       <div className="container mx-auto px-4 pt-10 md:px-8">
         {session ? (
           <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30 flex flex-col gap-10">
+            <LikedTrackGrid likedTracks={likedTracks} />
             <TrackGrid initialTracks={tracks} />
             <AlbumGrid albums={albums} />
             <ArtistGrid artists={artists} />
