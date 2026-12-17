@@ -15,10 +15,9 @@ type TrackCardProps = {
   progress?: number
   timeText?: string
   onPlay: (track: Track) => void
-  onSeek: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-export const TrackCard = memo(({ track, isActive, playing, progress, timeText, onPlay, onSeek }: TrackCardProps) => {
+export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardProps) => {
   const cardClasses = cn(
     "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
     "border border-white/5 bg-white/5 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 hover:border-white/10",
@@ -68,38 +67,6 @@ export const TrackCard = memo(({ track, isActive, playing, progress, timeText, o
             <Link href={`/artist/${track.artistId}`}>{track.artist}</Link>
           </h3>
 
-          {/* Прогресс-бар */}
-          {progress !== undefined && timeText && (
-            <div className="mt-2 flex w-full flex-col gap-1.5">
-              <div className="relative flex h-3 items-center">
-                <div className="absolute h-1 w-full rounded-full bg-white/10" />
-                <div
-                  className="absolute h-1 rounded-full bg-fuchsia-400 transition-all"
-                  style={{ width: `${progress}%` }}
-                />
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={0.1}
-                  value={progress}
-                  onChange={onSeek}
-                  className="absolute h-3 w-full cursor-pointer appearance-none bg-transparent
-                      [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:appearance-none
-                      [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
-                      [&::-webkit-slider-thumb]:opacity-0 hover:[&::-webkit-slider-thumb]:opacity-100
-                      [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full
-                      [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white
-                      [&::-moz-range-thumb]:opacity-0 hover:[&::-moz-range-thumb]:opacity-100"
-                  aria-label="Перемотка"
-                />
-              </div>
-              <div className="flex justify-between text-[10px] font-medium tabular-nums text-white/40">
-                <span>{timeText.split(' / ')[0]}</span>
-                <span>{timeText.split(' / ')[1]}</span>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </TrackContextMenu>
