@@ -1,0 +1,1 @@
+export { AlbumSwiper } from './AlbumSwiper'

@@ -21,7 +21,7 @@ interface CardSwiperProps<T> {
 export const CardSwiper = <T,>({ title, icon, items, renderItem, getKey }: CardSwiperProps<T>) => {
   return (
     <Section title={title} icon={icon}>
-      <div className="relative">
+      <div className="group/swiper relative">
         <Swiper
           modules={[Navigation, FreeMode]}
           spaceBetween={16}
@@ -47,16 +47,16 @@ export const CardSwiper = <T,>({ title, icon, items, renderItem, getKey }: CardS
           ))}
         </Swiper>
 
-        {/* Кастомные кнопки навигации */}
+        {/* Кастомные кнопки навигации — видны только при наведении на секцию */}
         <button
-          className="swiper-button-prev-custom absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/70 shadow-lg backdrop-blur-xl transition-all hover:bg-black/80 hover:text-white disabled:opacity-30"
+          className="swiper-button-prev-custom absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/70 opacity-0 shadow-lg backdrop-blur-xl transition-all duration-200 hover:bg-black/80 hover:text-white group-hover/swiper:opacity-100 focus-visible:opacity-100 disabled:opacity-30"
           aria-label="Назад"
         >
           <ChevronLeft size={20} />
         </button>
 
         <button
-          className="swiper-button-next-custom absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/70 shadow-lg backdrop-blur-xl transition-all hover:bg-black/80 hover:text-white disabled:opacity-30"
+          className="swiper-button-next-custom absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/70 opacity-0 shadow-lg backdrop-blur-xl transition-all duration-200 hover:bg-black/80 hover:text-white group-hover/swiper:opacity-100 focus-visible:opacity-100 disabled:opacity-30"
           aria-label="Вперёд"
         >
           <ChevronRight size={20} />

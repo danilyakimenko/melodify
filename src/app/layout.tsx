@@ -11,6 +11,8 @@ import { DynamicBackground } from '@/src/features/DynamicBackground'
 import { LibrarySidebar } from '@/src/features/LibrarySidebar'
 import { getArtists } from '@/src/services/artists/getArtists'
 import { getAlbums } from '@/src/services/albums/getAlbums'
+import { PlayerInitializer } from '@/src/features/PlayerInitializer'
+import { getTracks } from '@/src/services/tracks/getTracks'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -24,6 +26,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const tracks = await getTracks()
   const albums = await getAlbums()
   const artists = await getArtists()
 
@@ -35,6 +38,7 @@ export default async function RootLayout({
     >
       <body className="text-white">
         <Providers>
+          <PlayerInitializer tracks={tracks} />
           <Header />
           <DynamicBackground />
           <div className="relative z-10 flex">
