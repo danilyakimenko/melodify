@@ -1,7 +1,6 @@
 'use client'
 
-import { Heart, ListPlus, Share2, Trash2, Play, Disc3, Mic2 } from 'lucide-react'
-
+import { Heart, ListPlus, Share2, Trash2, Play, Disc3, Mic2, Pause } from 'lucide-react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -9,21 +8,29 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
+import { Album } from '@/src/services/albums/album'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import Link from 'next/link'
 
 type AlbumContextMenuProps = {
+  album: Album
   children: React.ReactNode
 }
 
-export const AlbumContextMenu = ({ children }: AlbumContextMenuProps) => {
+export const AlbumContextMenu = ({ album, children }: AlbumContextMenuProps) => {
+  const { tracks, playTrack, isPlaying } = usePlayerStore()
+  const tracksFromAlbum = tracks.filter(track => track.albumId === album.id)
+  const firstTrack = tracksFromAlbum[0]
+
   return (
     <ContextMenu>
       <ContextMenuTrigger render={<div />}>{children}</ContextMenuTrigger>
 
       <ContextMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
         {/* 1. Воспроизвести альбом */}
-        <ContextMenuItem>
-          <Play className="mr-2 h-4 w-4" />
-          Воспроизвести
+        <ContextMenuItem onClick={() => playTrack(firstTrack)}>
+          {isPlaying ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
+          {isPlaying ? 'Пауза' : 'Воспроизвести'}
         </ContextMenuItem>
 
         {/* 2. Добавить альбом в очередь (или в плейлист) */}
@@ -37,13 +44,13 @@ export const AlbumContextMenu = ({ children }: AlbumContextMenuProps) => {
         {/* 3. Перейти к артисту альбома */}
         <ContextMenuItem>
           <Mic2 className="mr-2 h-4 w-4" />
-          Перейти к артисту
+          <Link href={`/artist/${album.artistId}`}>Перейти к артисту</Link>
         </ContextMenuItem>
 
         {/* 4. Перейти к странице альбома */}
         <ContextMenuItem>
           <Disc3 className="mr-2 h-4 w-4" />
-          Перейти к альбому
+          <Link href={`/album/${album.id}`}>Перейти к альбому</Link>
         </ContextMenuItem>
 
         <ContextMenuSeparator className="bg-white/10" />

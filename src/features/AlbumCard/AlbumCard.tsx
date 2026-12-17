@@ -8,10 +8,10 @@ interface Props {
   album: Album,
 }
 export const AlbumCard = ({ album }:Props) => {
+
   return (
-    <AlbumContextMenu key={album.id}>
+    <AlbumContextMenu album={album}>
       <Link
-        key={album.id}
         href={`/album/${album.id}`}
         className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
       >
