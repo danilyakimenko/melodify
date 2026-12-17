@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart, ListPlus, Share2, Mic2, Music2, UserPlus, Radio } from 'lucide-react'
+import { ListPlus, Share2, Mic2, Music2, UserPlus, Radio } from 'lucide-react'
 
 import {
   ContextMenu,
