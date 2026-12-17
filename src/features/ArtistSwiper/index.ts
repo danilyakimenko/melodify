@@ -1,0 +1,1 @@
+export { ArtistSwiper } from './ArtistSwiper'

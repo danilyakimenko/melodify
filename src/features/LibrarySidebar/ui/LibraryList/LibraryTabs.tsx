@@ -49,7 +49,7 @@ export const LibraryTabs = ({ albums, artists }: Props) => {
         ))}
 
         {activeTab === 'artists' && artists.map((artist) => (
-          <ArtistCard artist={artist} key={artist.id} />
+          <ArtistCard artist={artist} variant="row" key={artist.id} />
         ))}
       </div>
     </div>

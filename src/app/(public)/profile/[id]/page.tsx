@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Settings, Clock, Star, Hash, Heart } from 'lucide-react'
+import { Settings, Clock, Star, Hash, Heart, Album, GalleryVerticalEnd } from 'lucide-react'
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
@@ -7,10 +7,14 @@ import { SignOutButton } from '@/src/features/SignOutButton'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { TracksList } from '@/src/features/TracksList'
 import { Track } from '@/src/services/tracks/tracks'
+import { getAlbums } from '@/src/services/albums/getAlbums'
+import { getArtists } from '@/src/services/artists/getArtists'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
   const likedTracks = await getLikedTracks()
+  const albums = await getAlbums()
+  const artists = await getArtists()
 
   const normalizedTracks: Track[] = likedTracks.map(track => ({
     ...track,
@@ -76,19 +80,19 @@ export default async function ProfilePage() {
         {/* Статистика (теперь 3 карточки) */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-            <Clock size={20} className="mb-2 text-fuchsia-400" />
-            <span className="text-2xl font-bold">128</span>
-            <span className="text-xs text-white/50">Часов прослушано</span>
-          </div>
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Heart size={20} className="mb-2 text-violet-400" />
             <span className="text-2xl font-bold">{likedTracks.length}</span>
-            <span className="text-xs text-white/50">Любимых треков</span>
+            <span className="text-xs text-white/50">Треков</span>
+          </div>
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+            <GalleryVerticalEnd size={20} className="mb-2 text-violet-400" />
+            <span className="text-2xl font-bold">{albums.length}</span>
+            <span className="text-xs text-white/50">Альбомов</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <Star size={20} className="mb-2 text-yellow-400" />
-            <span className="text-2xl font-bold">7</span>
-            <span className="text-xs text-white/50">Подписок</span>
+            <span className="text-2xl font-bold">{artists.length}</span>
+            <span className="text-xs text-white/50">Артистов</span>
           </div>
         </div>
 
