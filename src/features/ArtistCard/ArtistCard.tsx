@@ -10,7 +10,7 @@ interface Props {
 
 export const ArtistCard = ({ artist }:Props) => {
   return (
-    <ArtistContextMenu>
+    <ArtistContextMenu artist={artist}>
       <Link
         href={`/artist/${artist.id}`}
         className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
