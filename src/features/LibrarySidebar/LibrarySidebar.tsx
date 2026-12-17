@@ -1,7 +1,10 @@
+'use client'
+
 import { Plus, Search, Library, ChevronRight } from 'lucide-react'
 import { LibraryTabs } from '@/src/features/LibrarySidebar/ui/LibraryList'
 import { Album } from '@/src/services/albums/album'
 import { Artist } from '@/src/services/artists/artist'
+import { useRef, useState } from 'react'
 
 interface Props {
   albums: Album[]
@@ -9,6 +12,17 @@ interface Props {
 }
 
 export const LibrarySidebar = ({ albums, artists }: Props) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [inputValue, setInputValue] = useState<string>('')
+
+  const filteredAlbums = inputValue.trim().length === 0 ? [] : albums.filter(album =>
+    album.title.toLowerCase().includes(inputValue.toLowerCase()) ||
+    album.artist.toLowerCase().includes(inputValue.toLowerCase()))
+
+  const filteredArtists = inputValue.trim().length === 0 ? [] : artists.filter(artist =>
+    artist.name.toLowerCase().includes(inputValue.toLowerCase()) ||
+    artist.genres.some(genre => genre.toLowerCase().includes(inputValue.toLowerCase())))
+
   return (
     <aside className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden bg-black/40 p-4 backdrop-blur-xl lg:flex">
 
@@ -41,15 +55,20 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
         <div className="flex items-center gap-2">
           <Search size={14} />
           <input
+            ref={inputRef}
             placeholder="Поиск..."
             className="bg-transparent outline-none placeholder:text-white/40"
+            value={inputValue}
+            onChange={(event) => setInputValue(event.target.value)}
           />
         </div>
-        <span>Недавние</span>
       </div>
 
       {/* Фильтры + список */}
-      <LibraryTabs albums={albums} artists={artists} />
+      <LibraryTabs
+        albums={filteredAlbums.length > 0 ? filteredAlbums: albums}
+        artists={filteredArtists.length > 0 ? filteredArtists: artists}
+      />
     </aside>
   )
 }
