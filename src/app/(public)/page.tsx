@@ -2,14 +2,16 @@ import { getTracks } from '@/src/services/tracks/getTracks'
 import { getAlbums } from '@/src/services/albums/getAlbums'
 import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
 import { getServerSession } from 'next-auth'
-
 import { TrackGrid } from '@/src/features/TrackGrid'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { AlbumGrid } from '@/src/features/AlbumGrid'
+import { getArtists } from '@/src/services/artists/getArtists'
+import { ArtistGrid } from '@/src/features/ArtistGrid'
 
 export default async function Page() {
   const tracks = await getTracks()
   const albums = await getAlbums()
+  const artists = await getArtists()
   const session = await getServerSession(authOptions)
 
   return (
@@ -17,8 +19,9 @@ export default async function Page() {
       <div className="container mx-auto px-4 pt-10 md:px-8">
         {session ? (
           <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30 flex flex-col gap-10">
-            <AlbumGrid albums={albums} />
             <TrackGrid initialTracks={tracks} />
+            <AlbumGrid albums={albums} />
+            <ArtistGrid artists={artists} />
           </div>
         ) : (
           <UnauthorizedPrompt />
