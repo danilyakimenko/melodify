@@ -5,15 +5,30 @@ import { CardSwiper } from '@/src/features/CardSwiper'
 import { Track } from '@/src/services/tracks/tracks'
 import { TrackCard } from '@/src/features/TrackCard'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import { LikedTrack } from '@/src/services/liked/likedTracks'
 
-export const TrackSwiper = ({ tracks }: { tracks: Track[] }) => {
+interface Props {
+  tracks: Track[] | LikedTrack[]
+  title: string
+  isLikedTracks?: boolean
+}
+
+export const TrackSwiper = ({ tracks, title, isLikedTracks = false }: Props) => {
   const { currentTrack, isPlaying, playTrack } = usePlayerStore()
+
+
+  const normalizedTracks: Track[] = isLikedTracks
+    ? (tracks as LikedTrack[]).map((lt) => ({
+      ...lt,
+      id: lt.trackId,
+    }))
+    : (tracks as Track[])
 
   return (
     <CardSwiper
-      title="Треки"
+      title={title}
       icon={Music}
-      items={tracks}
+      items={normalizedTracks}
       getKey={(track) => track.id}
       renderItem={(track) => {
         const isActive = currentTrack?.id === track.id

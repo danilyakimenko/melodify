@@ -4,7 +4,6 @@ import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { getArtists } from '@/src/services/artists/getArtists'
-import { LikedTrackGrid } from '@/src/features/LikedTrackGrid'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { ArtistSwiper } from '@/src/features/ArtistSwiper'
 import { AlbumSwiper } from '@/src/features/AlbumSwiper'
@@ -22,8 +21,8 @@ export default async function Page() {
       <div className="container mx-auto px-4 pt-10 md:px-8">
         {session ? (
           <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30 flex flex-col gap-10 pb-36">
-            <LikedTrackGrid likedTracks={likedTracks} />
-            <TrackSwiper tracks={tracks} />
+            <TrackSwiper tracks={likedTracks} isLikedTracks title="Любимые треки" />
+            <TrackSwiper tracks={tracks} title="Треки" />
             <AlbumSwiper albums={albums} />
             <ArtistSwiper artists={artists} />
           </div>
