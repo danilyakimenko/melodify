@@ -1,28 +1,16 @@
-import { Disc3, Play } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Disc3, Play } from 'lucide-react'
 import { Album } from '@/src/services/albums/album'
+import { Section } from '@/src/shared/ui/Section'
 
 interface Props {
   albums: Album[]
 }
 
-export const AlbumGrid = ({ albums }:Props) => {
+export const AlbumGrid = ({ albums }: Props) => {
   return (
-    <section>
-      <div className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Disc3 className="text-fuchsia-400" size={24} />
-          <h2 className="text-2xl font-bold tracking-tight">Альбомы</h2>
-        </div>
-        <Link
-          href="/albums"
-          className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          Показать все
-        </Link>
-      </div>
-
+    <Section title="Альбомы" icon={Disc3}>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
         {albums.map((album) => (
           <Link
@@ -51,6 +39,6 @@ export const AlbumGrid = ({ albums }:Props) => {
           </Link>
         ))}
       </div>
-    </section>
+    </Section>
   )
 }

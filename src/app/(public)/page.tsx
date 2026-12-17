@@ -16,7 +16,7 @@ export default async function Page() {
     <main className="relative min-h-screen text-white">
       <div className="container mx-auto px-4 pt-10 md:px-8">
         {session ? (
-          <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30">
+          <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30 flex flex-col gap-10">
             <AlbumGrid albums={albums} />
             <TrackGrid initialTracks={tracks} />
           </div>

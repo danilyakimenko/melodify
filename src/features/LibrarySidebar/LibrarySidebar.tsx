@@ -57,7 +57,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
           <input
             ref={inputRef}
             placeholder="Поиск..."
-            className="bg-transparent outline-none placeholder:text-white/40"
+            className="bg-transparent outline-none text-white placeholder:text-white/40 "
             value={inputValue}
             onChange={(event) => setInputValue(event.target.value)}
           />

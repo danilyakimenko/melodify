@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect } from 'react'
+import { Music2 } from 'lucide-react'
 import { TrackCard } from '@/src/features/TrackCard'
 import { formatTime } from '@/src/shared/lib/formatTime'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { Track } from '@/src/services/tracks/tracks'
+import { Section } from '@/src/shared/ui/Section'
 
 export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
   const { tracks, currentTrack, isPlaying, currentTime, duration, playTrack, setCurrentTime, audio, initPlayer } = usePlayerStore()
@@ -19,11 +21,10 @@ export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
   const timeText = `${formatTime(currentTime)} / ${formatTime(duration)}`
 
   return (
-    <section>
-      {/* Сетка карточек */}
-      <div className="relative z-10 rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
+    <Section title="Треки" icon={Music2}>
+      <div className="relative z-10">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {tracks.slice(0, 6).map((track) => { // Рендер только 6 карточек
+          {tracks.slice(0, 6).map((track) => {
             const isActive = currentTrack?.id === track.id
 
             return (
@@ -45,6 +46,6 @@ export const TrackGrid = ({ initialTracks }: { initialTracks: Track[] }) => {
           })}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
