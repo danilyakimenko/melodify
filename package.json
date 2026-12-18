@@ -10,7 +10,6 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "server": "json-server --port 3001 db.json5",
     "postinstall": "prisma skills sync || exit 0",
     "prisma": {
       "seed": "tsx prisma/seed.ts"
@@ -24,7 +23,6 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
-    "json-server": "^1.0.0-beta.15",
     "json5": "^2.2.3",
     "lucide-react": "^1.88.0",
     "next": "16.4.6",
