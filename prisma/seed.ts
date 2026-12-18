@@ -1,11 +1,7 @@
-import { PrismaClient } from '@prisma/client'
-import { PrismaNeon } from '@prisma/adapter-neon'
 import fs from 'fs'
 import path from 'path'
 import JSON5 from 'json5'
-
-const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! })
-const prisma = new PrismaClient({ adapter })
+import { prisma } from '@/src/shared/lib/prisma'
 
 async function main() {
   const db = JSON5.parse(fs.readFileSync(path.join(process.cwd(), 'db.json5'), 'utf8'))

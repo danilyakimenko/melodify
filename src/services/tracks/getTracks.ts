@@ -1,11 +1,8 @@
-import { Tracks, tracksSchema } from '@/src/services/tracks/tracks'
+import { Track } from '@prisma/client'
+import { prisma } from '@/src/shared/lib/prisma'
 
-export const getTracks = async (): Promise<Tracks> => {
-  const response = await fetch("http://localhost:3001/tracks")
-
-  if (!response.ok) {
-    throw new Error("Не удалось загрузить треки!")
-  }
-
-  return tracksSchema.parse(await response.json())
+export const getTracks = async (): Promise<Track[]> => {
+  return prisma.track.findMany({
+    orderBy: { createdAt: 'desc' },
+  })
 }
