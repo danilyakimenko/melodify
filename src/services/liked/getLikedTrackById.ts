@@ -1,15 +1,8 @@
-import { likedTracksSchema, type LikedTrack } from '@/src/services/liked/likedTracks'
+import { LikedTrack } from '@prisma/client'
+import { prisma } from '@/src/shared/lib/prisma'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'
-
-export const getLikedTrackById = async (
-  trackId: string
-): Promise<LikedTrack | null> => {
-  const res = await fetch(`${API_URL}/likedTracks`)
-  if (!res.ok) {
-    throw new Error(`Не удалось загрузить любимые треки: ${res.status}`)
-  }
-  const items = likedTracksSchema.parse(await res.json())
-
-  return items.find(item => item.trackId === trackId) ?? null
+export const getLikedTrackById = (id: string): Promise<LikedTrack | null> => {
+  return prisma.likedTrack.findUnique({
+    where: { id }
+  })
 }
