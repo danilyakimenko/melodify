@@ -13,6 +13,7 @@ import { getArtists } from '@/src/services/artists/getArtists'
 import { getAlbums } from '@/src/services/albums/getAlbums'
 import { PlayerInitializer } from '@/src/features/PlayerInitializer'
 import { getTracks } from '@/src/services/tracks/getTracks'
+import { NowPlayingSidebar } from '@/src/features/NowPlayingSidebar'
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -41,6 +42,7 @@ export default async function RootLayout({
           <PlayerInitializer tracks={tracks} />
           <Header />
           <DynamicBackground />
+          <NowPlayingSidebar />
           <div className="relative z-10 flex">
             <LibrarySidebar albums={albums} artists={artists} />
             <div className="flex-1">{children}</div>
