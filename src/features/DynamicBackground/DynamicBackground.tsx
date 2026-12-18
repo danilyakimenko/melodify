@@ -6,7 +6,7 @@ export const DynamicBackground = () => {
   const { currentTrack } = usePlayerStore()
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none">
+    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
       {currentTrack ? (
         <div
           className="absolute inset-0 opacity-50 blur-[2px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"

@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode, useRef } from 'react'
+import { ReactNode, useRef, useState } from 'react'
 import { LucideIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { FreeMode } from 'swiper/modules'
@@ -9,6 +9,7 @@ import 'swiper/css'
 import 'swiper/css/free-mode'
 
 import { Section } from '@/src/shared/ui/Section'
+import { cn } from '@/src/shared/lib/utils'
 
 interface CardSwiperProps<T> {
   title: string
@@ -20,6 +21,7 @@ interface CardSwiperProps<T> {
 
 export const CardSwiper = <T,>({ title, icon, items, renderItem, getKey }: CardSwiperProps<T>) => {
   const swiperRef = useRef<SwiperType | null>(null)
+  const [initialized, setInitialized] = useState(false)
 
   return (
     <Section title={title} icon={icon}>
@@ -32,6 +34,7 @@ export const CardSwiper = <T,>({ title, icon, items, renderItem, getKey }: CardS
           slidesPerGroup={3}
           onSwiper={(swiper) => {
             swiperRef.current = swiper
+            setInitialized(true)
           }}
           breakpoints={{
             640: { slidesPerView: 2.5, slidesPerGroup: 3 },
@@ -39,10 +42,13 @@ export const CardSwiper = <T,>({ title, icon, items, renderItem, getKey }: CardS
             1024: { slidesPerView: 4.5, slidesPerGroup: 3 },
             1280: { slidesPerView: 5.5, slidesPerGroup: 3 },
           }}
-          className="!px-1 !py-2"
+          className={cn(
+            "!px-1 !py-2 overflow-hidden transition-opacity duration-200",
+            !initialized && "opacity-0"
+          )}
         >
           {items.map((item) => (
-            <SwiperSlide key={getKey(item)}>
+            <SwiperSlide className="!h-auto overflow-hidden" key={getKey(item)}>
               {renderItem(item)}
             </SwiperSlide>
           ))}

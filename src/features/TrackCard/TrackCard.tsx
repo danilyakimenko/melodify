@@ -19,7 +19,7 @@ type TrackCardProps = {
 
 export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardProps) => {
   const cardClasses = cn(
-    "group relative flex h-full flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
+    "group relative flex flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
     "border border-white/5 bg-white/5 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 hover:border-white/10",
     "data-[popup-open]:bg-white/10 data-[popup-open]:-translate-y-1 data-[popup-open]:shadow-xl data-[popup-open]:shadow-black/20 data-[popup-open]:border-white/10",
     isActive && "border-fuchsia-500/30 bg-gradient-to-b from-fuchsia-500/20 to-violet-600/10 shadow-[0_0_20px_rgba(232,121,249,0.15)]"
