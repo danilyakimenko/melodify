@@ -1,11 +1,8 @@
-import { Artists, artistsSchema } from '@/src/services/artists/artist'
+import { Artist } from '@prisma/client'
+import { prisma } from '@/src/shared/lib/prisma'
 
-export const getArtists = async (): Promise<Artists> => {
-  const response = await fetch("http://localhost:3001/artists")
-
-  if (!response.ok) {
-    throw new Error("Не удалось загрузить артистов!")
-  }
-
-  return artistsSchema.parse(await response.json())
+export const getArtists = async (): Promise<Artist[]> => {
+  return prisma.artist.findMany({
+    orderBy: { createdAt: 'desc'}
+  })
 }
