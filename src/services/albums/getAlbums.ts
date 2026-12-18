@@ -1,11 +1,8 @@
-import { Albums, albumsSchema } from '@/src/services/albums/album'
+import { Album } from '@prisma/client'
+import { prisma } from '@/src/shared/lib/prisma'
 
-export const getAlbums = async (): Promise<Albums> => {
-  const response = await fetch("http://localhost:3001/albums")
-
-  if (!response.ok) {
-    throw new Error("Не удалось загрузить альбомы!")
-  }
-
-  return albumsSchema.parse(await response.json())
+export const getAlbums = async (): Promise<Album[]> => {
+  return prisma.album.findMany({
+    orderBy: { createdAt: 'desc'}
+  })
 }
