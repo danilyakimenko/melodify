@@ -10,13 +10,22 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "server": "json-server --port 3001 db.json5"
+    "server": "json-server --port 3001 db.json5",
+    "postinstall": "prisma skills sync || exit 0",
+    "prisma": {
+      "seed": "tsx prisma/seed.ts"
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "dotenv": "^18.0.10",
     "json-server": "^1.0.0-beta.15",
+    "json5": "^2.2.3",
     "lucide-react": "^1.88.0",
     "next": "16.4.6",
     "next-auth": "^4.24.15",
@@ -39,7 +48,9 @@
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

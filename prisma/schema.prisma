@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Artist {
+  id               String   @id @default(cuid())
+  name             String
+  image            String?
+  bio              String?
+  genres           String[]
+  country          String?
+  members          String[]
+  website          String?
+  socials          Json? // массив объектов { name, url }
+  monthlyListeners Int      @default(0)
+  followers        Int      @default(0)
+  albums           Album[]
+  tracks           Track[]
+  createdAt        DateTime @default(now())
+}
+
+model Album {
+  id          String   @id @default(cuid())
+  title       String
+  artistId    String
+  artist      Artist   @relation(fields: [artistId], references: [id])
+  image       String?
+  year        Int?
+  description String?
+  tracks      Track[]
+  createdAt   DateTime @default(now())
+}
+
+model Track {
+  id        String       @id @default(cuid())
+  title     String
+  artistId  String
+  artist    Artist       @relation(fields: [artistId], references: [id])
+  albumId   String?
+  album     Album?       @relation(fields: [albumId], references: [id])
+  listeners Int          @default(0)
+  duration  String?
+  image     String?
+  audio     String
+  likedBy   LikedTrack[]
+  createdAt DateTime     @default(now())
+}
+
+model User {
+  id            String       @id @default(cuid())
+  name          String?
+  email         String?      @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+  likedTracks   LikedTrack[]
+  createdAt     DateTime     @default(now())
+}
+
+model LikedTrack {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trackId   String
+  track     Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, trackId])
+}
+
+// Модели для NextAuth (Prisma Adapter)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
