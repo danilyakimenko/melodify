@@ -1,5 +1,8 @@
-import { Artist, Track } from '@prisma/client'
-
-export type PlayerTrack = Pick<Track, 'id' | 'title' | 'audio' | 'image' | 'artistId'> & {
-  artist: Pick<Artist, 'name'>
+export type PlayerTrack = {
+  id: string
+  title: string
+  audio: string
+  image: string | null
+  artistId: string
+  artist: { name: string }
 }

@@ -41,7 +41,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
   const visibleTracks = isExpanded ? tracks : tracks.slice(0, initialCount)
   const hasMore = tracks.length > initialCount
 
-  const renderColumn = (track: TrackWithArtist) => {
+  const renderColumn = (track: TrackListItem) => {
     switch (columnName) {
       case 'album':
         return (

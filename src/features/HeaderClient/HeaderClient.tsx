@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Session } from 'next-auth'
-import { Track } from '@/src/services/tracks/tracks'
+
 import { Button, buttonVariants } from '@/src/shared/ui/kit/Button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/src/shared/ui/kit/InputGroup'
 import { SearchIcon } from 'lucide-react'
@@ -10,8 +10,8 @@ import Link from 'next/link'
 import { signOut } from 'next-auth/react'
 import Image from 'next/image'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
-import { Album } from '@/src/services/albums/album'
-import { Artist } from '@/src/services/artists/artist'
+import { Album, Artist, Track } from '@prisma/client'
+
 
 interface Props {
   session: Session | null
