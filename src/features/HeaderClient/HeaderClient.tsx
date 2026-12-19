@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Session } from 'next-auth'
-
 import { Button, buttonVariants } from '@/src/shared/ui/kit/Button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/src/shared/ui/kit/InputGroup'
 import { SearchIcon } from 'lucide-react'
@@ -10,35 +9,47 @@ import Link from 'next/link'
 import { signOut } from 'next-auth/react'
 import Image from 'next/image'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
-import { Album, Artist, Track } from '@prisma/client'
-
+import { searchAll, SearchResult } from '@/src/services/search/searchAll'
 
 interface Props {
   session: Session | null
   profileId?: string
-  tracks: Track[]
-  albums: Album[]
-  artists: Artist[]
 }
 
-export const HeaderClient = ({ session, profileId, tracks, albums, artists }: Props) => {
+export const HeaderClient = ({ session, profileId }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
-  const [inputValue, setInputValue] = useState<string>('')
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const [inputValue, setInputValue] = useState('')
+  const [results, setResults] = useState<SearchResult>({ tracks: [], albums: [], artists: [] })
+  const [isLoading, setIsLoading] = useState(false)
 
-  const filteredTracks = inputValue.trim().length === 0 ? [] : tracks.filter(track =>
-    track.title.toLowerCase().includes(inputValue.toLowerCase()) ||
-    track.artist.toLowerCase().includes(inputValue.toLowerCase()))
+  // Серверный поиск с debounce
+  useEffect(() => {
+    const q = inputValue.trim()
+    if (!q) {
+      setResults({ tracks: [], albums: [], artists: [] })
+      setIsLoading(false)
+      return
+    }
 
-  const filteredAlbums = inputValue.trim().length === 0 ? [] : albums.filter(album =>
-    album.title.toLowerCase().includes(inputValue.toLowerCase()) ||
-    album.artist.toLowerCase().includes(inputValue.toLowerCase()))
+    setIsLoading(true)
+    const timer = setTimeout(async () => {
+      try {
+        const data = await searchAll(q)
+        setResults(data)
+      } catch (error) {
+        console.error('Search failed:', error)
+        setResults({ tracks: [], albums: [], artists: [] })
+      } finally {
+        setIsLoading(false)
+      }
+    }, 300)
 
-  const filteredArtists = inputValue.trim().length === 0 ? [] : artists.filter(artist =>
-    artist.name.toLowerCase().includes(inputValue.toLowerCase()) ||
-    artist.genres.some(genre => genre.toLowerCase().includes(inputValue.toLowerCase())))
+    return () => clearTimeout(timer)
+  }, [inputValue])
 
-  const hasResults = filteredTracks.length > 0 || filteredAlbums.length > 0 || filteredArtists.length > 0
+  const hasResults =
+    results.tracks.length > 0 || results.albums.length > 0 || results.artists.length > 0
 
   const handleResultClick = () => {
     setIsSearchOpen(false)
@@ -71,9 +82,7 @@ export const HeaderClient = ({ session, profileId, tracks, albums, artists }: Pr
 
         {/* Поиск */}
         <div className="relative w-full max-w-[500px]">
-          <InputGroup
-            className="w-full border border-white/10 bg-white/5 focus-within:border-fuchsia-500/50 focus-within:bg-white/10 transition-all"
-          >
+          <InputGroup className="w-full border border-white/10 bg-white/5 focus-within:border-fuchsia-500/50 focus-within:bg-white/10 transition-all">
             <InputGroupInput
               placeholder="Поиск..."
               className="bg-transparent text-sm text-white placeholder:text-white/40 focus-visible:ring-0"
@@ -99,28 +108,38 @@ export const HeaderClient = ({ session, profileId, tracks, albums, artists }: Pr
               onMouseDown={(e) => e.preventDefault()}
             >
               <div className="p-3">
-                {hasResults ? (
+                {isLoading ? (
+                  <div className="flex items-center justify-center py-10 text-center">
+                    <SearchIcon size={32} className="mb-3 animate-pulse text-white/20" />
+                    <p className="text-sm font-medium text-white/60">Поиск...</p>
+                  </div>
+                ) : hasResults ? (
                   <div className="flex flex-col gap-2">
 
                     {/* ТРЕКИ */}
-                    {filteredTracks.length > 0 && (
+                    {results.tracks.length > 0 && (
                       <div>
                         <div className="px-3 py-2 text-sm font-semibold uppercase tracking-wider text-white/40">
                           Треки
                         </div>
-                        {filteredTracks.slice(0, 3).map(({ id, image, title, artist }) => ( // Отображение только первых 3-х треков
+                        {results.tracks.map((track) => (
                           <Link
                             className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
-                            href={`/track/${id}`}
-                            key={`track-${id}`}
+                            href={`/track/${track.id}`}
+                            key={`track-${track.id}`}
                             onClick={handleResultClick}
                           >
                             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                              <Image src={image} alt={title} fill className="object-cover" />
+                              <Image
+                                src={track.image ?? '/images/Default_Track.jpg'}
+                                alt={track.title}
+                                fill
+                                className="object-cover"
+                              />
                             </div>
                             <div className="flex flex-col overflow-hidden">
-                              <span className="truncate text-base font-semibold text-white">{title}</span>
-                              <span className="truncate text-sm text-white/50">{artist}</span>
+                              <span className="truncate text-base font-semibold text-white">{track.title}</span>
+                              <span className="truncate text-sm text-white/50">{track.artist.name}</span>
                             </div>
                           </Link>
                         ))}
@@ -128,24 +147,29 @@ export const HeaderClient = ({ session, profileId, tracks, albums, artists }: Pr
                     )}
 
                     {/* АЛЬБОМЫ */}
-                    {filteredAlbums.length > 0 && (
+                    {results.albums.length > 0 && (
                       <div>
                         <div className="px-3 py-2 text-sm font-semibold uppercase tracking-wider text-white/40">
                           Альбомы
                         </div>
-                        {filteredAlbums.map(({ id, image, title, artist }) => (
+                        {results.albums.map((album) => (
                           <Link
                             className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
-                            href={`/album/${id}`}
-                            key={`album-${id}`}
+                            href={`/album/${album.id}`}
+                            key={`album-${album.id}`}
                             onClick={handleResultClick}
                           >
                             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                              <Image src={image} alt={title} fill className="object-cover" />
+                              <Image
+                                src={album.image ?? '/images/Default_Track.jpg'}
+                                alt={album.title}
+                                fill
+                                className="object-cover"
+                              />
                             </div>
                             <div className="flex flex-col overflow-hidden">
-                              <span className="truncate text-base font-semibold text-white">{title}</span>
-                              <span className="truncate text-sm text-white/50">{artist}</span>
+                              <span className="truncate text-base font-semibold text-white">{album.title}</span>
+                              <span className="truncate text-sm text-white/50">{album.artist.name}</span>
                             </div>
                           </Link>
                         ))}
@@ -153,23 +177,28 @@ export const HeaderClient = ({ session, profileId, tracks, albums, artists }: Pr
                     )}
 
                     {/* АРТИСТЫ */}
-                    {filteredArtists.length > 0 && (
+                    {results.artists.length > 0 && (
                       <div>
                         <div className="px-3 py-2 text-sm font-semibold uppercase tracking-wider text-white/40">
                           Артисты
                         </div>
-                        {filteredArtists.map(({ id, image, name }) => (
+                        {results.artists.map((artist) => (
                           <Link
                             className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-white/10"
-                            href={`/artist/${id}`}
-                            key={`artist-${id}`}
+                            href={`/artist/${artist.id}`}
+                            key={`artist-${artist.id}`}
                             onClick={handleResultClick}
                           >
                             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
-                              <Image src={image} alt={name} fill className="object-cover" />
+                              <Image
+                                src={artist.image ?? '/images/Default_Track.jpg'}
+                                alt={artist.name}
+                                fill
+                                className="object-cover"
+                              />
                             </div>
                             <div className="flex flex-col overflow-hidden">
-                              <span className="truncate text-base font-semibold text-white">{name}</span>
+                              <span className="truncate text-base font-semibold text-white">{artist.name}</span>
                               <span className="truncate text-sm text-white/50">Исполнитель</span>
                             </div>
                           </Link>
