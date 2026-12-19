@@ -1,10 +1,10 @@
 import { create } from 'zustand'
-import { Track } from '@prisma/client'
+import { TrackWithArtist } from '@/src/services/tracks/types'
 
 
 interface PlayerState {
-  tracks: Track[]
-  currentTrack: Track | null
+  tracks: TrackWithArtist[]
+  currentTrack: TrackWithArtist | null
   isPlaying: boolean
   currentTime: number
   duration: number
@@ -12,8 +12,8 @@ interface PlayerState {
   isShuffle: boolean
 
 
-  initPlayer: (tracks: Track[]) => void
-  playTrack: (track: Track) => void
+  initPlayer: (tracks: TrackWithArtist[]) => void
+  playTrack: (track: TrackWithArtist) => void
   playRandomTrack: (shouldPlay?: boolean) => void
   playTrackByDirection: (direction: 'next' | 'prev') => void
   togglePlayPause: () => void

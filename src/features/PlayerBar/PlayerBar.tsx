@@ -77,7 +77,7 @@ export const PlayerBar = () => {
             {currentTrack ? (
               <>
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-lg">
-                  <Image src={currentTrack.image} fill alt={currentTrack.title} className="object-cover" />
+                  <Image src={currentTrack.image ?? '/images/Default_Track.jpg'} fill alt={currentTrack.title} className="object-cover" />
                 </div>
                 <div className="flex flex-col overflow-hidden">
                   <Link
@@ -90,7 +90,7 @@ export const PlayerBar = () => {
                     className="truncate text-xs text-white/60 hover:underline"
                     href={`/artist/${currentTrack.artistId}`}
                   >
-                    {currentTrack.artist}</Link>
+                    {currentTrack.artist.name}</Link>
                 </div>
               </>
             ) : (

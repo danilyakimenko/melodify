@@ -43,7 +43,7 @@ export const NowPlayingSidebar = () => {
           {/* Обложка */}
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
             <Image
-              src={currentTrack.image}
+              src={currentTrack.image ?? '/images/Default_Track.jpg'}
               alt={currentTrack.title}
               fill
               className="object-cover"
@@ -58,7 +58,7 @@ export const NowPlayingSidebar = () => {
                 href={`/artist/${currentTrack.artistId}`}
                 className="truncate text-sm text-white/60 hover:underline"
               >
-                {currentTrack.artist}
+                {currentTrack.artist.name}
               </Link>
             </div>
             <button
@@ -94,7 +94,7 @@ export const NowPlayingSidebar = () => {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
             <h3 className="mb-2 text-sm font-semibold text-white">Об исполнителе</h3>
             <p className="text-xs leading-relaxed text-white/60">
-              {currentTrack.artist} — это проект, сочетающий элементы современного рэпа,
+              {currentTrack.artist.name} — это проект, сочетающий элементы современного рэпа,
               электроники и атмосферного звучания.
             </p>
           </div>

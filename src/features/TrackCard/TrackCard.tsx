@@ -36,7 +36,7 @@ export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardPr
         >
           <Image
             className="object-cover transition-transform duration-500 group-hover:scale-110 group-data-[popup-open]:scale-110"
-            src={track.image}
+            src={track.image ?? "/images/Default_Track.jpg"}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
             alt={track.title}
