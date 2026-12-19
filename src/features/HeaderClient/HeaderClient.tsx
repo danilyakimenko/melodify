@@ -2,18 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Session } from 'next-auth'
-import { Button, buttonVariants } from '@/src/shared/ui/kit/Button'
+import { buttonVariants } from '@/src/shared/ui/kit/Button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/src/shared/ui/kit/InputGroup'
 import { SearchIcon } from 'lucide-react'
 import Link from 'next/link'
-import { signOut } from 'next-auth/react'
 import Image from 'next/image'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { searchAll, SearchResult } from '@/src/services/search/searchAll'
+import { ProfileButton } from '@/src/features/ProfileButton'
+import { SignOutButton } from '@/src/features/SignOutButton'
+import { LoginButton } from '@/src/features/LoginButton'
+import { RegisterButton } from '@/src/features/RegisterButton'
 
 interface Props {
   session: Session | null
-  profileId?: string
+  profileId: string
 }
 
 export const HeaderClient = ({ session, profileId }: Props) => {
@@ -237,38 +240,13 @@ export const HeaderClient = ({ session, profileId }: Props) => {
         <div className="flex items-center gap-3">
           {session ? (
             <>
-              <Button
-                className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
-                variant="ghost"
-                nativeButton={false}
-                render={<Link href={`/profile/${profileId}`}></Link>}
-              >
-                Профиль
-              </Button>
-              <Button
-                className="rounded-full bg-white text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all  hover:bg-fuchsia-400 hover:shadow-[0_0_20px_rgba(232,121,249,0.4)] hover:text-white"
-                onClick={() => signOut()}
-              >
-                Выйти
-              </Button>
+              <ProfileButton profileId={profileId} />
+              <SignOutButton />
             </>
           ) : (
             <>
-              <Button
-                variant="ghost"
-                nativeButton={false}
-                render={<Link href="/auth/login"></Link>}
-                className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
-              >
-                Войти
-              </Button>
-              <Button
-                className="rounded-full bg-white text-sm font-semibold text-black shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all  hover:bg-fuchsia-400 hover:shadow-[0_0_20px_rgba(232,121,249,0.4)] hover:text-white"
-                nativeButton={false}
-                render={<Link href="/auth/register"></Link>}
-              >
-                Зарегистрироваться
-              </Button>
+              <LoginButton />
+              <RegisterButton />
             </>
           )}
         </div>

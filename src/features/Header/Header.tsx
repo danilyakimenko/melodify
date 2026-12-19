@@ -4,7 +4,10 @@ import { authOptions } from '@/src/shared/api/authOptions'
 
 export const Header = async () => {
   const session = await getServerSession(authOptions)
-  const profileId = session?.user?.id
+
+  if (!session) throw new Error('Пользователь не авторизован')
+
+  const profileId = session.user.id
 
   return (
     <HeaderClient
