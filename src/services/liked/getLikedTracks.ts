@@ -1,10 +1,14 @@
 import { prisma } from '@/src/shared/lib/prisma'
-import { Track } from '@prisma/client'
+import { TrackWithArtist } from '@/src/services/tracks/types'
 
-export const getLikedTracks = async (userId: string): Promise<Track[]> => {
+export const getLikedTracks = async (userId: string): Promise<TrackWithArtist[]> => {
   const likedTracks = await prisma.likedTrack.findMany({
     where: { userId },
-    include: { track: true},
+    include: {
+      track: {
+        include: { artist: true },
+      }
+    },
     orderBy: { createdAt: 'desc' }
   })
 

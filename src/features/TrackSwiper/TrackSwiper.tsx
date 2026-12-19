@@ -4,10 +4,10 @@ import { Music } from 'lucide-react'
 import { CardSwiper } from '@/src/features/CardSwiper'
 import { TrackCard } from '@/src/features/TrackCard'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
-import { Track } from '@prisma/client'
+import { TrackWithArtist } from '@/src/services/tracks/types'
 
 interface Props {
-  tracks: Track[]
+  tracks: TrackWithArtist[]
   title: string
 }
 
@@ -19,7 +19,7 @@ export const TrackSwiper = ({ tracks, title }: Props) => {
       title={title}
       icon={Music}
       items={tracks}
-      getKey={(track) => track.id}
+      getKey={(track: TrackWithArtist) => track.id}
       renderItem={(track) => {
         const isActive = currentTrack?.id === track.id
 

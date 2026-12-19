@@ -1,6 +1,5 @@
 'use client'
 
-
 import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'
@@ -8,9 +7,10 @@ import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { Track } from '@prisma/client'
+import { TrackWithArtist } from '@/src/services/tracks/types'
 
 type TrackCardProps = {
-  track: Track
+  track: TrackWithArtist
   isActive: boolean
   playing: boolean
   progress?: number
