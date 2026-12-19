@@ -6,10 +6,23 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
-import { Track } from '@/src/services/tracks/tracks'
+import { TrackWithArtist } from '@/src/services/tracks/types'
+
+interface TrackListItem {
+  id: string
+  title: string
+  audio: string
+  image: string | null
+  duration: string | null
+  artistId: string
+  artist: { name: string }
+  albumId: string | null
+  album?: { title: string } | null
+  listeners?: number
+}
 
 interface Props {
-  tracks: Track[]
+  tracks: TrackListItem[]
   columnName: 'artist' | 'listeners' | 'album'
   initialCount?: number
 }
@@ -28,18 +41,18 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
   const visibleTracks = isExpanded ? tracks : tracks.slice(0, initialCount)
   const hasMore = tracks.length > initialCount
 
-  const renderColumn = (track: Track) => {
+  const renderColumn = (track: TrackWithArtist) => {
     switch (columnName) {
       case 'album':
         return (
           <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${track.albumId}`}>
-            {track.album}
+            {/*{track.artist}*/}Тут альбом
           </Link>
         )
       case 'artist':
         return (
           <Link className="truncate text-sm text-white/50 hover:underline" href={`/artist/${track.artistId}`}>
-            {track.artist}
+            {track.artist.name}
           </Link>
         )
       case 'listeners':
@@ -112,7 +125,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
               {/* Обложка и название */}
               <div className="flex items-center gap-3 truncate">
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                  <Image src={track.image} alt="" fill className="object-cover" />
+                  <Image src={track.image ?? '/images/Default_Track.jpg'} alt="" fill className="object-cover" />
                 </div>
                 <div className="flex flex-col truncate">
                   <Link
@@ -125,7 +138,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
                     className="truncate text-xs text-white/50 hover:underline"
                     href={`/artist/${track.artistId}`}
                   >
-                    {track.artist}
+                    {track.artist.name}
                   </Link>
                 </div>
               </div>

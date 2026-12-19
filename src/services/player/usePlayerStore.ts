@@ -1,10 +1,10 @@
 import { create } from 'zustand'
-import { TrackWithArtist } from '@/src/services/tracks/types'
+import { PlayerTrack } from '@/src/services/player/types'
 
 
 interface PlayerState {
-  tracks: TrackWithArtist[]
-  currentTrack: TrackWithArtist | null
+  tracks: PlayerTrack[]
+  currentTrack: PlayerTrack | null
   isPlaying: boolean
   currentTime: number
   duration: number
@@ -12,8 +12,8 @@ interface PlayerState {
   isShuffle: boolean
 
 
-  initPlayer: (tracks: TrackWithArtist[]) => void
-  playTrack: (track: TrackWithArtist) => void
+  initPlayer: (tracks: PlayerTrack[]) => void
+  playTrack: (track: PlayerTrack) => void
   playRandomTrack: (shouldPlay?: boolean) => void
   playTrackByDirection: (direction: 'next' | 'prev') => void
   togglePlayPause: () => void

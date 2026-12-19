@@ -43,7 +43,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
           {/* Обложка */}
           <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-2xl border border-white/10 shadow-2xl md:h-64 md:w-64">
             <Image
-              src={album.image}
+              src={album.image ?? '/images/Default_Track.jpg'}
               alt={album.title}
               fill
               className="object-cover"
@@ -65,7 +65,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/70 md:justify-start">
               <Link href={`/artist/${album.artistId}`} className="flex items-center gap-1 font-semibold text-white hover:underline">
-                {album.artist}
+                {album.artist.name}
               </Link>
               <span>•</span>
               <span>{album.year}</span>

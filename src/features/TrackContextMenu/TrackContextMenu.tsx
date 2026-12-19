@@ -11,22 +11,26 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
-import { Track } from '@prisma/client'
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
+
+type TrackMenuTarget = {
+  id: string
+  title?: string
+  artistId: string
+  albumId: string | null
+}
 
 
 type TrackContextMenuProps = {
-  track: Track
+  track: TrackMenuTarget
   isPlaying: boolean
-  onPlay: (track: Track) => void
+  onPlay: (track: TrackMenuTarget) => void
   children: React.ReactNode
 }
 
 export const TrackContextMenu = ({ track, isPlaying, onPlay, children }: TrackContextMenuProps) => {
   const router = useRouter()
   const isLiked = useLikedStore(state => state.isTrackLiked(track.id))
-  const addLikedTrack = useLikedStore(state => state.addLikedTrack)
-  const removeLikedTrack = useLikedStore(state => state.removeLikedTrack)
 
   const handleToggleLike = async () => {
     await toggleLikedTrack(track.id)

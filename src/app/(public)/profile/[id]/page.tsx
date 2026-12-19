@@ -1,25 +1,22 @@
 import Image from 'next/image'
-import { Settings, Clock, Star, Hash, Heart, Album, GalleryVerticalEnd } from 'lucide-react'
-
+import { Settings, Star, Hash, Heart, GalleryVerticalEnd } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { TracksList } from '@/src/features/TracksList'
-import { Track } from '@/src/services/tracks/tracks'
 import { getAlbums } from '@/src/services/albums/getAlbums'
 import { getArtists } from '@/src/services/artists/getArtists'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
-  const likedTracks = await getLikedTracks()
+
+  if (!session) throw new Error('Пользователь не авторизован')
+
   const albums = await getAlbums()
   const artists = await getArtists()
+  const likedTracks = await getLikedTracks(session.user.id)
 
-  const normalizedTracks: Track[] = likedTracks.map(track => ({
-    ...track,
-    id: track.trackId
-  }))
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -103,7 +100,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Список треков (Любимые) */}
-        <TracksList tracks={normalizedTracks} columnName="album" />
+        <TracksList tracks={likedTracks} columnName="album" />
       </div>
     </div>
   )
