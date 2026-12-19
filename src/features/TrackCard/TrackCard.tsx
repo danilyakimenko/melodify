@@ -1,12 +1,13 @@
 'use client'
 
-import { Track } from '@/src/services/tracks/tracks'
+
 import Image from 'next/image'
 import { cn } from '@/src/shared/lib/utils'
 import React, { memo } from 'react'
 import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
+import { Track } from '@prisma/client'
 
 type TrackCardProps = {
   track: Track
@@ -64,7 +65,7 @@ export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardPr
             <Link href={`/track/${track.id}`}>{track.title}</Link>
           </h2>
           <h3 className="w-full truncate text-xs text-white/50 hover:underline">
-            <Link href={`/artist/${track.artistId}`}>{track.artist}</Link>
+            <Link href={`/artist/${track.artistId}`}>{track.artist.name}</Link>
           </h3>
 
         </div>

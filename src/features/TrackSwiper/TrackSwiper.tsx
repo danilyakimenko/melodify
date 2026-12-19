@@ -2,33 +2,23 @@
 
 import { Music } from 'lucide-react'
 import { CardSwiper } from '@/src/features/CardSwiper'
-import { Track } from '@/src/services/tracks/tracks'
 import { TrackCard } from '@/src/features/TrackCard'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
-import { LikedTrack } from '@/src/services/liked/likedTracks'
+import { Track } from '@prisma/client'
 
 interface Props {
-  tracks: Track[] | LikedTrack[]
+  tracks: Track[]
   title: string
-  isLikedTracks?: boolean
 }
 
-export const TrackSwiper = ({ tracks, title, isLikedTracks = false }: Props) => {
+export const TrackSwiper = ({ tracks, title }: Props) => {
   const { currentTrack, isPlaying, playTrack } = usePlayerStore()
-
-
-  const normalizedTracks: Track[] = isLikedTracks
-    ? (tracks as LikedTrack[]).map((lt) => ({
-      ...lt,
-      id: lt.trackId,
-    }))
-    : (tracks as Track[])
 
   return (
     <CardSwiper
       title={title}
       icon={Music}
-      items={normalizedTracks}
+      items={tracks}
       getKey={(track) => track.id}
       renderItem={(track) => {
         const isActive = currentTrack?.id === track.id

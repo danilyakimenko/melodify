@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { Track } from '@/src/services/tracks/tracks'
+import { Track } from '@prisma/client'
+
 
 interface LikedTrack extends Track {
   trackId: string

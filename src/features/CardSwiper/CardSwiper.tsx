@@ -10,11 +10,12 @@ import 'swiper/css/free-mode'
 
 import { Section } from '@/src/shared/ui/Section'
 import { cn } from '@/src/shared/lib/utils'
+import { Track } from '@prisma/client'
 
 interface CardSwiperProps<T> {
   title: string
   icon?: LucideIcon
-  items: T[]
+  items: Track[]
   renderItem: (item: T) => ReactNode
   getKey: (item: T) => string | number
 }

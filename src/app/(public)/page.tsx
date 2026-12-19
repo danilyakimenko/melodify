@@ -10,18 +10,21 @@ import { AlbumSwiper } from '@/src/features/AlbumSwiper'
 import { TrackSwiper } from '@/src/features/TrackSwiper'
 
 export default async function Page() {
+  const session = await getServerSession(authOptions)
+
+  if (!session) throw new Error('Пользователь не авторизован')
+
   const tracks = await getTracks()
   const albums = await getAlbums()
   const artists = await getArtists()
-  const likedTracks = await getLikedTracks()
-  const session = await getServerSession(authOptions)
+  const likedTracks = await getLikedTracks(session.user.id)
 
   return (
     <main className="relative min-h-screen text-white">
       <div className="container mx-auto px-4 pt-10 md:px-8">
         {session ? (
           <div className="container mx-auto px-4 pt-10 md:px-8 lg:pl-30 flex flex-col gap-10 pb-36">
-            <TrackSwiper tracks={likedTracks} isLikedTracks title="Любимые треки" />
+            <TrackSwiper tracks={likedTracks} title="Любимые треки" />
             <TrackSwiper tracks={tracks} title="Треки" />
             <AlbumSwiper albums={albums} />
             <ArtistSwiper artists={artists} />
