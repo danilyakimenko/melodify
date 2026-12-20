@@ -33,7 +33,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
           {/* Обложка */}
           <div className="relative aspect-square w-full max-w-[320px] shrink-0 overflow-hidden rounded-2xl border border-white/10 shadow-2xl md:w-1/2">
             <Image
-              src={track.image}
+              src={track.image ?? '/images/Default_Track.jpg'}
               alt={track.title}
               fill
               className="object-cover"
@@ -63,7 +63,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/70 md:justify-start">
               <Link href={`/artist/${track.artistId}`} className="flex items-center gap-1 font-semibold text-white hover:underline">
                 <Mic2 size={16} />
-                {track.artist}
+                {track.artist.name}
               </Link>
               <span>•</span>
               <span>2024</span>

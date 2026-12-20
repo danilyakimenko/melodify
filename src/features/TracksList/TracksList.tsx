@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
-import { TrackWithArtist } from '@/src/services/tracks/types'
+
 
 interface TrackListItem {
   id: string
@@ -46,7 +46,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
       case 'album':
         return (
           <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${track.albumId}`}>
-            {/*{track.artist}*/}Тут альбом
+            {track.album?.title}
           </Link>
         )
       case 'artist':

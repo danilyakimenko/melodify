@@ -1,5 +1,5 @@
+import { z } from 'zod'
 import Image from 'next/image'
-import Link from 'next/link'
 import {
   Play,
   MoreHorizontal,
@@ -15,11 +15,18 @@ import { getArtistById } from '@/src/services/artists/getArtistById'
 import { getTracksByArtistId } from '@/src/services/tracks/getTracksByArtistId'
 import { TracksList } from '@/src/features/TracksList'
 
+
+const socialSchema = z.object({ name: z.string(), url: z.string() })
+const socialsSchema = z.array(socialSchema)
+
 export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params
   const artist = await getArtistById(id)
+
   if (!artist) notFound()
+
   const tracks = await getTracksByArtistId(id)
+  const socials = socialsSchema.parse(artist.socials ?? [])
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -44,7 +51,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
           {/* Аватар */}
           <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-full border-4 border-white/10 shadow-2xl md:h-64 md:w-64">
             <Image
-              src={artist.image}
+              src={artist.image ?? '/images/Default_Avatar.png'}
               alt={artist.name}
               fill
               className="object-cover"
@@ -124,6 +131,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
               Детали
             </h3>
 
+            {artist.website && (
             <a
               href={artist.website}
               target="_blank"
@@ -131,12 +139,12 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
               className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-fuchsia-400"
             >
               <Globe size={16} />
-              {artist.website.slice(8, -1)}
+              {artist.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
             </a>
-
+            )}
             {/* Соцсети — иконки-ссылки */}
             <div className="mt-2 flex flex-wrap gap-3">
-              {artist.socials.map((social) => {
+              {socials.map((social) => {
                 const icon = (() => {
                   switch (social.name.toLowerCase()) {
                     case 'x':
@@ -178,7 +186,6 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
           <TracksList tracks={tracks} columnName="album" />
         </div>
-
       </div>
     </div>
   )
