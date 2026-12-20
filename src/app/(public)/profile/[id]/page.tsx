@@ -17,7 +17,6 @@ export default async function ProfilePage() {
   const artists = await getArtists()
   const likedTracks = await getLikedTracks(session.user.id)
 
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 

@@ -6,8 +6,15 @@ export const getLikedTracks = async (userId: string): Promise<TrackWithArtist[]>
     where: { userId },
     include: {
       track: {
-        include: { artist: true },
-      }
+        include: {
+          artist: true,
+          album: {
+            select: {
+              title: true,
+            }
+          }
+        },
+      },
     },
     orderBy: { createdAt: 'desc' }
   })
