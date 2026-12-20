@@ -23,15 +23,15 @@ export type SearchResult = {
 }
 
 export const searchAll = async (query: string): Promise<SearchResult> => {
-  const value = query.trim()
-  if (!value) return { tracks: [], albums: [], artists: [] }
+  const q = query.trim()
+  if (!q) return { tracks: [], albums: [], artists: [] }
 
   const [tracks, albums, artists] = await Promise.all([
     prisma.track.findMany({
       where: {
         OR: [
-          { title: { contains: value, mode: 'insensitive' } },
-          { artist: { name: { contains: value, mode: 'insensitive' } } },
+          { title: { contains: q, mode: 'insensitive' } },
+          { artist: { name: { contains: q, mode: 'insensitive' } } },
         ],
       },
       select: {
@@ -45,8 +45,8 @@ export const searchAll = async (query: string): Promise<SearchResult> => {
     prisma.album.findMany({
       where: {
         OR: [
-          { title: { contains: value, mode: 'insensitive' } },
-          { artist: { name: { contains: value, mode: 'insensitive' } } },
+          { title: { contains: q, mode: 'insensitive' } },
+          { artist: { name: { contains: q, mode: 'insensitive' } } },
         ],
       },
       select: {
@@ -59,7 +59,7 @@ export const searchAll = async (query: string): Promise<SearchResult> => {
     }),
     prisma.artist.findMany({
       where: {
-        name: { contains: value, mode: 'insensitive' },
+        name: { contains: q, mode: 'insensitive' },
       },
       select: {
         id: true,

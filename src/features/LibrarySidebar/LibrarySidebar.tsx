@@ -1,31 +1,51 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { Plus, Search, Library, ChevronRight } from 'lucide-react'
 import { LibraryTabs } from '@/src/features/LibrarySidebar/ui/LibraryList'
-import { Album } from '@/src/services/albums/album'
-import { Artist } from '@/src/services/artists/artist'
-import { useRef, useState } from 'react'
+import { searchLibrary, LibrarySearchResult } from '@/src/services/search/searchLibrary'
+import { AlbumTabItem, ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 
 interface Props {
-  albums: Album[]
-  artists: Artist[]
+  albums: AlbumTabItem[]
+  artists: ArtistTabItem[]
 }
 
 export const LibrarySidebar = ({ albums, artists }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [inputValue, setInputValue] = useState<string>('')
+  const [inputValue, setInputValue] = useState('')
+  const [results, setResults] = useState<LibrarySearchResult | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
 
-  const filteredAlbums = inputValue.trim().length === 0 ? [] : albums.filter(album =>
-    album.title.toLowerCase().includes(inputValue.toLowerCase()) ||
-    album.artist.toLowerCase().includes(inputValue.toLowerCase()))
+  useEffect(() => {
+    const q = inputValue.trim()
+    if (!q) {
+      setResults(null)
+      setIsLoading(false)
+      return
+    }
 
-  const filteredArtists = inputValue.trim().length === 0 ? [] : artists.filter(artist =>
-    artist.name.toLowerCase().includes(inputValue.toLowerCase()) ||
-    artist.genres.some(genre => genre.toLowerCase().includes(inputValue.toLowerCase())))
+    setIsLoading(true)
+    const timer = setTimeout(async () => {
+      try {
+        const data = await searchLibrary(q)
+        setResults(data)
+      } catch (error) {
+        console.error('Library search failed:', error)
+        setResults(null)
+      } finally {
+        setIsLoading(false)
+      }
+    }, 300)
+
+    return () => clearTimeout(timer)
+  }, [inputValue])
+
+  const displayedAlbums = results ? results.albums : albums
+  const displayedArtists = results ? results.artists : artists
 
   return (
     <aside className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden bg-black/40 p-4 backdrop-blur-xl lg:flex">
-
       {/* Заголовок библиотеки */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-white/80">
@@ -50,14 +70,14 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
         </div>
       </div>
 
-      {/* Поиск / сортировка */}
+      {/* Поиск */}
       <div className="flex items-center justify-between text-xs text-white/40">
         <div className="flex items-center gap-2">
           <Search size={14} />
           <input
             ref={inputRef}
             placeholder="Поиск..."
-            className="bg-transparent outline-none text-white placeholder:text-white/40 "
+            className="bg-transparent outline-none text-white placeholder:text-white/40"
             value={inputValue}
             onChange={(event) => setInputValue(event.target.value)}
           />
@@ -66,8 +86,8 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
 
       {/* Фильтры + список */}
       <LibraryTabs
-        albums={filteredAlbums.length > 0 ? filteredAlbums: albums}
-        artists={filteredArtists.length > 0 ? filteredArtists: artists}
+        albums={displayedAlbums}
+        artists={displayedArtists}
       />
     </aside>
   )

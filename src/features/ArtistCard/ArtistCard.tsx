@@ -2,11 +2,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ListMusic, Play } from 'lucide-react'
 import { ArtistContextMenu } from '@/src/features/ArtistContextMenu'
-import { Artist } from '@/src/services/artists/artist'
-
+import { ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 
 interface Props {
-  artist: Artist
+  artist: ArtistTabItem
   variant: 'row' | 'card'
 }
 
@@ -22,7 +21,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
         >
           <div className="relative aspect-square w-full overflow-hidden rounded-xl">
             <Image
-              src={artist.image}
+              src={artist.image ?? '/images/Default_Avatar.png'}
               alt={artist.name}
               fill
               sizes="(max-width: 768px) 50vw, 20vw"
@@ -52,7 +51,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
       >
         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
           <Image
-            src={artist.image}
+            src={artist.image ?? '/images/Default_Avatar.png'}
             alt={artist.name}
             fill
             className="object-cover"

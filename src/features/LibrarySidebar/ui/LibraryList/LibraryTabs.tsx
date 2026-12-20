@@ -1,15 +1,30 @@
 'use client'
 
-import { Album } from '@/src/services/albums/album'
-import { Artist } from '@/src/services/artists/artist'
 import { useState } from 'react'
 import { TabButton } from '@/src/features/LibrarySidebar/ui/LibraryList/ui/TabButton'
 import { ArtistCard } from '@/src/features/ArtistCard'
 import { AlbumCard } from '@/src/features/AlbumCard'
 
+export type AlbumTabItem = {
+  id: string
+  title: string
+  image: string | null
+  year: number | null
+  artist: { name: string}
+  artistId: string
+}
+
+export type ArtistTabItem = {
+  id: string
+  name: string
+  image: string | null
+  country: string | null
+  genres: string[]
+}
+
 interface Props {
-  albums: Album[]
-  artists: Artist[]
+  albums: AlbumTabItem[]
+  artists: ArtistTabItem[]
 }
 
 const TABS = [

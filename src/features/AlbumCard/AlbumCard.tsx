@@ -1,16 +1,16 @@
-import { Album } from '@/src/services/albums/album'
 import { AlbumContextMenu } from '@/src/features/AlbumContextMenu'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ListMusic, Play } from 'lucide-react'
+import { AlbumTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 
 interface Props {
-  album: Album
+  album: AlbumTabItem
   variant?: 'row' | 'card'
 }
 
 export const AlbumCard = ({ album, variant = 'row' }: Props) => {
-  const subtitle = `${album.year} • ${album.artist}`
+  const subtitle = `${album.year} • ${album.artist.name}`
 
   if (variant === 'card') {
     return (
@@ -21,7 +21,7 @@ export const AlbumCard = ({ album, variant = 'row' }: Props) => {
         >
           <div className="relative aspect-square w-full overflow-hidden rounded-xl">
             <Image
-              src={album.image}
+              src={album.image ?? '/images/Default_Avatar.png'}
               alt={album.title}
               fill
               sizes="(max-width: 768px) 50vw, 20vw"
@@ -50,7 +50,7 @@ export const AlbumCard = ({ album, variant = 'row' }: Props) => {
         className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
       >
         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
-          <Image src={album.image} alt={album.title} fill className="object-cover" />
+          <Image src={album.image ?? '/images/Default_Track.jpg'} alt={album.title} fill className="object-cover" />
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
             <ListMusic size={18} className="text-white" />
           </div>

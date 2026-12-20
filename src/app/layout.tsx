@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter } from "next/font/google"
-
 import "./globals.css"
 import { cn } from "@/src/shared/lib/utils";
 import { Header } from '@/src/features/Header'
