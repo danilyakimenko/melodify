@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Plus, Search, Library, ChevronRight } from 'lucide-react'
+import { Plus, Search, Library, ChevronRight, X } from 'lucide-react'
 import { LibraryTabs } from '@/src/features/LibrarySidebar/ui/LibraryList'
 import { searchLibrary, LibrarySearchResult } from '@/src/services/search/searchLibrary'
 import { AlbumTabItem, ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
@@ -50,7 +50,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-white/80">
           <Library size={20} />
-          <span className="text-sm font-semibold">Библиотека</span>
+          <span className="font-semibold">Библиотека</span>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -71,16 +71,23 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
       </div>
 
       {/* Поиск */}
-      <div className="flex items-center justify-between text-xs text-white/40">
-        <div className="flex items-center gap-2">
-          <Search size={14} />
-          <input
-            ref={inputRef}
-            placeholder="Поиск..."
-            className="bg-transparent outline-none text-white placeholder:text-white/40"
-            value={inputValue}
-            onChange={(event) => setInputValue(event.target.value)}
-          />
+      <div className="flex text-white/40">
+        <div className="flex items-center justify-between w-full">
+          <div className="flex items-center justify-between gap-2">
+            <Search size={20} />
+            <input
+              ref={inputRef}
+              placeholder="Поиск..."
+              className="bg-transparent outline-none text-white placeholder:text-white/40 "
+              value={inputValue}
+              onChange={(event) => setInputValue(event.target.value)}
+            />
+          </div>
+          {inputValue.length > 0 && (
+            <button onClick={() => setInputValue('')}>
+              <X size={20}/>
+            </button>
+          )}
         </div>
       </div>
 

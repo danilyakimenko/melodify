@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Session } from 'next-auth'
 import { buttonVariants } from '@/src/shared/ui/kit/Button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/src/shared/ui/kit/InputGroup'
-import { SearchIcon } from 'lucide-react'
+import { SearchIcon, X } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
@@ -62,6 +62,14 @@ export const HeaderClient = ({ session, profileId }: Props) => {
     input.blur()
   }
 
+  const handleClearButtonClick = () => {
+    setInputValue('')
+
+    const input = inputRef.current
+    if (!input) return
+    input.focus()
+  }
+
   const fetchLikedTracks = useLikedStore(state => state.fetchLikedTracks)
 
   useEffect(() => {
@@ -98,6 +106,14 @@ export const HeaderClient = ({ session, profileId }: Props) => {
             <InputGroupAddon className="text-white/40">
               <SearchIcon size={18} />
             </InputGroupAddon>
+              {inputValue.length > 0 && (
+                <InputGroupAddon className="text-white/40" align="inline-end">
+                <button onClick={handleClearButtonClick}>
+                  <X size={20}/>
+                </button>
+                </InputGroupAddon>
+              )}
+
           </InputGroup>
 
           {isSearchOpen && session && inputValue.length > 0 && (
@@ -106,7 +122,7 @@ export const HeaderClient = ({ session, profileId }: Props) => {
                rounded-xl border border-white/10 bg-[#181818]/95 shadow-2xl backdrop-blur-xl
                 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]
                  [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full
-                  [&::-webkit-scrollbar-thumb]:bg-white/20[&::-webkit-scrollbar-thumb:hover]:bg-fuchsia-400/50
+                  [&::-webkit-scrollbar-thumb]:bg-white/20[&::-webkit-scrollbar-thumb:hover]:bg-fuchsia-400/50 overscroll-contain
                "
               onMouseDown={(e) => e.preventDefault()}
             >
