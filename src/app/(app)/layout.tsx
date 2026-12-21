@@ -16,13 +16,13 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode
 }) {
-  const tracks = await getTracks()
-  const albums = await getAlbums()
-  const artists = await getArtists()
-
   const session = await getServerSession(authOptions)
 
   if (!session) redirect('/login')
+
+  const tracks = await getTracks()
+  const albums = await getAlbums()
+  const artists = await getArtists()
 
   return (
     <>
