@@ -2,7 +2,6 @@
 
 import { useRouter } from 'next/navigation'
 import { Heart, ListPlus, Share2, Trash2, ExternalLink, Play, Pause } from 'lucide-react'
-import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { cn } from '@/src/shared/lib/utils'
 import {
   ContextMenu,
@@ -12,25 +11,19 @@ import {
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
-
-type TrackMenuTarget = {
-  id: string
-  title?: string
-  artistId: string
-  albumId: string | null
-}
+import { TrackMenuTarget } from '@/src/features/TrackCard/TrackCard'
 
 
 type TrackContextMenuProps = {
   track: TrackMenuTarget
   isPlaying: boolean
   onPlay: (track: TrackMenuTarget) => void
+  isLiked?: boolean
   children: React.ReactNode
 }
 
-export const TrackContextMenu = ({ track, isPlaying, onPlay, children }: TrackContextMenuProps) => {
+export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }: TrackContextMenuProps) => {
   const router = useRouter()
-  const isLiked = useLikedStore(state => state.isTrackLiked(track.id))
 
   const handleToggleLike = async () => {
     await toggleLikedTrack(track.id)

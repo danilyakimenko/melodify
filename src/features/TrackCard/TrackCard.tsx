@@ -9,16 +9,24 @@ import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { Track } from '@prisma/client'
 import { TrackWithArtist } from '@/src/services/tracks/types'
 
+export type TrackMenuTarget = {
+  id: string
+  title?: string
+  artistId: string
+  albumId: string | null
+}
+
 type TrackCardProps = {
   track: TrackWithArtist
   isActive: boolean
   playing: boolean
   progress?: number
   timeText?: string
-  onPlay: (track: Track) => void
+  onPlay: (track: TrackMenuTarget) => void
+  isLiked?: boolean
 }
 
-export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardProps) => {
+export const TrackCard = memo(({ track, isActive, playing, onPlay, isLiked }: TrackCardProps) => {
   const cardClasses = cn(
     "group relative flex flex-col gap-3 rounded-2xl p-3 transition-all duration-300 select-none",
     "border border-white/5 bg-white/5 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 hover:border-white/10",
@@ -27,7 +35,7 @@ export const TrackCard = memo(({ track, isActive, playing, onPlay }: TrackCardPr
   )
 
   return (
-    <TrackContextMenu track={track} isPlaying={playing} onPlay={onPlay}>
+    <TrackContextMenu track={track} isPlaying={playing} onPlay={onPlay} isLiked={isLiked}>
       <div className={cardClasses}>
         {/* Обложка и оверлей */}
         <div

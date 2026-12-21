@@ -7,7 +7,6 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/src/shared/ui/ki
 import { SearchIcon, X } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { searchAll, SearchResult } from '@/src/services/search/searchAll'
 import { ProfileButton } from '@/src/features/ProfileButton'
 import { SignOutButton } from '@/src/features/SignOutButton'
@@ -69,12 +68,6 @@ export const HeaderClient = ({ session, profileId }: Props) => {
     if (!input) return
     input.focus()
   }
-
-  const fetchLikedTracks = useLikedStore(state => state.fetchLikedTracks)
-
-  useEffect(() => {
-    fetchLikedTracks()
-  }, [fetchLikedTracks])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
@@ -256,7 +249,7 @@ export const HeaderClient = ({ session, profileId }: Props) => {
         <div className="flex items-center gap-3">
           {session ? (
             <>
-              <ProfileButton profileId={profileId} />
+              <ProfileButton profileId={profileId} image={session?.user?.image} title={session?.user?.name} />
               <SignOutButton />
             </>
           ) : (

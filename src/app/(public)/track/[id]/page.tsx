@@ -5,12 +5,22 @@ import { getTrackById } from '@/src/services/tracks/getTrackById'
 import { LikeButton } from '@/src/features/LikeButton'
 import { notFound } from 'next/navigation'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/src/shared/api/authOptions'
+import { isTrackLiked } from '@/src/services/liked/isTrackLiked'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const track = await getTrackById(id)
 
-  if (!track)  notFound()
+  if (!track) return notFound()
+
+  const session = await getServerSession(authOptions)
+
+  if(!session) throw new Error('Пользователь не авторизован')
+
+  const isLiked = await isTrackLiked(session.user.id, track.id)
+
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -77,7 +87,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
 
               <div className="flex items-center gap-3">
-                <LikeButton track={track} />
+                <LikeButton track={track} isLiked={isLiked} />
                 <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white" title="Добавить в плейлист">
                   <Plus size={20} />
                 </button>

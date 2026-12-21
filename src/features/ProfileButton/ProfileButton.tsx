@@ -1,19 +1,25 @@
 import Link from 'next/link'
-import { Button } from '@/src/shared/ui/kit/Button'
+import Image from 'next/image'
 
 interface Props {
   profileId: string
+  image?: string | null
+  title?: string | null
 }
 
-export const ProfileButton = ({ profileId }:Props) => {
+export const ProfileButton = ({ profileId, image, title }:Props) => {
   return (
-    <Button
-      className="text-sm font-medium text-white/70 hover:text-white hover:bg-white/30 transition-colors"
-      variant="ghost"
-      nativeButton={false}
-      render={<Link href={`/profile/${profileId}`}></Link>}
+    <Link
+      href={`/profile/${profileId}`}
+      title={title ?? 'Профиль'}
     >
-      Профиль
-    </Button>
+      <Image
+        className="rounded-full hover:bg-white/30 transition-colors"
+        src={image ?? '/images/Default_Avatar.png'}
+        width={44}
+        height={44}
+        alt="Аватар профиля"
+      />
+    </Link>
   )
 }

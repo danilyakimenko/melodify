@@ -6,12 +6,14 @@ import { TrackCard } from '@/src/features/TrackCard'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackWithArtist } from '@/src/services/tracks/types'
 
+
 interface Props {
   tracks: TrackWithArtist[]
   title: string
+  likedTracksIds? : Set<string>
 }
 
-export const TrackSwiper = ({ tracks, title }: Props) => {
+export const TrackSwiper = ({ tracks, title, likedTracksIds }: Props) => {
   const { currentTrack, isPlaying, playTrack } = usePlayerStore()
 
   return (
@@ -26,6 +28,7 @@ export const TrackSwiper = ({ tracks, title }: Props) => {
         return (
           <TrackCard
             track={track}
+            isLiked={likedTracksIds?.has(track.id)}
             isActive={isActive}
             playing={isActive && isPlaying}
             onPlay={() => playTrack(track)}
