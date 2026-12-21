@@ -31,10 +31,11 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
   const socials = socialsSchema.parse(artist.socials ?? [])
 
   const session = await getServerSession(authOptions)
+  const userId = session?.user?.id
 
-  if (!session) throw new Error('Пользователь не авторизован')
+  if (!userId) return null
 
-  const likedTracks = await getLikedTracksIds(session)
+  const likedTracks = await getLikedTracksIds(userId)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">

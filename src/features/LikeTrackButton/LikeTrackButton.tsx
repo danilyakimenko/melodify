@@ -9,7 +9,7 @@ interface Props {
   isLiked: boolean
 }
 
-export const LikeButton = ({ track, isLiked }:Props) => {
+export const LikeTrackButton = ({ track, isLiked }:Props) => {
 
   return (
     <button

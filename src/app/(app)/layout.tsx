@@ -10,6 +10,7 @@ import { getArtists } from '@/src/services/artists/getArtists'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
+import { Toaster } from '@/src/shared/ui/kit/toast'
 
 export default async function AppLayout({
   children,
@@ -26,6 +27,7 @@ export default async function AppLayout({
 
   return (
     <>
+      <Toaster/>
       <PlayerInitializer tracks={tracks} />
       <Header />
       <DynamicBackground />
