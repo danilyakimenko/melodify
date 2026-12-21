@@ -9,7 +9,7 @@ import { getAlbums } from '@/src/services/albums/getAlbums'
 import { getArtists } from '@/src/services/artists/getArtists'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
-import { redirect } from 'next/navigation'
+import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
 
 export default async function AppLayout({
   children,
@@ -18,7 +18,7 @@ export default async function AppLayout({
 }) {
   const session = await getServerSession(authOptions)
 
-  if (!session) redirect('/login')
+  if (!session) return <UnauthorizedPrompt />
 
   const tracks = await getTracks()
   const albums = await getAlbums()

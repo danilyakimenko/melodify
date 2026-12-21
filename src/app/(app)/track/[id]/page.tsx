@@ -17,10 +17,9 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
   const session = await getServerSession(authOptions)
 
-  if(!session) throw new Error('Пользователь не авторизован')
+  if (!session) throw new Error('Пользователь не авторизован')
 
   const isLiked = await isTrackLiked(session.user.id, track.id)
-
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">

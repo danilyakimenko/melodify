@@ -36,7 +36,6 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
   const likedTracks = await getLikedTracksIds(session)
 
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 

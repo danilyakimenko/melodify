@@ -1,9 +1,8 @@
 import { prisma } from '@/src/shared/lib/prisma'
-import { Session } from 'next-auth'
 
-export const getLikedTracksIds = async (session: Session) => {
+export const getLikedTracksIds = async (userId: string) => {
   const likedTracks = await prisma.likedTrack.findMany({
-    where: { userId: session.user.id },
+    where: { userId },
     select: { trackId: true },
   })
 

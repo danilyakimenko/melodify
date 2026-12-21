@@ -3,7 +3,7 @@
 import { MicVocal } from 'lucide-react'
 import { CardSwiper } from '@/src/features/CardSwiper'
 import { ArtistCard } from '@/src/features/ArtistCard'
-import { Artist } from '@/src/services/artists/artist'
+import { Artist } from '@prisma/client'
 
 export const ArtistSwiper = ({ artists }: { artists: Artist[] }) => (
   <CardSwiper
