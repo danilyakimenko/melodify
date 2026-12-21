@@ -14,7 +14,9 @@ import { notFound } from 'next/navigation'
 import { getArtistById } from '@/src/services/artists/getArtistById'
 import { getTracksByArtistId } from '@/src/services/tracks/getTracksByArtistId'
 import { TracksList } from '@/src/features/TracksList'
-
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/src/shared/api/authOptions'
+import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
@@ -27,6 +29,13 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
   const tracks = await getTracksByArtistId(id)
   const socials = socialsSchema.parse(artist.socials ?? [])
+
+  const session = await getServerSession(authOptions)
+
+  if (!session) throw new Error('Пользователь не авторизован')
+
+  const likedTracks = await getLikedTracksIds(session)
+
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -184,7 +193,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
             <h2 className="text-2xl font-bold tracking-tight">Популярные треки</h2>
           </div>
 
-          <TracksList tracks={tracks} columnName="album" />
+          <TracksList tracks={tracks} likedTracks={likedTracks} columnName="album" />
         </div>
       </div>
     </div>

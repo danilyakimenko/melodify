@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MoreHorizontal, Pause, Play } from 'lucide-react'
+import { Heart, MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
@@ -25,6 +25,7 @@ interface Props {
   tracks: TrackListItem[]
   columnName: 'artist' | 'listeners' | 'album'
   initialCount?: number
+  likedTracks?: Set<string>
 }
 
 
@@ -34,7 +35,7 @@ const COLUMN_TITLES: Record<Props['columnName'], string> = {
   album: 'Альбом',
 }
 
-export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
+export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -84,6 +85,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
             key={track.id}
             track={track}
             isPlaying={playing}
+            isLiked={likedTracks?.has(track.id)}
             onPlay={() => playTrack(track)}
           >
             <div
@@ -146,8 +148,15 @@ export const TracksList = ({ tracks, columnName, initialCount = 6 }: Props) => {
               {/* Настраиваемая колонка */}
               {renderColumn(track)}
 
+
               {/* Время + Действия */}
               <div className="flex items-center justify-end gap-4 pr-2">
+                {likedTracks?.has(track.id) && (
+                  <Heart
+                    size={16}
+                    className="fill-fuchsia-500 text-fuchsia-500 opacity-0 transition-opacity group-hover:opacity-100"
+                  />
+                )}
                 <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
                 <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
                   <MoreHorizontal size={18} />
