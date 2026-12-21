@@ -12,6 +12,7 @@ import {
 } from '@/src/shared/ui/kit/context-menu'
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
 import { TrackMenuTarget } from '@/src/features/TrackCard/TrackCard'
+import { toast } from '@/src/shared/ui/kit/toast'
 
 
 type TrackContextMenuProps = {
@@ -27,6 +28,13 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }
 
   const handleToggleLike = async () => {
     await toggleLikedTrack(track.id)
+  }
+
+  const handleShareTrack = async () => {
+    await navigator.clipboard.writeText(`http://localhost:3000/track/${track.id}`)
+    toast.add({
+      title: "Текст скопирован в буфер обмена"
+    })
   }
 
   return (
@@ -70,7 +78,7 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }
 
         <ContextMenuSeparator className="bg-white/10" />
 
-        <ContextMenuItem>
+        <ContextMenuItem onClick={handleShareTrack}>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
         </ContextMenuItem>

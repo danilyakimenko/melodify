@@ -8,9 +8,11 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
-import { Album } from '@/src/services/albums/album'
+
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import Link from 'next/link'
+import { Album } from '@prisma/client'
+import { toast } from '@/src/shared/ui/kit/toast'
 
 type AlbumContextMenuProps = {
   album: Album
@@ -21,6 +23,13 @@ export const AlbumContextMenu = ({ album, children }: AlbumContextMenuProps) => 
   const { tracks, playTrack, isPlaying } = usePlayerStore()
   const tracksFromAlbum = tracks.filter(track => track.albumId === album.id)
   const firstTrack = tracksFromAlbum[0]
+
+  const handleShareAlbum = async () => {
+    await navigator.clipboard.writeText(`http://localhost:3000/album/${album.id}`)
+    toast.add({
+      title: "Текст скопирован в буфер обмена"
+    })
+  }
 
   return (
     <ContextMenu>
@@ -62,7 +71,7 @@ export const AlbumContextMenu = ({ album, children }: AlbumContextMenuProps) => 
         </ContextMenuItem>
 
         {/* 6. Поделиться */}
-        <ContextMenuItem>
+        <ContextMenuItem onClick={handleShareAlbum}>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
         </ContextMenuItem>

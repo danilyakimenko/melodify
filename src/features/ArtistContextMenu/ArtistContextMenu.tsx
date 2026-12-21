@@ -1,6 +1,6 @@
 'use client'
 
-import { ListPlus, Share2, Mic2, Music2, UserPlus, Radio, Pause, Play } from 'lucide-react'
+import { ListPlus, Share2, Mic2, UserPlus, Radio, Pause, Play } from 'lucide-react'
 
 import {
   ContextMenu,
@@ -9,9 +9,11 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/src/shared/ui/kit/context-menu'
-import { Artist } from '@/src/services/artists/artist'
+
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import Link from 'next/link'
+import { Artist } from '@prisma/client'
+import { toast } from '@/src/shared/ui/kit/toast'
 
 type ArtistContextMenuProps = {
   artist: Artist
@@ -21,6 +23,13 @@ type ArtistContextMenuProps = {
 export const ArtistContextMenu = ({ artist, children }: ArtistContextMenuProps) => {
   const { tracks, playTrack, isPlaying } = usePlayerStore()
   const tracksFromArtist = tracks.filter(track => track.artistId === artist.id)
+
+  const handleShareArtist = async () => {
+    await navigator.clipboard.writeText(`http://localhost:3000/artist/${artist.id}`)
+    toast.add({
+      title: "Текст скопирован в буфер обмена"
+    })
+  }
 
   return (
     <ContextMenu>
@@ -62,7 +71,7 @@ export const ArtistContextMenu = ({ artist, children }: ArtistContextMenuProps) 
         </ContextMenuItem>
 
         {/* 6. Поделиться */}
-        <ContextMenuItem>
+        <ContextMenuItem onClick={handleShareArtist}>
           <Share2 className="mr-2 h-4 w-4" />
           Поделиться
         </ContextMenuItem>
