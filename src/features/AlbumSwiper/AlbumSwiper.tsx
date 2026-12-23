@@ -2,7 +2,6 @@
 
 import { GalleryVerticalEnd } from 'lucide-react'
 import { CardSwiper } from '@/src/features/CardSwiper'
-
 import { AlbumCard } from '@/src/features/AlbumCard'
 import { Album } from '@prisma/client'
 

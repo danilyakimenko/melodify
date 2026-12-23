@@ -8,6 +8,7 @@ import { cn } from '@/src/shared/lib/utils'
 export const AlbumPlayButton = ({ tracks }: { tracks: PlayerTrack[] }) => {
   const { playPlaylist, isPlaying} = usePlayerStore()
 
+
   return (
     <button
       onClick={() => playPlaylist(tracks)}

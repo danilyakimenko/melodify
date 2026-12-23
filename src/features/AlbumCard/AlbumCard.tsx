@@ -3,6 +3,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ListMusic, Play } from 'lucide-react'
 import { AlbumTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
+import { AlbumPlayButton } from '@/src/features/AlbumPlayButton'
+import { AlbumCardPlayButton } from '@/src/features/AlbumCardPlayButton'
 
 interface Props {
   album: AlbumTabItem
@@ -29,7 +31,7 @@ export const AlbumCard = ({ album, variant = 'row' }: Props) => {
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
             <div className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-fuchsia-500 text-white opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100">
-              <Play size={18} fill="currentColor" className="ml-0.5" />
+              <AlbumCardPlayButton albumId={album.id} />
             </div>
           </div>
 
