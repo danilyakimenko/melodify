@@ -8,12 +8,13 @@ import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { TrackSwiper } from '@/src/features/TrackSwiper'
 import { AlbumSwiper } from '@/src/features/AlbumSwiper'
 import { ArtistSwiper } from '@/src/features/ArtistSwiper'
+import { redirect } from 'next/navigation'
 
 export default async function Page() {
   const session = await getServerSession(authOptions)
   const userId = session?.user?.id
 
-  if (!userId) return null
+  if (!userId) return redirect('/login')
 
   const [tracks, albums, artists, likedTracks, likedTracksIds] = await Promise.all([
     getTracks(),
