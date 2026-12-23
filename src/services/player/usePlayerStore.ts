@@ -13,7 +13,7 @@ interface PlayerState {
 
 
   initPlayer: (tracks: PlayerTrack[]) => void
-  playTrack: (track: PlayerTrack) => void
+  playTrack: (track: PlayerTrack, tracks?: PlayerTrack[]) => void
   playRandomTrack: (shouldPlay?: boolean) => void
   playTrackByDirection: (direction: 'next' | 'prev') => void
   togglePlayPause: () => void
@@ -67,21 +67,12 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     }
   },
 
-  playTrack: (track) => {
+  playTrack: (track: PlayerTrack, queue?: PlayerTrack[]) => {
     const { audio, currentTrack } = get()
     if (!audio) return
 
-    // Если кликнули на текущий трек
+    // Если тот же трек — toggle play/pause (без смены src и очереди)
     if (currentTrack?.id === track.id) {
-      // Проверяем, совпадает ли src. Если нет — это значит, что аудио "пустое" (например, после инициализации)
-      if (!audio.src || !audio.src.includes(track.audio)) {
-        audio.src = track.audio
-        audio.play().catch(console.error)
-        set({ isPlaying: true })
-        return
-      }
-
-      // Если src совпадает — стандартное переключение play/pause
       if (audio.paused) {
         audio.play().catch(console.error)
         set({ isPlaying: true })
@@ -92,11 +83,18 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
       return
     }
 
-    // Клик по новому треку
-    set({ currentTrack: track, currentTime: 0, duration: 0 })
+    const newQueue = queue && queue.length > 0 ? queue : [track]
+
+    set({
+      tracks: newQueue,
+      currentTrack: track,
+      currentTime: 0,
+      duration: 0,
+      isPlaying: true,
+    })
+
     audio.src = track.audio
     audio.play().catch(console.error)
-    set({ isPlaying: true })
   },
 
   playRandomTrack: (shouldPlay) => {
@@ -119,6 +117,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
 
     const currentIndex = tracks.findIndex(t => t.id === currentTrack.id)
     let nextIndex
+
+    if (tracks.length <= 1) return
 
     if (direction === 'next') {
       nextIndex = currentIndex === tracks.length - 1 ? 0 : currentIndex + 1

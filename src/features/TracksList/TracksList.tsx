@@ -7,7 +7,6 @@ import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 
-
 interface TrackListItem {
   id: string
   title: string
@@ -86,17 +85,17 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
             track={track}
             isPlaying={playing}
             isLiked={likedTracks?.has(track.id)}
-            onPlay={() => playTrack(track)}
+            onPlay={() => playTrack(track, tracks)}
           >
             <div
               className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
-              onDoubleClick={() => playTrack(track)}
+              onDoubleClick={() => playTrack(track, tracks)}
             >
               {/* Номер / Кнопка Play / Эквалайзер */}
               <div className="flex w-8 items-center justify-center">
                 {playing ? (
                   <button
-                    onClick={() => playTrack(track)}
+                    onClick={() => playTrack(track, tracks)}
                     className="group/eq relative flex h-4 w-4 items-center justify-center"
                     aria-label="Пауза"
                   >
@@ -115,7 +114,7 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
                   <>
                     <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
                     <button
-                      onClick={() => playTrack(track)}
+                      onClick={() => playTrack(track, tracks)}
                       className="hidden text-white group-hover:block"
                     >
                       <Play size={16} fill="currentColor" />

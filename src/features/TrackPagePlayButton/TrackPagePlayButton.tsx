@@ -2,8 +2,9 @@
 
 import { Play, Pause } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
-import { Track } from '@/src/services/tracks/tracks'
+
 import { cn } from '@/src/shared/lib/utils'
+import { Track } from '@prisma/client'
 
 export const TrackPagePlayButton = ({ track }: { track: Track }) => {
   const { currentTrack, isPlaying, playTrack, initPlayer, tracks } = usePlayerStore()
