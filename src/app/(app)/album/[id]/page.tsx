@@ -11,7 +11,7 @@ import { getAlbumById } from '@/src/services/albums/getAlbumById'
 import { notFound } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
-import { AlbumPlayButton } from '@/src/features/AlbumPlayButton'
+import { PlayQueueButton } from '@/src/features/PlayQueueButton'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -76,7 +76,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
 
             {/* Кнопки действий */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <AlbumPlayButton tracks={tracksFromAlbum} />
+              <PlayQueueButton tracks={tracksFromAlbum} queueId={album.id} />
 
               <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10">
                 <Heart size={18} />

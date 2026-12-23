@@ -17,6 +17,7 @@ import { TracksList } from '@/src/features/TracksList'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
+import { PlayQueueButton } from '@/src/features/PlayQueueButton'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
@@ -105,9 +106,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
             {/* Кнопки действий */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <button className="flex h-14 w-14 items-center justify-center rounded-full bg-fuchsia-500 text-white shadow-[0_0_30px_rgba(217,70,239,0.4)] transition-transform hover:scale-105 hover:bg-fuchsia-400">
-                <Play size={28} fill="currentColor" className="ml-1" />
-              </button>
+              <PlayQueueButton tracks={tracks} queueId={artist.id} />
 
               <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10">
                 <UserPlus size={18} />

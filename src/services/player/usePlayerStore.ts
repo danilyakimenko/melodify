@@ -10,6 +10,7 @@ interface PlayerState {
   duration: number
   volume: number
   isShuffle: boolean
+  queueId?: string
 
 
   initPlayer: (tracks: PlayerTrack[]) => void
@@ -23,7 +24,7 @@ interface PlayerState {
   setVolume: (volume: number) => void
   toggleShuffle: () => void
   toggleMute: () => void
-  playPlaylist: (tracks: PlayerTrack[]) => void
+  playPlaylist: (tracks: PlayerTrack[], queueId?: string) => void
 
 
   audio: HTMLAudioElement | null
@@ -175,19 +176,18 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     }
   },
 
-  playPlaylist: (tracks: PlayerTrack[]) => {
-    const { audio, currentTrack, tracks: currentQueue } = get()
+  playPlaylist: (tracks: PlayerTrack[], queueId?: string) => {
+    const { audio, currentTrack, tracks: currentQueue, queueId: currentQueueId } = get()
     if (!audio || tracks.length === 0) return
 
     const firstTrack = tracks[0]
 
-    // Проверяем, что очередь та же (например, по первому треку; можно по набору id или albumId)
     const sameQueue =
+      currentQueueId === queueId &&
       currentQueue.length === tracks.length &&
-      currentQueue[0]?.id === tracks[0]?.id
+      currentQueue[0]?.id === firstTrack.id
 
     if (sameQueue && currentTrack?.id === firstTrack.id) {
-      // Та же очередь/трек — переключаем play/pause без смены src
       if (audio.paused) {
         audio.play().catch(console.error)
         set({ isPlaying: true })
@@ -198,10 +198,15 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
       return
     }
 
-    // Новая очередь — устанавливаем и запускаем с первого трека
-    set({ tracks, currentTrack: firstTrack, currentTime: 0, duration: 0 })
+    set({
+      tracks,
+      queueId: queueId ?? null, // ← сохраняем queueId
+      currentTrack: firstTrack,
+      currentTime: 0,
+      duration: 0,
+      isPlaying: true,
+    })
     audio.src = firstTrack.audio
     audio.play().catch(console.error)
-    set({ isPlaying: true })
   }
 }))
