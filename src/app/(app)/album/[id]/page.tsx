@@ -21,7 +21,6 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
 
   const tracksFromAlbum = await getTracksFromAlbum(album.id)
 
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 

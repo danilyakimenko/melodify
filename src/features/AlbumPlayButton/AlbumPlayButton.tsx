@@ -1,19 +1,27 @@
 'use client'
 
-import { Play } from 'lucide-react'
+import { Pause, Play } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { PlayerTrack } from '@/src/services/player/types'
+import { cn } from '@/src/shared/lib/utils'
 
 export const AlbumPlayButton = ({ tracks }: { tracks: PlayerTrack[] }) => {
-  const playPlaylist = usePlayerStore((state) => state.playPlaylist)
+  const { playPlaylist, isPlaying} = usePlayerStore()
 
   return (
     <button
       onClick={() => playPlaylist(tracks)}
-      className="flex h-14 w-14 items-center justify-center rounded-full bg-fuchsia-500 ..."
+      className={cn(
+        "flex h-16 w-16 items-center justify-center rounded-full text-white shadow-[0_0_30px_rgba(217,70,239,0.4)] transition-transform hover:scale-105",
+        isPlaying ? "bg-fuchsia-600 hover:bg-fuchsia-500" : "bg-fuchsia-500 hover:bg-fuchsia-400"
+      )}
       aria-label="Воспроизвести альбом"
     >
-      <Play size={28} fill="currentColor" className="ml-1" />
+      {isPlaying ? (
+        <Pause size={32} fill="currentColor" />
+      ) : (
+        <Play size={32} fill="currentColor" className="ml-1" />
+      )}
     </button>
   )
 }

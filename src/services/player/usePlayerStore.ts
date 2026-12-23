@@ -175,17 +175,33 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     }
   },
 
-  playPlaylist: (tracks) => {
-    set({ tracks})
+  playPlaylist: (tracks: PlayerTrack[]) => {
+    const { audio, currentTrack, tracks: currentQueue } = get()
+    if (!audio || tracks.length === 0) return
+
     const firstTrack = tracks[0]
-    set({ currentTrack: firstTrack, currentTime: 0, duration: 0 })
-    const { audio } = get()
 
-    if (!audio) return
+    // Проверяем, что очередь та же (например, по первому треку; можно по набору id или albumId)
+    const sameQueue =
+      currentQueue.length === tracks.length &&
+      currentQueue[0]?.id === tracks[0]?.id
 
+    if (sameQueue && currentTrack?.id === firstTrack.id) {
+      // Та же очередь/трек — переключаем play/pause без смены src
+      if (audio.paused) {
+        audio.play().catch(console.error)
+        set({ isPlaying: true })
+      } else {
+        audio.pause()
+        set({ isPlaying: false })
+      }
+      return
+    }
+
+    // Новая очередь — устанавливаем и запускаем с первого трека
+    set({ tracks, currentTrack: firstTrack, currentTime: 0, duration: 0 })
     audio.src = firstTrack.audio
-    audio.play()
+    audio.play().catch(console.error)
     set({ isPlaying: true })
-
   }
 }))
