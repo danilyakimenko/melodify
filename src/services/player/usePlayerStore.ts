@@ -23,6 +23,7 @@ interface PlayerState {
   setVolume: (volume: number) => void
   toggleShuffle: () => void
   toggleMute: () => void
+  playPlaylist: (tracks: PlayerTrack[]) => void
 
 
   audio: HTMLAudioElement | null
@@ -172,5 +173,19 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
       set({ volume: newVol })
       if (audio) audio.volume = newVol
     }
+  },
+
+  playPlaylist: (tracks) => {
+    set({ tracks})
+    const firstTrack = tracks[0]
+    set({ currentTrack: firstTrack, currentTime: 0, duration: 0 })
+    const { audio } = get()
+
+    if (!audio) return
+
+    audio.src = firstTrack.audio
+    audio.play()
+    set({ isPlaying: true })
+
   }
 }))

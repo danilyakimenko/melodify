@@ -18,13 +18,14 @@ export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
 
   return (
-    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-110 flex-col gap-4 overflow-hidden border-l border-white/10 bg-black/40 p-4 backdrop-blur-xl xl:flex">
+    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-110 flex-col gap-4 overflow-hidden border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl xl:flex">
       {/* Хедер */}
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold text-white/80">Сейчас играет</span>
-        <button className="text-white/40 hover:text-white transition-colors" aria-label="Ещё">
-          <MoreHorizontal size={18} />
-        </button>
+          <button className="text-white/40 hover:text-white transition-colors" aria-label="Ещё">
+            <MoreHorizontal size={18} />
+          </button>
+
       </div>
 
       {!currentTrack ? (

@@ -62,11 +62,8 @@ export const PlayerBar = () => {
     }
   }, [isShuffle, playRandomTrack, playTrackByDirection, setCurrentTime, setDuration, setIsPlaying])
 
-  const progress = duration ? (currentTime / duration) * 100 : 0
-
   return (
     <>
-      {/* Аудио-тег теперь рендерится тут */}
       <audio ref={localAudioRef} preload="none" />
 
       <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-7xl">

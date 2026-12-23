@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { Track } from '@/src/services/tracks/tracks'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import { Track } from '@prisma/client'
 
 export const PlayerInitializer = ({ tracks }: { tracks: Track[] }) => {
   const initPlayer = usePlayerStore((state) => state.initPlayer)

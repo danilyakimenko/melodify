@@ -6,7 +6,6 @@ import React, { memo } from 'react'
 import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
-import { Track } from '@prisma/client'
 import { TrackWithArtist } from '@/src/services/tracks/types'
 
 export type TrackMenuTarget = {

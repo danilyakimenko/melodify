@@ -11,6 +11,7 @@ import { getAlbumById } from '@/src/services/albums/getAlbumById'
 import { notFound } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
+import { AlbumPlayButton } from '@/src/features/AlbumPlayButton'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -19,6 +20,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
   if (!album) notFound()
 
   const tracksFromAlbum = await getTracksFromAlbum(album.id)
+
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -75,9 +77,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
 
             {/* Кнопки действий */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <button className="flex h-14 w-14 items-center justify-center rounded-full bg-fuchsia-500 text-white shadow-[0_0_30px_rgba(217,70,239,0.4)] transition-transform hover:scale-105 hover:bg-fuchsia-400">
-                <Play size={28} fill="currentColor" className="ml-1" />
-              </button>
+              <AlbumPlayButton tracks={tracksFromAlbum} />
 
               <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10">
                 <Heart size={18} />

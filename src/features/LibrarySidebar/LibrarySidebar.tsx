@@ -45,7 +45,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
   const displayedArtists = results ? results.artists : artists
 
   return (
-    <aside className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden bg-black/40 p-4 backdrop-blur-xl lg:flex">
+    <aside className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden bg-black/40 p-6 backdrop-blur-xl lg:flex">
       {/* Заголовок библиотеки */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-white/80">
