@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Disc3, Mic2 } from 'lucide-react'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { getTrackById } from '@/src/services/tracks/getTrackById'
@@ -10,7 +10,6 @@ import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
 import { ShareTrackButton } from '@/src/features/ShareTrackButton'
-
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -23,7 +22,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
   if (!track) notFound()
 
   const userId = session?.user?.id
-  if (!userId) return null
+  if (!userId) redirect('/login')
 
   const isLiked = await isTrackLiked(userId, track.id)
 
@@ -41,7 +40,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
       </div>
 
       {/* Основной контент */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-12 md:px-8">
+      <div className="relative z-10 flex flex-col items-center justify-center px-4 py-12 md:px-8">
         {/* Карточка трека */}
         <div className="flex w-full max-w-4xl flex-col items-center gap-10 rounded-3xl border border-white/10 bg-black/40 p-8 shadow-2xl backdrop-blur-2xl md:flex-row md:items-stretch md:gap-12 md:p-12">
           {/* Обложка */}
