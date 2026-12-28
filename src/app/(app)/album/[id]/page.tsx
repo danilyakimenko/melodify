@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
-import { formatTotalDuration, formatTotalDurationWithSeconds, parseDuration } from '@/src/shared/lib/duration'
+import { formatTotalDurationWithSeconds, parseDuration } from '@/src/shared/lib/duration'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
