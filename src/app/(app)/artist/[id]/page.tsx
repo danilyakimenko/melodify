@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import Image from 'next/image'
 import {
-  Play,
   MoreHorizontal,
   Share2,
   UserPlus,
@@ -10,7 +9,7 @@ import {
   Globe,
 } from 'lucide-react'
 import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getArtistById } from '@/src/services/artists/getArtistById'
 import { getTracksByArtistId } from '@/src/services/tracks/getTracksByArtistId'
 import { TracksList } from '@/src/features/TracksList'
@@ -18,24 +17,29 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
+import { formatWebsite } from '@/src/shared/lib/formatWebsite'
+import { ArtistSocials } from '@/src/features/ArtistSocials'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
 
 export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params
-  const artist = await getArtistById(id)
+
+  const [artist, tracks, session] = await Promise.all([
+    getArtistById(id),
+    getTracksByArtistId(id),
+    getServerSession(authOptions)
+  ])
 
   if (!artist) notFound()
 
-  const tracks = await getTracksByArtistId(id)
-  const socials = socialsSchema.parse(artist.socials ?? [])
 
-  const session = await getServerSession(authOptions)
+  const parsedSocials = socialsSchema.safeParse(artist.socials ?? [])
+  const socials = parsedSocials.success ? parsedSocials.data : []
+
   const userId = session?.user?.id
-
-  if (!userId) return null
-
+  if (!userId) redirect('/login')
   const likedTracks = await getLikedTracksIds(userId)
 
   return (
@@ -43,12 +47,14 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
       {/* 1. Динамический фон от аватара артиста */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div
-          className="absolute inset-0 opacity-50 blur-[100px] scale-110 bg-center bg-cover"
-          style={{
-            backgroundImage: `url(${artist.image})`,
-          }}
-        />
+        {artist.image && (
+          <div
+            className="absolute inset-0 opacity-50 blur-[100px] scale-110 bg-center bg-cover"
+            style={{
+              backgroundImage: `url(${artist.image})`,
+            }}
+          />
+        )}
         <div className="absolute inset-0 bg-black/50" />
       </div>
 
@@ -74,10 +80,10 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
             {/* Жанры */}
             <div className="mb-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-              {artist.genres.map((genre, index) => (
+              {artist.genres.map((genre) => (
                 <span
                   className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70"
-                  key={index}
+                  key={genre}
                 >
                   {genre}
               </span>
@@ -96,11 +102,11 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
               </span>
               <span className="flex items-center gap-1.5">
                 <TrendingUp size={16} className="text-fuchsia-400" />
-                {artist.monthlyListeners} слушателей в месяц
+                {new Intl.NumberFormat('ru-RU').format(artist.monthlyListeners)} слушателей в месяц
               </span>
               <span className="flex items-center gap-1.5">
                 <Users size={16} className="text-violet-400" />
-                {artist.followers} подписчиков
+                {new Intl.NumberFormat('ru-RU').format(artist.followers)} подписчиков
               </span>
             </div>
 
@@ -147,42 +153,11 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
               className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-fuchsia-400"
             >
               <Globe size={16} />
-              {artist.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+              {formatWebsite(artist.website)}
             </a>
             )}
             {/* Соцсети — иконки-ссылки */}
-            <div className="mt-2 flex flex-wrap gap-3">
-              {socials.map((social) => {
-                const icon = (() => {
-                  switch (social.name.toLowerCase()) {
-                    case 'x':
-                    case 'twitter':
-                      return <FaTwitter size={18} />
-                    case 'instagram':
-                      return <FaInstagram size={18} />
-                    case 'youtube':
-                      return <FaYoutube size={18} />
-                    case 'soundcloud':
-                      return <FaSoundcloud size={18} />
-                    default:
-                      return <Globe size={18} />
-                  }
-                })()
-
-                return (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={social.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-                  >
-                    {icon}
-                  </a>
-                )
-              })}
-            </div>
+            <ArtistSocials socials={socials} />
           </div>
         </div>
 
