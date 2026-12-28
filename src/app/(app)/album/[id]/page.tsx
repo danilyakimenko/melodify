@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Play,
   MoreHorizontal,
   Share2,
   Disc3,
@@ -12,26 +11,33 @@ import { notFound } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
+import { formatTotalDuration, formatTotalDurationWithSeconds, parseDuration } from '@/src/shared/lib/duration'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const album = await getAlbumById(id)
+
+  const [album, tracksFromAlbum] = await Promise.all([getAlbumById(id) , getTracksFromAlbum(id)])
 
   if (!album) notFound()
 
-  const tracksFromAlbum = await getTracksFromAlbum(album.id)
+  const totalDuration = tracksFromAlbum.reduce((
+    sum, track) => sum + parseDuration(track.duration),
+    0
+  )
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
 
       {/* 1. Динамический фон от обложки */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div
-          className="absolute inset-0 opacity-60 blur-[60px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
-          style={{
-            backgroundImage: `url(${album.image})`,
-          }}
-        />
+        {album.image && (
+          <div
+            className="absolute inset-0 opacity-80 blur-[40px] transition-all duration-1000 ease-in-out scale-110 bg-center bg-cover"
+            style={{
+              backgroundImage: `url(${album.image})`,
+            }}
+          />
+        )}
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[50px]" />
       </div>
 
@@ -71,7 +77,11 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
               <span>•</span>
               <span>{album.year}</span>
               <span>•</span>
-              <span>{tracksFromAlbum.length} трека, 18 мин</span>
+              <span>
+                {tracksFromAlbum.length}{' '}
+                {tracksFromAlbum.length === 1 ? 'трек' : 'трека'},{' '}
+                {formatTotalDurationWithSeconds(totalDuration)}
+              </span>
             </div>
 
             {/* Кнопки действий */}

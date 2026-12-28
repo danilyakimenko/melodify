@@ -32,7 +32,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
       <div className="fixed inset-0 z-0 pointer-events-none">
         {track.image && (
           <div
-            className="absolute inset-0 opacity-50 blur-[120px] scale-110 bg-center bg-cover"
+            className="absolute inset-0 opacity-80 blur-[40px] scale-110 bg-center bg-cover"
             style={{ backgroundImage: `url(${track.image})` }}
           />
         )}
