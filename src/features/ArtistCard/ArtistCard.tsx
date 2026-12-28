@@ -62,7 +62,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
         </div>
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-sm font-semibold text-white">{artist.name}</span>
-          <span className="truncate text-xs text-white/50">{subtitle}</span>
+          <span className="truncate text-xs text-white/50">Артист</span>
         </div>
       </Link>
     </ArtistContextMenu>
