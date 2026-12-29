@@ -7,15 +7,22 @@ import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { TracksList } from '@/src/features/TracksList'
 import { getAlbums } from '@/src/services/albums/getAlbums'
 import { getArtists } from '@/src/services/artists/getArtists'
+import { redirect } from 'next/navigation'
+import { getUserCreatedAt } from '@/src/services/user/getUserCreatedAt'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
+  const userId = session?.user?.id
 
-  if (!session) throw new Error('Пользователь не авторизован')
+  if (!userId) redirect('/login')
 
-  const albums = await getAlbums()
-  const artists = await getArtists()
-  const likedTracks = await getLikedTracks(session.user.id)
+  const [albums, artists, likedTracks, createdAt] = await Promise.all([
+    getAlbums(),
+    getArtists(),
+    getLikedTracks(userId),
+    getUserCreatedAt(userId)
+  ])
+
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -23,7 +30,7 @@ export default async function ProfilePage() {
       {/* 1. Динамический фон (Пятна) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -top-[20%] -left-[10%] h-[50vh] w-[50vw] animate-pulse rounded-full bg-fuchsia-600/20 blur-[120px] mix-blend-screen" />
-        <div className="absolute -bottom-[20%] -right-[10%] h-[50vh] w-[50vw] rounded-full bg-violet-600/20 blur-[120px] mix-blend-screen" />
+        <div className="absolute -bottom-[20%] -right-[10%] h-[50vh] w-[50vw] animate-pulse rounded-full bg-violet-600/20 blur-[120px] mix-blend-screen" />
       </div>
 
       {/* Затемняющий слой */}
@@ -39,7 +46,7 @@ export default async function ProfilePage() {
             {/* Аватар */}
             <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border-4 border-[#0a0a0a] shadow-2xl">
               <Image
-                src={session?.user.image || '/images/Default_Avatar.png'}
+                src={session.user.image || '/images/Default_Avatar.png'}
                 alt="Аватар пользователя"
                 fill
                 className="object-cover"
@@ -49,16 +56,24 @@ export default async function ProfilePage() {
             {/* Инфо */}
             <div className="flex flex-col items-center md:items-start">
               <span className="text-xs font-medium uppercase tracking-wider text-fuchsia-400">Слушатель</span>
-              <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">{session?.user.name}</h1>
+              <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">{session.user.name ?? 'Без имени'}</h1>
 
               {/* Строка с ID, ником и датой */}
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-sm text-white/50">
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-white/50">
                 <span className="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-xs">
                   <Hash size={12} className="text-fuchsia-400" />
-                  ID: {session?.user.id}
+                  ID: {userId}
                 </span>
-                <span className="hidden sm:inline">•</span>
-                <span>Присоединился в 2024</span>
+                {createdAt && (
+                  <span>
+                    Присоединился{' '}
+                    {new Intl.DateTimeFormat('ru-RU', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    }).format(new Date(createdAt))}
+                  </span>
+                )}
               </div>
             </div>
           </div>

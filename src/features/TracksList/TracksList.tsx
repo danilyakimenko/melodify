@@ -45,21 +45,27 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
     switch (columnName) {
       case 'album':
         return (
-          <Link className="truncate text-sm text-white/50 hover:underline" href={`/album/${track.albumId}`}>
+          <Link
+            className="block w-full truncate text-left text-sm text-white/50 hover:underline"
+            href={`/album/${track.albumId}`}
+          >
             {track.album?.title}
           </Link>
         )
       case 'artist':
         return (
-          <Link className="truncate text-sm text-white/50 hover:underline" href={`/artist/${track.artistId}`}>
+          <Link
+            className="block w-full truncate text-left text-sm text-white/50 hover:underline"
+            href={`/artist/${track.artistId}`}
+          >
             {track.artist.name}
           </Link>
         )
       case 'listeners':
         return (
-          <span className="truncate text-sm text-white/50 tabular-nums">
-            {track.listeners}
-          </span>
+          <span className="block w-full truncate text-left text-sm tabular-nums text-white/50">
+      {track.listeners}
+    </span>
         )
     }
   }
@@ -69,8 +75,8 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
       {/* Заголовок таблицы */}
       <div className="grid grid-cols-[auto_1fr_1fr_auto] gap-4 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white/40">
         <span className="w-8 text-center">#</span>
-        <span>Название</span>
-        <span>{COLUMN_TITLES[columnName]}</span>
+        <span className="text-left">Название</span>
+        <span className="text-left">{COLUMN_TITLES[columnName]}</span>
         <span className="pr-12 text-right">Время</span>
       </div>
 
