@@ -24,15 +24,16 @@ model Artist {
 }
 
 model Album {
-  id          String   @id @default(cuid())
+  id          String       @id @default(cuid())
   title       String
   artistId    String
-  artist      Artist   @relation(fields: [artistId], references: [id])
+  artist      Artist       @relation(fields: [artistId], references: [id])
   image       String?
   year        Int?
   description String?
   tracks      Track[]
-  createdAt   DateTime @default(now())
+  createdAt   DateTime     @default(now())
+  likedBy     LikedAlbum[]
 }
 
 model Track {
@@ -60,6 +61,7 @@ model User {
   sessions      Session[]
   likedTracks   LikedTrack[]
   createdAt     DateTime     @default(now())
+  likedAlbums   LikedAlbum[]
 }
 
 model LikedTrack {
@@ -71,6 +73,17 @@ model LikedTrack {
   createdAt DateTime @default(now())
 
   @@unique([userId, trackId])
+}
+
+model LikedAlbum {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  albumId   String
+  album     Album    @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, albumId])
 }
 
 // Модели для NextAuth (Prisma Adapter)

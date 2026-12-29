@@ -4,7 +4,6 @@ import {
   MoreHorizontal,
   Share2,
   Disc3,
-  Heart,
 } from 'lucide-react'
 import { getAlbumById } from '@/src/services/albums/getAlbumById'
 import { notFound } from 'next/navigation'
@@ -12,18 +11,26 @@ import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
 import { formatTotalDurationWithSeconds, parseDuration } from '@/src/shared/lib/duration'
+import { LikeAlbumButton } from '@/src/features/LikeAlbumButton'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/src/shared/api/authOptions'
+import { isAlbumLiked } from '@/src/services/liked/isAlbumLiked'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+
+  const session = getServerSession(authOptions)
+  const userId = session?.user?.id
 
   const [album, tracksFromAlbum] = await Promise.all([getAlbumById(id) , getTracksFromAlbum(id)])
 
   if (!album) notFound()
 
+  const isLiked = userId ? await isAlbumLiked(userId, album.id) : false
+
   const totalDuration = tracksFromAlbum.reduce((
-    sum, track) => sum + parseDuration(track.duration),
-    0
-  )
+    sum, track
+  ) => sum + parseDuration(track.duration), 0)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -88,10 +95,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <PlayQueueButton tracks={tracksFromAlbum} queueId={album.id} />
 
-              <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10">
-                <Heart size={18} />
-                В избранное
-              </button>
+              <LikeAlbumButton albumId={album.id} isLiked={isLiked} />
 
               <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
                 <Share2 size={18} />

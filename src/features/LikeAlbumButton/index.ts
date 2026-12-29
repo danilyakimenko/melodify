@@ -1,0 +1,1 @@
+export { LikeAlbumButton } from './LikeAlbumButton'
