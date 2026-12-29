@@ -11,6 +11,9 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
 import { Toaster } from '@/src/shared/ui/kit/toast'
+import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
+import { getLikedAlbums } from '@/src/services/liked/getLikedAlbums'
+import { getLikedArtists } from '@/src/services/liked/getLikedArtists'
 
 export default async function AppLayout({
   children,
@@ -18,12 +21,15 @@ export default async function AppLayout({
   children: React.ReactNode
 }) {
   const session = await getServerSession(authOptions)
+  const userId = session?.user?.id
 
-  if (!session) return <UnauthorizedPrompt />
+  if (!userId) return <UnauthorizedPrompt />
 
-  const tracks = await getTracks()
-  const albums = await getAlbums()
-  const artists = await getArtists()
+  const [tracks, albums, artists] = await Promise.all([
+    getLikedTracks(userId),
+    getLikedAlbums(userId),
+    getLikedArtists(userId)
+  ])
 
   return (
     <>
