@@ -176,7 +176,7 @@ export const TracksList = ({
             {likedTracks?.has(track.id) && (
               <Heart
                 size={16}
-                className="fill-fuchsia-500 text-fuchsia-500 opacity-0 transition-opacity group-hover:opacity-100"
+                className="fill-fuchsia-500 text-fuchsia-500"
               />
             )}
             <span className="text-sm tabular-nums text-white/40">{track.duration}</span>

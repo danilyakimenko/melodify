@@ -3,12 +3,10 @@ import Image from 'next/image'
 import {
   MoreHorizontal,
   Share2,
-  UserPlus,
   TrendingUp,
   Users,
   Globe,
 } from 'lucide-react'
-import { FaTwitter, FaInstagram, FaYoutube, FaSoundcloud } from 'react-icons/fa'
 import { notFound, redirect } from 'next/navigation'
 import { getArtistById } from '@/src/services/artists/getArtistById'
 import { getTracksByArtistId } from '@/src/services/tracks/getTracksByArtistId'
@@ -19,7 +17,6 @@ import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
 import { formatWebsite } from '@/src/shared/lib/formatWebsite'
 import { ArtistSocials } from '@/src/features/ArtistSocials'
-import { toggleLikedArtist } from '@/src/services/liked/toggleLikedArtist'
 import { LikeArtistButton } from '@/src/features/LikeArtistButton'
 import { isArtistLiked } from '@/src/services/liked/isArtistLiked'
 

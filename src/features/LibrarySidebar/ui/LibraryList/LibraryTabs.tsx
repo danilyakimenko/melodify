@@ -53,7 +53,7 @@ const TABS = [
 type TabKey = typeof TABS[number]['key']
 
 export const LibraryTabs = ({ albums, artists }: Props) => {
-  const [activeTab, setActiveTab ] = useState<TabKey>('albums')
+  const [activeTab, setActiveTab ] = useState<TabKey>('all')
 
   const allItems = useMemo(() => {
     const items: LibraryItem[] = [

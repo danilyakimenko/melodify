@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Plus, MoreHorizontal, Music2, Users, TrendingUp, Globe } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 
 const MOCK_LYRICS = [
   "MTM, hit 'em with the heat",
@@ -16,6 +17,7 @@ const MOCK_LYRICS = [
 
 export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
+
 
   return (
     <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-110 flex-col gap-4 overflow-hidden border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl xl:flex">
@@ -66,12 +68,7 @@ export const NowPlayingSidebar = () => {
                 {currentTrack.artist.name}
               </Link>
             </div>
-            <button
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              aria-label="Добавить"
-            >
-              <Plus size={18} />
-            </button>
+            {/*<LikeTrackButton track={} isLiked={} />*/}
           </div>
 
           {/* Lyrics */}
@@ -95,7 +92,7 @@ export const NowPlayingSidebar = () => {
             </div>
           </div>
 
-          {/* About the artist */}
+          {/* Об артисте */}
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">Об исполнителе</h3>
 
