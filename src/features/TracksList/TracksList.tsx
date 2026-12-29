@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
+import { cn } from '@/src/shared/lib/utils'
 
 interface TrackListItem {
   id: string
@@ -27,19 +28,24 @@ interface Props {
   likedTracks?: Set<string>
 }
 
-
 const COLUMN_TITLES: Record<Props['columnName'], string> = {
   artist: 'Исполнитель',
   listeners: 'Прослушивания',
   album: 'Альбом',
 }
 
-export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }: Props) => {
+export const TracksList = ({
+  tracks,
+  columnName,
+  initialCount = 6,
+  likedTracks,
+}: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const visibleTracks = isExpanded ? tracks : tracks.slice(0, initialCount)
-  const hasMore = tracks.length > initialCount
+  const firstTracks = tracks.slice(0, initialCount)
+  const restTracks = tracks.slice(initialCount)
+  const hasMore = restTracks.length > 0
 
   const renderColumn = (track: TrackListItem) => {
     switch (columnName) {
@@ -64,10 +70,106 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
       case 'listeners':
         return (
           <span className="block w-full truncate text-left text-sm tabular-nums text-white/50">
-      {track.listeners}
-    </span>
+            {track.listeners}
+          </span>
         )
     }
+  }
+
+  const renderTrack = (track: TrackListItem, index: number) => {
+    const isCurrent = currentTrack?.id === track.id
+    const playing = isCurrent && isPlaying
+
+    return (
+      <TrackContextMenu
+        key={track.id}
+        track={track}
+        isPlaying={playing}
+        isLiked={likedTracks?.has(track.id)}
+        onPlay={() => playTrack(track, tracks)}
+      >
+        <div
+          className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
+          onDoubleClick={() => playTrack(track, tracks)}
+        >
+          {/* Номер / Кнопка Play / Эквалайзер */}
+          <div className="flex w-8 items-center justify-center">
+            {playing ? (
+              <button
+                onClick={() => playTrack(track, tracks)}
+                className="group/eq relative flex h-4 w-4 items-center justify-center"
+                aria-label="Пауза"
+              >
+                <div className="flex h-4 items-end gap-[2px] group-hover/eq:hidden">
+                  <span className="h-3 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '0ms' }} />
+                  <span className="h-4 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '150ms' }} />
+                  <span className="h-2 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '300ms' }} />
+                </div>
+                <Pause
+                  size={16}
+                  fill="currentColor"
+                  className="hidden text-white group-hover/eq:block"
+                />
+              </button>
+            ) : (
+              <>
+                <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
+                <button
+                  onClick={() => playTrack(track, tracks)}
+                  className="hidden text-white group-hover:block"
+                >
+                  <Play size={16} fill="currentColor" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Обложка и название */}
+          <div className="flex items-center gap-3 truncate">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
+              <Image
+                src={track.image ?? '/images/Default_Track.jpg'}
+                alt=""
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col truncate">
+              <Link
+                className="truncate text-sm font-semibold text-white hover:underline"
+                href={`/track/${track.id}`}
+              >
+                {track.title}
+              </Link>
+              <Link
+                className="truncate text-xs text-white/50 hover:underline"
+                href={`/artist/${track.artistId}`}
+              >
+                {track.artist.name}
+              </Link>
+            </div>
+          </div>
+
+          {/* Настраиваемая колонка */}
+          {renderColumn(track)}
+
+          {/* Время + Действия */}
+          <div className="flex items-center justify-end gap-4 pr-2">
+            {likedTracks?.has(track.id) && (
+              <Heart
+                size={16}
+                className="fill-fuchsia-500 text-fuchsia-500 opacity-0 transition-opacity group-hover:opacity-100"
+              />
+            )}
+            <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
+            <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
+              <MoreHorizontal size={18} />
+            </button>
+          </div>
+        </div>
+      </TrackContextMenu>
+    )
   }
 
   return (
@@ -80,102 +182,28 @@ export const TracksList = ({ tracks, columnName, initialCount = 6, likedTracks }
         <span className="pr-12 text-right">Время</span>
       </div>
 
-      {/* Строки */}
-      {visibleTracks.map((track, index) => {
-        const isCurrent = currentTrack?.id === track.id
-        const playing = isCurrent && isPlaying
+      {/* Первые initialCount треков — всегда видны */}
+      {firstTracks.map((track, i) => renderTrack(track, i))}
 
-        return (
-          <TrackContextMenu
-            key={track.id}
-            track={track}
-            isPlaying={playing}
-            isLiked={likedTracks?.has(track.id)}
-            onPlay={() => playTrack(track, tracks)}
-          >
-            <div
-              className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
-              onDoubleClick={() => playTrack(track, tracks)}
-            >
-              {/* Номер / Кнопка Play / Эквалайзер */}
-              <div className="flex w-8 items-center justify-center">
-                {playing ? (
-                  <button
-                    onClick={() => playTrack(track, tracks)}
-                    className="group/eq relative flex h-4 w-4 items-center justify-center"
-                    aria-label="Пауза"
-                  >
-                    <div className="flex h-4 items-end gap-[2px] group-hover/eq:hidden">
-                      <span className="h-3 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '0ms' }} />
-                      <span className="h-4 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '150ms' }} />
-                      <span className="h-2 w-[2px] animate-eq-bounce rounded-full bg-fuchsia-400" style={{ animationDelay: '300ms' }} />
-                    </div>
-                    <Pause
-                      size={16}
-                      fill="currentColor"
-                      className="hidden text-white group-hover/eq:block"
-                    />
-                  </button>
-                ) : (
-                  <>
-                    <span className="text-sm text-white/40 group-hover:hidden">{index + 1}</span>
-                    <button
-                      onClick={() => playTrack(track, tracks)}
-                      className="hidden text-white group-hover:block"
-                    >
-                      <Play size={16} fill="currentColor" />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* Обложка и название */}
-              <div className="flex items-center gap-3 truncate">
-                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md">
-                  <Image src={track.image ?? '/images/Default_Track.jpg'} alt="" fill className="object-cover" />
-                </div>
-                <div className="flex flex-col truncate">
-                  <Link
-                    className="truncate text-sm font-semibold text-white hover:underline"
-                    href={`/track/${track.id}`}
-                  >
-                    {track.title}
-                  </Link>
-                  <Link
-                    className="truncate text-xs text-white/50 hover:underline"
-                    href={`/artist/${track.artistId}`}
-                  >
-                    {track.artist.name}
-                  </Link>
-                </div>
-              </div>
-
-              {/* Настраиваемая колонка */}
-              {renderColumn(track)}
-
-
-              {/* Время + Действия */}
-              <div className="flex items-center justify-end gap-4 pr-2">
-                {likedTracks?.has(track.id) && (
-                  <Heart
-                    size={16}
-                    className="fill-fuchsia-500 text-fuchsia-500 opacity-0 transition-opacity group-hover:opacity-100"
-                  />
-                )}
-                <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
-                <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
-                  <MoreHorizontal size={18} />
-                </button>
-              </div>
-            </div>
-          </TrackContextMenu>
-        )
-      })}
+      {/* Остальные — плавно раскрываются */}
+      {hasMore && (
+        <div
+          className={cn(
+            'grid transition-all duration-300 ease-out',
+            isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          )}
+        >
+          <div className="overflow-hidden">
+            {restTracks.map((track, i) => renderTrack(track, initialCount + i))}
+          </div>
+        </div>
+      )}
 
       {/* Кнопка "Показать все" / "Свернуть" */}
       {hasMore && (
         <div className="mt-4 flex justify-center">
           <button
+            type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             className="rounded-full border border-white/10 bg-white/5 px-6 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
           >

@@ -90,23 +90,34 @@ export default async function ProfilePage() {
           </div>
         </div>
 
-        {/* Статистика (теперь 3 карточки) */}
+        {/* Статистика */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+          <Link
+            href={`/profile/${userId}#liked-tracks`}
+            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
+          >
             <Heart size={20} className="mb-2 text-violet-400" />
             <span className="text-2xl font-bold">{likedTracks.length}</span>
-            <span className="text-xs text-white/50">Треков</span>
-          </div>
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+            <span className="text-xs text-white/50 group-hover:underline">Треков</span>
+          </Link>
+
+          <Link
+            href={`/profile/${userId}/albums`}
+            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
+          >
             <GalleryVerticalEnd size={20} className="mb-2 text-violet-400" />
             <span className="text-2xl font-bold">{likedAlbums.length}</span>
-            <span className="text-xs text-white/50">Альбомов</span>
-          </div>
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+            <span className="text-xs text-white/50 group-hover:underline">Альбомов</span>
+          </Link>
+
+          <Link
+            href={`/profile/${userId}/artists`}
+            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
+          >
             <Star size={20} className="mb-2 text-yellow-400" />
             <span className="text-2xl font-bold">{likedArtists.length}</span>
-            <span className="text-xs text-white/50">Артистов</span>
-          </div>
+            <span className="text-xs text-white/50 group-hover:underline">Артистов</span>
+          </Link>
         </div>
 
         {/* Заголовок списка */}
@@ -116,7 +127,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Список треков (Любимые) */}
-        <TracksList tracks={likedTracks} columnName="album" />
+        <TracksList tracks={likedTracks} columnName="album" initialCount={6} />
 
         {/* Любимые альбомы */}
         {likedAlbums.length > 0 && (
