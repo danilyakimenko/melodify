@@ -19,7 +19,7 @@ import { isAlbumLiked } from '@/src/services/liked/isAlbumLiked'
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
-  const session = getServerSession(authOptions)
+  const session = await getServerSession(authOptions)
   const userId = session?.user?.id
 
   const [album, tracksFromAlbum] = await Promise.all([getAlbumById(id) , getTracksFromAlbum(id)])

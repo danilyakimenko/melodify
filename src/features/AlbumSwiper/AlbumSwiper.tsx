@@ -5,9 +5,15 @@ import { CardSwiper } from '@/src/features/CardSwiper'
 import { AlbumCard } from '@/src/features/AlbumCard'
 import { Album } from '@prisma/client'
 
-export const AlbumSwiper = ({ albums }: { albums: Album[] }) => (
+interface Props {
+  albums: Album[]
+  hideHeader?: boolean
+}
+
+export const AlbumSwiper = ({ albums, hideHeader = false }:Props ) => (
   <CardSwiper
     title="Альбомы"
+    hideHeader={hideHeader}
     icon={GalleryVerticalEnd}
     items={albums}
     getKey={(album) => album.id}

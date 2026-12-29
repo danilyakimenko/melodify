@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Settings, Star, Hash, Heart, GalleryVerticalEnd } from 'lucide-react'
+import { Settings, Star, Hash, Heart, GalleryVerticalEnd, Disc3 } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
@@ -9,6 +9,9 @@ import { getAlbums } from '@/src/services/albums/getAlbums'
 import { getArtists } from '@/src/services/artists/getArtists'
 import { redirect } from 'next/navigation'
 import { getUserCreatedAt } from '@/src/services/user/getUserCreatedAt'
+import { getLikedAlbums } from '@/src/services/liked/getLikedAlbums'
+import Link from 'next/link'
+import { AlbumSwiper } from '@/src/features/AlbumSwiper'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
@@ -16,13 +19,15 @@ export default async function ProfilePage() {
 
   if (!userId) redirect('/login')
 
-  const [albums, artists, likedTracks, createdAt] = await Promise.all([
+  const [albums, artists, likedTracks, createdAt, likedAlbums] = await Promise.all([
     getAlbums(),
     getArtists(),
     getLikedTracks(userId),
-    getUserCreatedAt(userId)
+    getUserCreatedAt(userId),
+    getLikedAlbums(userId)
   ])
 
+  console.log('likedAlbums', likedAlbums)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -97,7 +102,7 @@ export default async function ProfilePage() {
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <GalleryVerticalEnd size={20} className="mb-2 text-violet-400" />
-            <span className="text-2xl font-bold">{albums.length}</span>
+            <span className="text-2xl font-bold">{likedAlbums.length}</span>
             <span className="text-xs text-white/50">Альбомов</span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
@@ -115,6 +120,25 @@ export default async function ProfilePage() {
 
         {/* Список треков (Любимые) */}
         <TracksList tracks={likedTracks} columnName="album" />
+
+        {/* Любимые альбомы */}
+        {likedAlbums.length > 0 && (
+          <section className="mt-16">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Disc3 className="text-fuchsia-400" size={24} />
+                <h2 className="text-2xl font-bold tracking-tight">Любимые альбомы</h2>
+              </div>
+              <Link
+                href={`/profile/${userId}/albums`}
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                Показать все
+              </Link>
+            </div>
+            <AlbumSwiper hideHeader albums={likedAlbums} />
+          </section>
+        )}
       </div>
     </div>
   )
