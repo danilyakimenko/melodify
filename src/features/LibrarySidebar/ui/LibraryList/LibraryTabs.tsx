@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { TabButton } from '@/src/features/LibrarySidebar/ui/LibraryList/ui/TabButton'
 import { ArtistCard } from '@/src/features/ArtistCard'
 import { AlbumCard } from '@/src/features/AlbumCard'
@@ -27,7 +27,15 @@ interface Props {
   artists: ArtistTabItem[]
 }
 
+type LibraryItem =
+  | { type: 'album'; data: AlbumTabItem }
+  | { type: 'artist'; data: ArtistTabItem }
+
 const TABS = [
+  {
+    label: 'Все',
+    key: 'all',
+  },
   {
     label: 'Альбомы',
     key: 'albums',
@@ -47,6 +55,18 @@ type TabKey = typeof TABS[number]['key']
 export const LibraryTabs = ({ albums, artists }: Props) => {
   const [activeTab, setActiveTab ] = useState<TabKey>('albums')
 
+  const allItems = useMemo(() => {
+    const items: LibraryItem[] = [
+      ...albums.map((album) => ({ type: 'album' as const, data: album })),
+      ...artists.map((artist) => ({ type: 'artist' as const, data: artist })),
+    ]
+    return items.sort((a, b) => {
+      const nameA = a.type === 'album' ? a.data.title : a.data.name
+      const nameB = b.type === 'album' ? b.data.title : b.data.name
+      return nameA.localeCompare(nameB)
+    })
+  }, [albums, artists])
+
   return (
     <div className="flex flex-1 flex-col gap-3 overflow-hidden">
 
@@ -59,6 +79,18 @@ export const LibraryTabs = ({ albums, artists }: Props) => {
 
       {/* Список */}
       <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain">
+        {activeTab === 'all' && (
+          <div className="flex flex-col gap-1">
+            {allItems.map((item) =>
+              item.type === 'album' ? (
+                <AlbumCard album={item.data} key={`album-${item.data.id}`} />
+              ) : (
+                <ArtistCard artist={item.data} variant="row" key={`artist-${item.data.id}`} />
+              )
+            )}
+          </div>
+        )}
+
         {activeTab === 'albums' && albums.map((album) => (
           <AlbumCard album={album} key={album.id} />
         ))}
