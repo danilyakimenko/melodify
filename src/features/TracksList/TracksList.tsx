@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Heart, MoreHorizontal, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -46,6 +46,23 @@ export const TracksList = ({
   const firstTracks = tracks.slice(0, initialCount)
   const restTracks = tracks.slice(initialCount)
   const hasMore = restTracks.length > 0
+
+  const scrollPositionRef = useRef<number>(0)
+
+  const handleToggle = () => {
+    // Запоминаем позицию до переключения
+    scrollPositionRef.current = window.scrollY
+
+    setIsExpanded((prev) => !prev)
+
+    // После перерисовки восстанавливаем позицию
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: scrollPositionRef.current,
+        behavior: 'instant', // или 'auto' (без плавности)
+      })
+    })
+  }
 
   const renderColumn = (track: TrackListItem) => {
     switch (columnName) {
@@ -204,7 +221,7 @@ export const TracksList = ({
         <div className="mt-4 flex justify-center">
           <button
             type="button"
-            onClick={() => setIsExpanded((prev) => !prev)}
+            onClick={handleToggle}
             className="rounded-full border border-white/10 bg-white/5 px-6 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
           >
             {isExpanded ? 'Свернуть' : 'Показать все'}
