@@ -7,7 +7,7 @@ datasource db {
 }
 
 model Artist {
-  id               String   @id @default(cuid())
+  id               String        @id @default(cuid())
   name             String
   image            String?
   bio              String?
@@ -16,11 +16,12 @@ model Artist {
   members          String[]
   website          String?
   socials          Json? // массив объектов { name, url }
-  monthlyListeners Int      @default(0)
-  followers        Int      @default(0)
+  monthlyListeners Int           @default(0)
+  followers        Int           @default(0)
   albums           Album[]
   tracks           Track[]
-  createdAt        DateTime @default(now())
+  createdAt        DateTime      @default(now())
+  likedBy          LikedArtist[]
 }
 
 model Album {
@@ -52,16 +53,17 @@ model Track {
 }
 
 model User {
-  id            String       @id @default(cuid())
+  id            String        @id @default(cuid())
   name          String?
-  email         String?      @unique
+  email         String?       @unique
   emailVerified DateTime?
   image         String?
   accounts      Account[]
   sessions      Session[]
   likedTracks   LikedTrack[]
-  createdAt     DateTime     @default(now())
+  createdAt     DateTime      @default(now())
   likedAlbums   LikedAlbum[]
+  likedArtists  LikedArtist[]
 }
 
 model LikedTrack {
@@ -84,6 +86,17 @@ model LikedAlbum {
   createdAt DateTime @default(now())
 
   @@unique([userId, albumId])
+}
+
+model LikedArtist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artistId  String
+  artist    Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, artistId])
 }
 
 // Модели для NextAuth (Prisma Adapter)

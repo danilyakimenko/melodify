@@ -19,6 +19,9 @@ import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
 import { formatWebsite } from '@/src/shared/lib/formatWebsite'
 import { ArtistSocials } from '@/src/features/ArtistSocials'
+import { toggleLikedArtist } from '@/src/services/liked/toggleLikedArtist'
+import { LikeArtistButton } from '@/src/features/LikeArtistButton'
+import { isArtistLiked } from '@/src/services/liked/isArtistLiked'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
@@ -41,6 +44,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
   const userId = session?.user?.id
   if (!userId) redirect('/login')
   const likedTracks = await getLikedTracksIds(userId)
+  const isLiked = userId ? await isArtistLiked(userId, artist.id) : false
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -114,10 +118,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <PlayQueueButton tracks={tracks} queueId={artist.id} />
 
-              <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10">
-                <UserPlus size={18} />
-                Подписаться
-              </button>
+             <LikeArtistButton artistId={artist.id} isLiked={isLiked} />
 
               <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
                 <Share2 size={18} />
