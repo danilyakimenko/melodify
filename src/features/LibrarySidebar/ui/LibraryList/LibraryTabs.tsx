@@ -5,6 +5,7 @@ import { TabButton } from '@/src/features/LibrarySidebar/ui/LibraryList/ui/TabBu
 import { ArtistCard } from '@/src/features/ArtistCard'
 import { AlbumCard } from '@/src/features/AlbumCard'
 import { PlaylistCard } from '@/src/features/PlaylistCard'
+import { buildAllItems } from '@/src/shared/lib/buildAllItems'
 
 export type AlbumTabItem = {
   id: string
@@ -39,7 +40,7 @@ interface Props {
   playlists: PlaylistTabItem[]
 }
 
-type LibraryItem =
+export type LibraryItem =
   | { type: 'album'; data: AlbumTabItem }
   | { type: 'artist'; data: ArtistTabItem }
   | { type: 'playlist'; data: PlaylistTabItem }
@@ -59,28 +60,7 @@ export const LibraryTabs = ({ albums, artists, playlists }: Props) => {
   const likedPlaylist = playlists.find((p) => p.isLikedSongs)
   const otherPlaylists = playlists.filter((p) => !p.isLikedSongs)
 
-  const allItems = useMemo(() => {
-    const items: LibraryItem[] = [
-      ...albums.map((album) => ({ type: 'album' as const, data: album })),
-      ...artists.map((artist) => ({ type: 'artist' as const, data: artist })),
-      ...otherPlaylists.map((playlist) => ({ type: 'playlist' as const, data: playlist })),
-    ]
-    return items.sort((a, b) => {
-      const nameA =
-        a.type === 'album'
-          ? a.data.title
-          : a.type === 'artist'
-            ? a.data.name
-            : a.data.title
-      const nameB =
-        b.type === 'album'
-          ? b.data.title
-          : b.type === 'artist'
-            ? b.data.name
-            : b.data.title
-      return nameA.localeCompare(nameB)
-    })
-  }, [albums, artists, otherPlaylists])
+  const allItems = useMemo(() => buildAllItems(albums, artists, otherPlaylists), [albums, artists, otherPlaylists])
 
   return (
     <div className="flex flex-1 flex-col gap-3 overflow-hidden">

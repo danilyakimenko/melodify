@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { SyncedLyrics } from '@3sv1n/react-lyrics'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import { BsMusicNote } from 'react-icons/bs'
 
 export const SyncedLyricsPanel = () => {
   const { currentTrack, currentTime } = usePlayerStore()
@@ -77,7 +78,6 @@ export const SyncedLyricsPanel = () => {
           <p className="text-sm font-medium text-white/70">
             Нет текста для этого трека
           </p>
-          <p className="text-xs text-white/40">Попробуйте другой трек</p>
         </div>
       )
     }
@@ -118,7 +118,7 @@ export const SyncedLyricsPanel = () => {
   }
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-transparent shadow-2xl">
+    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
       <div className="relative z-10 flex shrink-0 items-center justify-between px-4 pt-4 pb-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
           Lyrics
