@@ -93,7 +93,7 @@ export default async function ProfilePage() {
         {/* Статистика */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
-            href={`/profile/${userId}#liked-tracks`}
+            href={`/profile/${userId}/tracks`}
             className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
           >
             <Heart size={20} className="mb-2 text-violet-400" />
