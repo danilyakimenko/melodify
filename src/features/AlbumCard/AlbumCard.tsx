@@ -49,7 +49,7 @@ export const AlbumCard = ({ album, variant = 'row' }: Props) => {
         href={`/album/${album.id}`}
         className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
       >
-        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md">
           <Image
             className="object-cover"
             src={album.image ?? '/images/Default_Track.jpg'}

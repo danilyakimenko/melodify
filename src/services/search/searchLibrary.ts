@@ -1,31 +1,12 @@
 'use server'
 
 import { prisma } from '@/src/shared/lib/prisma'
+import { AlbumTabItem, ArtistTabItem, PlaylistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 
-export type LibrarySearchResult = {
-  albums: {
-    id: string
-    title: string
-    image: string | null
-    year: number | null
-    artistId: string
-    artist: { name: string }
-  }[]
-  artists: {
-    id: string
-    name: string
-    image: string | null
-    country: string | null
-    genres: string[]
-  }[]
-  playlists: {
-    id: string
-    title: string
-    image: string | null
-    authorId: string
-    author: { name: string }
-    tracksCount: number
-  }[]
+export interface LibrarySearchResult {
+  albums: AlbumTabItem[]
+  artists: ArtistTabItem[]
+  playlists: (PlaylistTabItem & { isLikedSongs?: boolean })[]
 }
 
 export const searchLibrary = async (query: string): Promise<LibrarySearchResult> => {

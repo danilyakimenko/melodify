@@ -61,7 +61,7 @@ export const PlaylistCard = ({ playlist, variant = 'row' }: Props) => {
       href={href}
       className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10"
     >
-      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md">
         {playlist.isLikedSongs && !playlist.image ? (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-fuchsia-600 to-violet-700">
             <Heart fill="currentColor" className="text-white/90" />

@@ -28,6 +28,18 @@ export const LibrarySidebar = ({ albums, artists, playlists }: Props) => {
   const [isLoading, setIsLoading] = useState(false)
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  useEffect(() => {
+    const saved = localStorage.getItem('library-sidebar-collapsed')
+    if (saved === 'true') setIsCollapsed(true)
+    setIsHydrated(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isHydrated) return
+    localStorage.setItem('library-sidebar-collapsed', String(isCollapsed))
+  }, [isCollapsed, isHydrated])
 
   useEffect(() => {
     const q = inputValue.trim()
@@ -67,7 +79,8 @@ export const LibrarySidebar = ({ albums, artists, playlists }: Props) => {
     <aside
       className={cn(
         'fixed left-0 top-14 bottom-0 z-40 hidden flex-col gap-4 overflow-hidden bg-black/40 backdrop-blur-xl transition-all duration-300 lg:flex',
-        isCollapsed ? 'w-20 items-center px-3 py-4' : 'w-100 p-6'
+        isCollapsed ? 'w-20 items-center px-3 py-4' : 'w-100 p-6',
+        !isHydrated && 'invisible'
       )}
     >
       {isCollapsed ? (
