@@ -38,18 +38,19 @@ model Album {
 }
 
 model Track {
-  id        String       @id @default(cuid())
-  title     String
-  artistId  String
-  artist    Artist       @relation(fields: [artistId], references: [id])
-  albumId   String?
-  album     Album?       @relation(fields: [albumId], references: [id])
-  listeners Int          @default(0)
-  duration  String?
-  image     String?
-  audio     String
-  likedBy   LikedTrack[]
-  createdAt DateTime     @default(now())
+  id             String          @id @default(cuid())
+  title          String
+  artistId       String
+  artist         Artist          @relation(fields: [artistId], references: [id])
+  albumId        String?
+  album          Album?          @relation(fields: [albumId], references: [id])
+  listeners      Int             @default(0)
+  duration       String?
+  image          String?
+  audio          String
+  likedBy        LikedTrack[]
+  createdAt      DateTime        @default(now())
+  playlistTracks PlaylistTrack[]
 }
 
 model User {
@@ -64,6 +65,7 @@ model User {
   createdAt     DateTime      @default(now())
   likedAlbums   LikedAlbum[]
   likedArtists  LikedArtist[]
+  playlists     Playlist[]
 }
 
 model LikedTrack {
@@ -97,6 +99,32 @@ model LikedArtist {
   createdAt DateTime @default(now())
 
   @@unique([userId, artistId])
+}
+
+model Playlist {
+  id          String          @id @default(cuid())
+  title       String
+  description String?
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isPublic    Boolean         @default(true)
+  coverImage  String?
+  tracks      PlaylistTrack[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model PlaylistTrack {
+  id         String   @id @default(cuid())
+  playlistId String
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  trackId    String
+  track      Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  order      Int      @default(0)
+  addedAt    DateTime @default(now())
+
+  @@unique([playlistId, trackId])
+  @@index([playlistId, order])
 }
 
 // Модели для NextAuth (Prisma Adapter)

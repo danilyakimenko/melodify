@@ -6,7 +6,7 @@ import {
   Disc3,
 } from 'lucide-react'
 import { getAlbumById } from '@/src/services/albums/getAlbumById'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
 import { TracksList } from '@/src/features/TracksList'
 import { PlayQueueButton } from '@/src/features/PlayQueueButton'
@@ -15,6 +15,9 @@ import { LikeAlbumButton } from '@/src/features/LikeAlbumButton'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { isAlbumLiked } from '@/src/services/liked/isAlbumLiked'
+import { getLikedTrackById } from '@/src/services/liked/getLikedTrackById'
+import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
+import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -22,11 +25,14 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
   const session = await getServerSession(authOptions)
   const userId = session?.user?.id
 
+  if (!userId) redirect('/login')
+
   const [album, tracksFromAlbum] = await Promise.all([getAlbumById(id) , getTracksFromAlbum(id)])
 
   if (!album) notFound()
 
   const isLiked = userId ? await isAlbumLiked(userId, album.id) : false
+  const likedTracks = await getLikedTracksIds(userId)
 
   const totalDuration = tracksFromAlbum.reduce((
     sum, track
@@ -126,7 +132,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
             <h2 className="text-2xl font-bold tracking-tight">Треки</h2>
           </div>
 
-          <TracksList tracks={tracksFromAlbum} columnName="artist" />
+          <TracksList tracks={tracksFromAlbum} likedTracks={likedTracks} columnName="artist" />
         </div>
 
       </div>

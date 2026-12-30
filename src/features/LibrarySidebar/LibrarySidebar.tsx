@@ -5,6 +5,7 @@ import { Plus, Search, Library, ChevronRight, X } from 'lucide-react'
 import { LibraryTabs } from '@/src/features/LibrarySidebar/ui/LibraryList'
 import { searchLibrary, LibrarySearchResult } from '@/src/services/search/searchLibrary'
 import { AlbumTabItem, ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
+import { CreatePlaylistModal } from '@/src/features/CreatePlaylistModal'
 
 interface Props {
   albums: AlbumTabItem[]
@@ -16,6 +17,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
   const [inputValue, setInputValue] = useState('')
   const [results, setResults] = useState<LibrarySearchResult | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
 
   useEffect(() => {
     const q = inputValue.trim()
@@ -57,6 +59,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             aria-label="Создать плейлист"
             title="Создать"
+            onClick={() => setIsCreateOpen(true)}
           >
             <Plus size={18} />
           </button>
@@ -96,6 +99,8 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
         albums={displayedAlbums}
         artists={displayedArtists}
       />
+      {/*Модальное окно создания плейлиста*/}
+      <CreatePlaylistModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />
     </aside>
   )
 }

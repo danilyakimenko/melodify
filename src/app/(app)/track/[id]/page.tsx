@@ -82,7 +82,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
               <TrackPagePlayButton track={track} />
               <div className="flex items-center gap-3">
                 <LikeTrackButton trackId={track.id} />
-                <AddTrackToPlaylistButton />
+                <AddTrackToPlaylistButton trackId={track.id} />
                 <ShareTrackButton trackId={track.id} />
               </div>
             </div>
