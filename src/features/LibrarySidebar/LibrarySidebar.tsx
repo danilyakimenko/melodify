@@ -4,15 +4,16 @@ import { useEffect, useRef, useState } from 'react'
 import { Plus, Search, Library, ChevronRight, X } from 'lucide-react'
 import { LibraryTabs } from '@/src/features/LibrarySidebar/ui/LibraryList'
 import { searchLibrary, LibrarySearchResult } from '@/src/services/search/searchLibrary'
-import { AlbumTabItem, ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
+import { AlbumTabItem, ArtistTabItem, PlaylistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 import { CreatePlaylistModal } from '@/src/features/CreatePlaylistModal'
 
 interface Props {
   albums: AlbumTabItem[]
   artists: ArtistTabItem[]
+  playlists: PlaylistTabItem[]
 }
 
-export const LibrarySidebar = ({ albums, artists }: Props) => {
+export const LibrarySidebar = ({ albums, artists, playlists }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const [inputValue, setInputValue] = useState('')
   const [results, setResults] = useState<LibrarySearchResult | null>(null)
@@ -45,6 +46,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
 
   const displayedAlbums = results ? results.albums : albums
   const displayedArtists = results ? results.artists : artists
+  const displayedPlaylists = results ? results.playlists : playlists
 
   return (
     <aside className="fixed left-0 top-14 bottom-0 z-40 hidden w-100 flex-col gap-4 overflow-hidden bg-black/40 p-6 backdrop-blur-xl lg:flex">
@@ -98,6 +100,7 @@ export const LibrarySidebar = ({ albums, artists }: Props) => {
       <LibraryTabs
         albums={displayedAlbums}
         artists={displayedArtists}
+        playlists={displayedPlaylists}
       />
       {/*Модальное окно создания плейлиста*/}
       <CreatePlaylistModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />

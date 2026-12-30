@@ -13,6 +13,7 @@ import { getLikedAlbums } from '@/src/services/liked/getLikedAlbums'
 import { getLikedArtists } from '@/src/services/liked/getLikedArtists'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { LikedInitializer } from '@/src/features/LikedInitializer'
+import { getPlaylistsByUserId } from '@/src/services/playlists/getPlaylistsByUserId'
 
 export default async function AppLayout({
   children,
@@ -24,10 +25,11 @@ export default async function AppLayout({
 
   if (!userId) return <UnauthorizedPrompt />
 
-  const [tracks, albums, artists] = await Promise.all([
+  const [tracks, albums, artists, playlists] = await Promise.all([
     getLikedTracks(userId),
     getLikedAlbums(userId),
     getLikedArtists(userId),
+    getPlaylistsByUserId(userId)
   ])
 
   const [likedTracksIds] = await Promise.all([
@@ -35,6 +37,15 @@ export default async function AppLayout({
     // getLikedAlbumsIds(userId),
     // getLikedArtistsIds(userId),
   ])
+
+  const playlistsTabItems = playlists.map((p) => ({
+    id: p.id,
+    title: p.title,
+    image: p.coverImage ?? null, // или обложка первого трека, если есть
+    authorId: p.userId,
+    author: { name: p.user?.name ?? 'Пользователь' },
+    tracksCount: p._count?.tracks ?? 0,
+  }))
 
   return (
     <>
@@ -45,7 +56,7 @@ export default async function AppLayout({
       <DynamicBackground />
       <NowPlayingSidebar />
       <div className="relative z-10 flex">
-        <LibrarySidebar albums={albums} artists={artists} />
+        <LibrarySidebar albums={albums} artists={artists} playlists={playlistsTabItems} />
         <div className="flex-1">{children}</div>
       </div>
       <PlayerBar />
