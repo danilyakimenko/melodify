@@ -1,7 +1,6 @@
 import { AlbumContextMenu } from '@/src/features/AlbumContextMenu'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ListMusic, Play } from 'lucide-react'
 import { AlbumTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 import { AlbumCardPlayButton } from '@/src/features/AlbumCardPlayButton'
 
@@ -58,7 +57,7 @@ export const AlbumCard = ({ album, variant = 'row' }: Props) => {
             fill
           />
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-            <Play size={18} fill="currentColor" className="text-white" />
+            <AlbumCardPlayButton albumId={album.id} mode="transparent" />
           </div>
         </div>
         <div className="flex min-w-0 flex-col">

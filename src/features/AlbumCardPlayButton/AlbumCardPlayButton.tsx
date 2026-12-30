@@ -1,12 +1,19 @@
 'use client'
+
 import { useState } from 'react'
 import { Play, Pause } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { getTracksFromAlbum } from '@/src/services/tracks/getTracksFromAlbum'
-import { PlayerTrack } from '@/src/services/player/types'
+import { cn } from 'cn'
 
-export const AlbumCardPlayButton = ({ albumId }: { albumId: string }) => {
-  const { playPlaylist, isPlaying, currentTrack, tracks } = usePlayerStore()
+interface Props {
+  albumId: string
+  mode?: 'transparent' | 'default'
+}
+
+
+export const AlbumCardPlayButton = ({ albumId, mode = 'default' }:Props) => {
+  const { playPlaylist, isPlaying, tracks } = usePlayerStore()
   const [isLoading, setIsLoading] = useState(false)
 
   // Опционально: определить, играет ли уже этот альбом
@@ -33,7 +40,10 @@ export const AlbumCardPlayButton = ({ albumId }: { albumId: string }) => {
     <button
       onClick={handleClick}
       disabled={isLoading}
-      className="flex h-10 w-10 items-center justify-center rounded-full bg-fuchsia-500 text-white shadow-lg transition-transform hover:scale-105 hover:bg-fuchsia-400 disabled:opacity-50"
+      className={cn(
+        "flex h-10 w-10 items-center justify-center rounded-full bg-fuchsia-500 text-white shadow-lg transition-transform hover:scale-105 hover:bg-fuchsia-400 disabled:opacity-50",
+        mode === 'transparent' ? 'bg-transparent hover:bg-transparent' : ''
+      )}
       aria-label="Воспроизвести альбом"
     >
       {isThisAlbumPlaying ? (

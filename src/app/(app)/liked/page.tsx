@@ -45,7 +45,7 @@ export default async function LikedTracksPage() {
         <div className="mt-16">
           <h2 className="mb-6 text-2xl font-bold tracking-tight">Треки</h2>
           {tracks.length > 0 ? (
-            <TracksList tracks={tracks} columnName="album" />
+            <TracksList tracks={tracks} columnName="album" initialCount={tracks.length} hideShowMoreButton />
           ) : (
             <p className="text-sm text-white/50">Пока нет любимых треков</p>
           )}

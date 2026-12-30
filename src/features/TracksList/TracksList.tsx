@@ -26,6 +26,7 @@ interface Props {
   columnName: 'artist' | 'listeners' | 'album'
   initialCount?: number
   likedTracks?: Set<string>
+  hideShowMoreButton?: boolean
 }
 
 const COLUMN_TITLES: Record<Props['columnName'], string> = {
@@ -39,6 +40,7 @@ export const TracksList = ({
   columnName,
   initialCount = 6,
   likedTracks,
+  hideShowMoreButton,
 }: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
   const [isExpanded, setIsExpanded] = useState(false)
@@ -217,7 +219,7 @@ export const TracksList = ({
       )}
 
       {/* Кнопка "Показать все" / "Свернуть" */}
-      {hasMore && (
+      {hasMore && !hideShowMoreButton && (
         <div className="mt-4 flex justify-center">
           <button
             type="button"
