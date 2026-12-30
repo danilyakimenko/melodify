@@ -2,13 +2,17 @@
 
 import React from "react"
 import { SessionProvider } from "next-auth/react"
-import { ThemeProvider } from '@/src/shared/ui/ThemeProvider'
+import { LrcLibProvider } from "@lrclib-api/react"
 
 export const Providers = ({ children }: React.PropsWithChildren) => {
   return (
-    <>
-      <SessionProvider>{children}</SessionProvider>
-      <ThemeProvider />
-    </>
+    <SessionProvider>
+      <LrcLibProvider
+        timeoutMs={10_000}
+        clientName="Melodify v1.0.0 (https://your-site.com)"
+      >
+        {children}
+      </LrcLibProvider>
+    </SessionProvider>
   )
 }

@@ -2,23 +2,13 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Plus, MoreHorizontal, Music2, Users, TrendingUp, Globe } from 'lucide-react'
+import { MoreHorizontal, Music2, Users, TrendingUp, Globe } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
-import { TrackContextMenu } from '@/src/features/TrackContextMenu'
-
-const MOCK_LYRICS = [
-  "MTM, hit 'em with the heat",
-  'Been below the average, still, I walk tall',
-  "'96 DeVille, feelin' like the hero of the hood",
-  'I never meant to be what I became',
-  "I'm a Florida boy that couldn't afford a Ford",
-  'At the corner store with five of...',
-]
+import { SyncedLyricsPanel } from '@/src/features/SyncedLyricsPanel'
 
 export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
-
 
   return (
     <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-110 flex-col gap-4 overflow-hidden border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl xl:flex">
@@ -76,20 +66,7 @@ export const NowPlayingSidebar = () => {
             <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
               Lyrics
             </span>
-            <div className="flex flex-col gap-3">
-              {MOCK_LYRICS.map((line, i) => (
-                <p
-                  key={i}
-                  className={
-                    i === 0
-                      ? 'text-base font-semibold leading-snug text-white'
-                      : 'text-base leading-snug text-white/50'
-                  }
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
+           <SyncedLyricsPanel />
           </div>
 
           {/* Об артисте */}

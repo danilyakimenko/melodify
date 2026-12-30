@@ -1,16 +1,13 @@
-
 import { Disc3 } from 'lucide-react'
 import { Section } from '@/src/shared/ui/Section'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { LikedTracksGrid } from '@/src/features/LikedTracksGrid'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 
-
 export default async function UserTracksPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const likedTracks = await getLikedTracks(id)
   const likedTracksIds = await getLikedTracksIds(id)
-
 
   return (
     <main className="relative min-h-screen text-white">
