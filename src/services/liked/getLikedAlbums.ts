@@ -1,3 +1,5 @@
+'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 
 export const getLikedAlbums = async (userId: string) => {

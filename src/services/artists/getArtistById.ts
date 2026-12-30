@@ -1,3 +1,5 @@
+'use server'
+
 import { Artist } from '@prisma/client'
 import { prisma } from '@/src/shared/lib/prisma'
 

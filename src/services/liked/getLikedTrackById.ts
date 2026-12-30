@@ -1,3 +1,5 @@
+'use server'
+
 import { LikedTrack } from '@prisma/client'
 import { prisma } from '@/src/shared/lib/prisma'
 

@@ -1,3 +1,5 @@
+'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 
 export const isArtistLiked = async (userId: string, artistId: string): Promise<boolean> => {

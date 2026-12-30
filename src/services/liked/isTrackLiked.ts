@@ -1,3 +1,5 @@
+'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 
 export const isTrackLiked = async (userId: string, trackId: string): Promise<boolean> => {
