@@ -12,6 +12,9 @@ import {
 } from '@/src/shared/ui/kit/dialog'
 import { getUserPlaylistsForSelect } from '@/src/services/playlists/getUserPlaylistsForSelect'
 import { addTrackToPlaylist } from '@/src/services/playlists/addTrackToPlaylist'
+import { toast } from '@/src/shared/ui/kit/toast'
+import { getTrackById } from '@/src/services/tracks/getTrackById'
+import { getPlaylistById } from '@/src/services/playlists/getPlaylistById'
 
 interface Props {
   trackId: string
@@ -36,7 +39,18 @@ export const AddToPlaylistModal = ({ trackId, open, onOpenChange }: Props) => {
   const handleAdd = (playlistId: string) => {
     startTransition(async () => {
       try {
+        const track = await getTrackById(trackId)
+
+        if (!track) throw new Error('Трек не найден')
+
+        const playlist = await getPlaylistById(playlistId)
+
+        if (!playlist) throw new Error('Плейлист не найден')
+
         await addTrackToPlaylist(playlistId, trackId)
+        toast.add({
+          title: `Трек ${track.title} добавлен в плейлист ${playlist.title}`
+        })
         onOpenChange(false)
         router.refresh()
       } catch (err) {
