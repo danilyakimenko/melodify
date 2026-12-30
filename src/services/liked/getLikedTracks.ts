@@ -1,3 +1,5 @@
+'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 import { TrackWithArtist } from '@/src/services/tracks/types'
 

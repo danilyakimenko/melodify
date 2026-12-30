@@ -1,9 +1,11 @@
+// PlaylistCard.tsx
 'use client'
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, ListMusic, Play } from 'lucide-react'
+import { Heart, Play } from 'lucide-react'
 import { PlaylistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
+import { PlaylistCardPlayButton } from '@/src/features/PlaylistCardPlayButton'
 
 interface Props {
   playlist: PlaylistTabItem
@@ -36,7 +38,12 @@ export const PlaylistCard = ({ playlist, variant = 'row' }: Props) => {
           )}
           <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
           <div className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-fuchsia-500 text-white opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100">
-            <Play size={18} fill="currentColor" className="ml-0.5" />
+            <PlaylistCardPlayButton
+              playlistId={playlist.id}
+              isLikedSongs={playlist.isLikedSongs}
+              userId={playlist.authorId}
+              mode="transparent"
+            />
           </div>
         </div>
 
@@ -69,7 +76,12 @@ export const PlaylistCard = ({ playlist, variant = 'row' }: Props) => {
           />
         )}
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-          <Play size={18} fill="currentColor" className="text-white" />
+          <PlaylistCardPlayButton
+            playlistId={playlist.id}
+            isLikedSongs={playlist.isLikedSongs}
+            userId={playlist.authorId}
+            mode="transparent"
+          />
         </div>
       </div>
 

@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ListMusic, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { ArtistContextMenu } from '@/src/features/ArtistContextMenu'
 import { ArtistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
+import { ArtistCardPlayButton } from '@/src/features/ArtistCardPlayButton'
 
 interface Props {
   artist: ArtistTabItem
@@ -57,7 +58,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
             className="object-cover"
           />
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-            <Play size={18} fill="currentColor" className="text-white" />
+            <ArtistCardPlayButton artistId={artist.id} mode="transparent" />
           </div>
         </div>
         <div className="flex min-w-0 flex-col">

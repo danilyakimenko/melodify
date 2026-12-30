@@ -198,7 +198,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
 
     set({
       tracks,
-      queueId: queueId ?? null, // ← сохраняем queueId
+      queueId: queueId, // ← сохраняем queueId
       currentTrack: firstTrack,
       currentTime: 0,
       duration: 0,
