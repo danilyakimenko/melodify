@@ -1,3 +1,5 @@
+'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 
 export const getPlaylistById = async (id: string) => {

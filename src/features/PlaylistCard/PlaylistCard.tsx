@@ -11,7 +11,7 @@ interface Props {
 }
 
 export const PlaylistCard = ({ playlist, variant = 'row' }: Props) => {
-  const subtitle = `${playlist.author.name} • ${playlist.tracksCount} треков`
+  const subtitle = `Плейлист • ${playlist.tracksCount} треков`
 
   if (variant === 'card') {
     return (

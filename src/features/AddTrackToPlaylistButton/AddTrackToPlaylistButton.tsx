@@ -5,6 +5,7 @@ import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
 
 export const AddTrackToPlaylistButton = ({ trackId }: { trackId: string }) => {
   const [open, setOpen] = useState(false)
+
   return (
     <>
       <button

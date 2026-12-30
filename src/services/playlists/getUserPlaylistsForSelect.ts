@@ -1,4 +1,5 @@
 'use server'
+
 import { prisma } from '@/src/shared/lib/prisma'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'

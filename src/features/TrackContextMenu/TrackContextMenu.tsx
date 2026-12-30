@@ -13,6 +13,9 @@ import {
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
 import { TrackMenuTarget } from '@/src/features/TrackCard/TrackCard'
 import { toast } from '@/src/shared/ui/kit/toast'
+import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
+import { useState } from 'react'
+import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
 
 
 type TrackContextMenuProps = {
@@ -25,6 +28,7 @@ type TrackContextMenuProps = {
 
 export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }: TrackContextMenuProps) => {
   const router = useRouter()
+  const [isAddToPlaylistOpen, setIsAddToPlaylistOpen] = useState(false)
 
   const handleToggleLike = async () => {
     await toggleLikedTrack(track.id)
@@ -38,6 +42,7 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }
   }
 
   return (
+    <>
     <ContextMenu>
       <ContextMenuTrigger render={<div />}>{children}</ContextMenuTrigger>
 
@@ -71,7 +76,7 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }
           {isLiked ? 'Удалить из любимых' : 'Добавить в любимое'}
         </ContextMenuItem>
 
-        <ContextMenuItem>
+        <ContextMenuItem onClick={() => setIsAddToPlaylistOpen(true)}>
           <ListPlus className="mr-2 h-4 w-4" />
           Добавить в плейлист
         </ContextMenuItem>
@@ -90,6 +95,12 @@ export const TrackContextMenu = ({ track, isPlaying, onPlay, isLiked, children }
           Удалить из медиатеки
         </ContextMenuItem>
       </ContextMenuContent>
-    </ContextMenu>
+      </ContextMenu>
+      <AddToPlaylistModal
+        trackId={track.id}
+        open={isAddToPlaylistOpen}
+        onOpenChange={setIsAddToPlaylistOpen}
+      />
+    </>
   )
 }
