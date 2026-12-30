@@ -32,7 +32,12 @@ export default async function Page() {
           likedTracksIds={likedTracksIds}
           title="Любимые треки"
         />
-        <TrackSwiper tracks={tracks} title="Треки" />
+        <TrackSwiper
+          tracks={tracks}
+          likedTracksIds={likedTracksIds}
+          title="Треки"
+
+        />
         <AlbumSwiper albums={albums} />
         <ArtistSwiper artists={artists} />
       </div>

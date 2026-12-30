@@ -5,7 +5,6 @@ import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { getTrackById } from '@/src/services/tracks/getTrackById'
-import { isTrackLiked } from '@/src/services/liked/isTrackLiked'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
@@ -23,8 +22,6 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
   const userId = session?.user?.id
   if (!userId) redirect('/login')
-
-  const isLiked = await isTrackLiked(userId, track.id)
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -84,7 +81,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <TrackPagePlayButton track={track} />
               <div className="flex items-center gap-3">
-                <LikeTrackButton track={track} isLiked={isLiked} />
+                <LikeTrackButton trackId={track.id} />
                 <AddTrackToPlaylistButton />
                 <ShareTrackButton trackId={track.id} />
               </div>

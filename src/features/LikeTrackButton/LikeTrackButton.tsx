@@ -1,29 +1,30 @@
 'use client'
 
-import { useOptimistic, useTransition } from 'react'
-import { useRouter } from 'next/navigation'
 import { Heart } from 'lucide-react'
-import { Track } from '@prisma/client'
+import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
+import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
 
 interface Props {
-  track: Track
-  isLiked: boolean
+  trackId: string
 }
 
-export const LikeTrackButton = ({ track, isLiked }: Props) => {
+export const LikeTrackButton = ({ trackId }: Props) => {
   const router = useRouter()
-  const [optimisticLiked, setOptimisticLiked] = useOptimistic(isLiked)
-  const [, startTransition] = useTransition()
+  const isLiked = useLikedStore((s) => s.likedTracksIds.has(trackId))
+  const toggleLikedTrackId = useLikedStore((s) => s.toggleLikedTrackId)
+  const [isPending, startTransition] = useTransition()
 
   const handleClick = () => {
+    toggleLikedTrackId(trackId)
     startTransition(async () => {
-      setOptimisticLiked(!optimisticLiked)
       try {
-        await toggleLikedTrack(track.id)
+        await toggleLikedTrack(trackId)
         router.refresh()
       } catch (error) {
         console.error(error)
+        toggleLikedTrackId(trackId)
       }
     })
   }
@@ -31,13 +32,13 @@ export const LikeTrackButton = ({ track, isLiked }: Props) => {
   return (
     <button
       onClick={handleClick}
-      className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-70"
-      title={optimisticLiked ? 'Удалить из любимых треков' : 'Добавить в любимые треки'}
+      disabled={isPending}
+      className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+      aria-label={isLiked ? 'Удалить из любимых' : 'Добавить в любимые'}
     >
       <Heart
-        className={optimisticLiked ? 'text-fuchsia-400' : ''}
         size={20}
-        fill={optimisticLiked ? 'currentColor' : 'none'}
+        className={isLiked ? 'fill-fuchsia-500 text-fuchsia-500' : ''}
       />
     </button>
   )

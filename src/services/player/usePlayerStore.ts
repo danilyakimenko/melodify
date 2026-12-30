@@ -1,7 +1,6 @@
 import { create } from 'zustand'
 import { PlayerTrack } from '@/src/services/player/types'
 
-
 interface PlayerState {
   tracks: PlayerTrack[]
   currentTrack: PlayerTrack | null
@@ -11,7 +10,6 @@ interface PlayerState {
   volume: number
   isShuffle: boolean
   queueId?: string
-
 
   initPlayer: (tracks: PlayerTrack[]) => void
   playTrack: (track: PlayerTrack, tracks?: PlayerTrack[]) => void

@@ -4,9 +4,6 @@ import { DynamicBackground } from '@/src/features/DynamicBackground'
 import { LibrarySidebar } from '@/src/features/LibrarySidebar'
 import { NowPlayingSidebar } from '@/src/features/NowPlayingSidebar'
 import { PlayerInitializer } from '@/src/features/PlayerInitializer'
-import { getTracks } from '@/src/services/tracks/getTracks'
-import { getAlbums } from '@/src/services/albums/getAlbums'
-import { getArtists } from '@/src/services/artists/getArtists'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { UnauthorizedPrompt } from '@/src/features/UnauthorizedPrompt'
@@ -14,6 +11,8 @@ import { Toaster } from '@/src/shared/ui/kit/toast'
 import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { getLikedAlbums } from '@/src/services/liked/getLikedAlbums'
 import { getLikedArtists } from '@/src/services/liked/getLikedArtists'
+import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
+import { LikedInitializer } from '@/src/features/LikedInitializer'
 
 export default async function AppLayout({
   children,
@@ -28,13 +27,20 @@ export default async function AppLayout({
   const [tracks, albums, artists] = await Promise.all([
     getLikedTracks(userId),
     getLikedAlbums(userId),
-    getLikedArtists(userId)
+    getLikedArtists(userId),
+  ])
+
+  const [likedTracksIds] = await Promise.all([
+    getLikedTracksIds(userId),
+    // getLikedAlbumsIds(userId),
+    // getLikedArtistsIds(userId),
   ])
 
   return (
     <>
       <Toaster/>
       <PlayerInitializer tracks={tracks} />
+      <LikedInitializer likedTracksIds={Array.from(likedTracksIds)} />
       <Header />
       <DynamicBackground />
       <NowPlayingSidebar />

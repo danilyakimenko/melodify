@@ -68,7 +68,7 @@ export const NowPlayingSidebar = () => {
                 {currentTrack.artist.name}
               </Link>
             </div>
-            {/*<LikeTrackButton track={} isLiked={} />*/}
+            <LikeTrackButton trackId={currentTrack.id}  />
           </div>
 
           {/* Lyrics */}
