@@ -38,14 +38,6 @@ export default async function AppLayout({
     // getLikedArtistsIds(userId),
   ])
 
-  const playlistsTabItems = playlists.map((p) => ({
-    id: p.id,
-    title: p.title,
-    image: p.coverImage ?? null, // или обложка первого трека, если есть
-    authorId: p.userId,
-    author: { name: p.user?.name ?? 'Пользователь' },
-    tracksCount: p._count?.tracks ?? 0,
-  }))
 
   return (
     <>
@@ -56,7 +48,7 @@ export default async function AppLayout({
       <DynamicBackground />
       <NowPlayingSidebar />
       <div className="relative z-10 flex">
-        <LibrarySidebar albums={albums} artists={artists} playlists={playlistsTabItems} />
+        <LibrarySidebar albums={albums} artists={artists} playlists={playlists} />
         <div className="flex-1">{children}</div>
       </div>
       <PlayerBar />

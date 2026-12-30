@@ -30,6 +30,7 @@ export type PlaylistTabItem = {
   authorId: string
   author: { name: string }
   tracksCount: number
+  isLikedSongs?: boolean
 }
 
 interface Props {
@@ -55,11 +56,14 @@ type TabKey = typeof TABS[number]['key']
 export const LibraryTabs = ({ albums, artists, playlists }: Props) => {
   const [activeTab, setActiveTab] = useState<TabKey>('all')
 
+  const likedPlaylist = playlists.find((p) => p.isLikedSongs)
+  const otherPlaylists = playlists.filter((p) => !p.isLikedSongs)
+
   const allItems = useMemo(() => {
     const items: LibraryItem[] = [
       ...albums.map((album) => ({ type: 'album' as const, data: album })),
       ...artists.map((artist) => ({ type: 'artist' as const, data: artist })),
-      ...playlists.map((playlist) => ({ type: 'playlist' as const, data: playlist })),
+      ...otherPlaylists.map((playlist) => ({ type: 'playlist' as const, data: playlist })),
     ]
     return items.sort((a, b) => {
       const nameA =
@@ -76,7 +80,7 @@ export const LibraryTabs = ({ albums, artists, playlists }: Props) => {
             : b.data.title
       return nameA.localeCompare(nameB)
     })
-  }, [albums, artists, playlists])
+  }, [albums, artists, otherPlaylists])
 
   return (
     <div className="flex flex-1 flex-col gap-3 overflow-hidden">
@@ -97,6 +101,10 @@ export const LibraryTabs = ({ albums, artists, playlists }: Props) => {
       <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain">
         {activeTab === 'all' && (
           <div className="flex flex-col gap-1">
+            {/* Любимые треки — всегда первыми */}
+            {likedPlaylist && (
+              <PlaylistCard playlist={likedPlaylist} key="liked" />
+            )}
             {allItems.map((item) =>
               item.type === 'album' ? (
                 <AlbumCard album={item.data} key={`album-${item.data.id}`} />
@@ -113,9 +121,16 @@ export const LibraryTabs = ({ albums, artists, playlists }: Props) => {
           <AlbumCard album={album} key={album.id} />
         ))}
 
-        {activeTab === 'playlists' && playlists.map((playlist) => (
-          <PlaylistCard playlist={playlist} key={playlist.id} />
-        ))}
+        {activeTab === 'playlists' && (
+          <>
+            {likedPlaylist && (
+              <PlaylistCard playlist={likedPlaylist} key="liked" />
+            )}
+            {otherPlaylists.map((playlist) => (
+              <PlaylistCard playlist={playlist} key={playlist.id} />
+            ))}
+          </>
+        )}
 
         {activeTab === 'artists' && artists.map((artist) => (
           <ArtistCard artist={artist} variant="row" key={artist.id} />

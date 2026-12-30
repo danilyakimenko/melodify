@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Plus, MoreHorizontal, Music2, Users, TrendingUp, Globe } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
+import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 
 const MOCK_LYRICS = [
   "MTM, hit 'em with the heat",
@@ -27,7 +28,6 @@ export const NowPlayingSidebar = () => {
           <button className="text-white/40 hover:text-white transition-colors" aria-label="Ещё">
             <MoreHorizontal size={18} />
           </button>
-
       </div>
 
       {!currentTrack ? (

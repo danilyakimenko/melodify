@@ -57,7 +57,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
             className="object-cover"
           />
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-            <ListMusic size={18} className="text-white" />
+            <Play size={18} fill="currentColor" className="text-white" />
           </div>
         </div>
         <div className="flex min-w-0 flex-col">
