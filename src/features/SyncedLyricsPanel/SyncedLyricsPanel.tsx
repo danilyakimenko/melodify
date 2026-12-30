@@ -7,18 +7,22 @@ import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 export const SyncedLyricsPanel = () => {
   const { currentTrack, currentTime } = usePlayerStore()
   const [lrc, setLrc] = useState<string | null>(null)
+  const [plain, setPlain] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!currentTrack) {
       setLrc(null)
+      setPlain(null)
       return
     }
 
     let cancelled = false
     setLoading(true)
     setError(null)
+    setLrc(null)
+    setPlain(null)
 
     const params = new URLSearchParams({
       artist: currentTrack.artist.name,
@@ -31,7 +35,9 @@ export const SyncedLyricsPanel = () => {
         return res.json()
       })
       .then((data) => {
-        if (!cancelled) setLrc(data.syncedLyrics ?? null)
+        if (cancelled) return
+        setLrc(data.syncedLyrics ?? null)
+        setPlain(data.plainLyrics ?? null)
       })
       .catch(() => {
         if (!cancelled) setError('Не удалось загрузить текст')
@@ -45,45 +51,90 @@ export const SyncedLyricsPanel = () => {
     }
   }, [currentTrack?.id])
 
-  if (!currentTrack) {
+  const renderContent = () => {
+    if (!currentTrack) {
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+          <p className="text-sm font-medium text-white/70">Ничего не играет</p>
+          <p className="mt-1 text-xs text-white/40">
+            Выберите трек, чтобы увидеть текст
+          </p>
+        </div>
+      )
+    }
+
+    if (loading) {
+      return (
+        <div className="flex flex-1 items-center justify-center">
+          <p className="text-sm text-white/40">Загрузка текста...</p>
+        </div>
+      )
+    }
+
+    if (error || (!lrc && !plain)) {
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
+          <p className="text-sm font-medium text-white/70">
+            Нет текста для этого трека
+          </p>
+          <p className="text-xs text-white/40">Попробуйте другой трек</p>
+        </div>
+      )
+    }
+
+    if (lrc) {
+      return (
+        <SyncedLyrics
+          lrc={lrc}
+          currentTime={currentTime}
+          className="relative z-10 flex flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain"
+          lineClassName="text-lg md:text-xl leading-relaxed transition-colors duration-300"
+          activeLineClassName="text-white font-semibold"
+          passedLineClassName="text-white/40"
+          futureLineClassName="text-white/50"
+          onSeek={(time) => {
+            const audio = usePlayerStore.getState().audio
+            if (audio) audio.currentTime = time
+          }}
+        />
+      )
+    }
+
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-        <p className="text-sm font-medium text-white/70">Ничего не играет</p>
-        <p className="mt-1 text-xs text-white/40">Выберите трек, чтобы увидеть текст</p>
+      <div className="relative z-10 flex flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain">
+        <p className="text-[11px] font-medium uppercase tracking-wider text-white/30">
+          Без синхронизации
+        </p>
+        {plain!.split('\n').map((line, i) => (
+          <p
+            key={i}
+            className="text-lg md:text-xl leading-relaxed text-white/60"
+          >
+            {line || '\u00A0'}
+          </p>
+        ))}
       </div>
     )
   }
-
-  if (loading) {
-    return (
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-white/40">Загрузка текста...</p>
-      </div>
-    )
-  }
-
-  if (error || !lrc) {
-    return (
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-white/40">Нет синхронизированного текста</p>
-      </div>
-    )
-  }
-
 
   return (
-    <SyncedLyrics
-      lrc={lrc}
-      currentTime={currentTime}
-      className="flex flex-1 flex-col gap-3 overflow-y-auto rounded-2xl border border-white/10 bg-[#0f3a45]/60 p-4 backdrop-blur-md"
-      lineClassName="text-base leading-snug transition-colors"
-      activeLineClassName="text-white font-semibold"
-      passedLineClassName="text-white/40"
-      futureLineClassName="text-white/50"
-      onSeek={(time) => {
-        const audio = usePlayerStore.getState().audio
-        if (audio) audio.currentTime = time
-      }}
-    />
+    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-transparent shadow-2xl">
+      <div className="relative z-10 flex shrink-0 items-center justify-between px-4 pt-4 pb-2">
+        <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
+          Lyrics
+        </span>
+        <span className="text-[11px] font-medium tabular-nums text-white/30">
+          {formatTime(currentTime)}
+        </span>
+      </div>
+
+      {renderContent()}
+    </div>
   )
+}
+
+function formatTime(seconds: number): string {
+  const mins = Math.floor(seconds / 60)
+  const secs = Math.floor(seconds % 60)
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }

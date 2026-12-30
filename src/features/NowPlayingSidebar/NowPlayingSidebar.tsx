@@ -62,12 +62,7 @@ export const NowPlayingSidebar = () => {
           </div>
 
           {/* Lyrics */}
-          <div className="flex flex-1 flex-col gap-3 overflow-y-auto rounded-2xl border border-white/10 bg-[#0f3a45]/60 p-4 backdrop-blur-md">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Lyrics
-            </span>
            <SyncedLyricsPanel />
-          </div>
 
           {/* Об артисте */}
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
