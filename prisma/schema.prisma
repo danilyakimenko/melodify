@@ -51,6 +51,7 @@ model Track {
   likedBy        LikedTrack[]
   createdAt      DateTime        @default(now())
   playlistTracks PlaylistTrack[]
+  canvasUrl      String?
 }
 
 model User {

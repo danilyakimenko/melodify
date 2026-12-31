@@ -6,6 +6,7 @@ import { MoreHorizontal, Music2, Users, TrendingUp, Globe } from 'lucide-react'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { SyncedLyricsPanel } from '@/src/features/SyncedLyricsPanel'
+import { TrackVisual } from '@/src/features/TrackVisual'
 
 export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
@@ -35,12 +36,7 @@ export const NowPlayingSidebar = () => {
         <>
           {/* Обложка */}
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
-            <Image
-              src={currentTrack.image ?? '/images/Default_Track.jpg'}
-              alt={currentTrack.title}
-              fill
-              className="object-cover"
-            />
+            <TrackVisual image={currentTrack.image} canvasUrl={currentTrack.canvasUrl} alt={currentTrack.title} />
           </div>
 
           {/* Название и артист */}
