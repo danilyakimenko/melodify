@@ -8,8 +8,8 @@ import { getTrackById } from '@/src/services/tracks/getTrackById'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
-import { ShareTrackButton } from '@/src/features/ShareTrackButton'
 import { ShareButton } from '@/src/features/ShareButton'
+import { TrackDropdownButton } from '@/src/features/TrackDropdownButton'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -85,6 +85,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
                 <LikeTrackButton trackId={track.id} />
                 <AddTrackToPlaylistButton trackId={track.id} />
                 <ShareButton trackId={track.id} />
+                <TrackDropdownButton track={track} isPlaying={false} mode="rounded" />
               </div>
             </div>
 

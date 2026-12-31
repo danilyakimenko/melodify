@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Settings, Star, Hash, Heart, GalleryVerticalEnd, Disc3, MicVocal } from 'lucide-react'
+import { Settings, Star, Hash, Heart, GalleryVerticalEnd, Disc3, MicVocal, ListMusic } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
@@ -12,6 +12,8 @@ import Link from 'next/link'
 import { AlbumSwiper } from '@/src/features/AlbumSwiper'
 import { getLikedArtists } from '@/src/services/liked/getLikedArtists'
 import { ArtistSwiper } from '@/src/features/ArtistSwiper'
+import { PlaylistSwiper } from '@/src/features/PlaylistSwiper'
+import { getPlaylistsByUserId } from '@/src/services/playlists/getPlaylistsByUserId'
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions)
@@ -19,11 +21,12 @@ export default async function ProfilePage() {
 
   if (!userId) redirect('/login')
 
-  const [likedTracks, createdAt, likedAlbums, likedArtists] = await Promise.all([
+  const [likedTracks, createdAt, likedAlbums, likedArtists, playlists] = await Promise.all([
     getLikedTracks(userId),
     getUserCreatedAt(userId),
     getLikedAlbums(userId),
-    getLikedArtists(userId)
+    getLikedArtists(userId),
+    getPlaylistsByUserId(userId)
   ])
 
   return (
@@ -128,6 +131,25 @@ export default async function ProfilePage() {
 
         {/* Список треков (Любимые) */}
         <TracksList tracks={likedTracks} columnName="album" initialCount={10} />
+
+        {/* Любимые плейлисты */}
+        {likedAlbums.length > 0 && (
+          <section className="mt-16">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <ListMusic className="text-fuchsia-400" size={24} />
+                <h2 className="text-2xl font-bold tracking-tight">Любимые плейлисты</h2>
+              </div>
+              <Link
+                href={`/profile/${userId}/albums`}
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                Показать все
+              </Link>
+            </div>
+            <PlaylistSwiper hideHeader playlists={playlists} />
+          </section>
+        )}
 
         {/* Любимые альбомы */}
         {likedAlbums.length > 0 && (

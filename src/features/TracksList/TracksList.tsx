@@ -8,7 +8,7 @@ import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { cn } from '@/src/shared/lib/utils'
 import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
-import { TrackDropdown } from '@/src/features/TrackDropdown'
+import { TrackDropdownButton } from '@/src/features/TrackDropdownButton'
 
 interface TrackListItem {
   id: string
@@ -35,6 +35,15 @@ const COLUMN_TITLES: Record<Props['columnName'], string> = {
   artist: 'Исполнитель',
   listeners: 'Прослушивания',
   album: 'Альбом',
+}
+
+function TrackDropdown(props: {
+  track: TrackListItem,
+  tracks: TrackListItem[],
+  isPlaying: boolean,
+  likedTracks: Set<string> | undefined
+}) {
+  return null
 }
 
 export const TracksList = ({
@@ -189,7 +198,7 @@ export const TracksList = ({
               />
             )}
             <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
-            <TrackDropdown
+            <TrackDropdownButton
               track={track}
               tracks={tracks}
               isPlaying={playing}

@@ -1,21 +1,33 @@
 'use client'
 
 import { useState } from 'react'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/src/shared/ui/kit/dropdown-menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '@/src/shared/ui/kit/dropdown-menu'
 import { MoreHorizontal } from 'lucide-react'
 import { TrackMenuItems } from '@/src/features/TrackMenuItems'
 import { Track } from '@prisma/client'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
+import { cn } from '@/src/shared/lib/utils'
 
 interface Props {
   track: Track
-  tracks: Track[]
+  tracks?: Track[]
   isPlaying: boolean
   likedTracks?: Set<string>
+  mode?: 'transparent' | 'rounded'
 }
 
-export const TrackDropdown = ({ track, tracks, isPlaying, likedTracks }: Props) => {
+export const TrackDropdownButton = ({
+  track,
+  tracks,
+  isPlaying,
+  likedTracks,
+  mode = 'transparent',
+}: Props) => {
   const { playTrack } = usePlayerStore()
   const [isAddToPlaylistOpen, setIsAddToPlaylistOpen] = useState(false)
 
@@ -25,11 +37,16 @@ export const TrackDropdown = ({ track, tracks, isPlaying, likedTracks }: Props) 
         <DropdownMenuTrigger
           render={
             <button
-              className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100"
+              className={cn(
+                'flex items-center justify-center text-white/40 transition-colors hover:text-white',
+                mode === 'transparent'
+                  ? 'opacity-0 group-hover:opacity-100'
+                  : 'h-12 w-12 rounded-full border border-white/20 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
+              )}
               aria-label="Действия"
               onClick={(e) => e.stopPropagation()}
             >
-              <MoreHorizontal size={18} />
+              <MoreHorizontal size={mode === 'rounded' ? 20 : 18} />
             </button>
           }
         />
