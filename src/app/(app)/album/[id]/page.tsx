@@ -15,9 +15,8 @@ import { LikeAlbumButton } from '@/src/features/LikeAlbumButton'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { isAlbumLiked } from '@/src/services/liked/isAlbumLiked'
-import { getLikedTrackById } from '@/src/services/liked/getLikedTrackById'
-import { getLikedTracks } from '@/src/services/liked/getLikedTracks'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
+import { ShareButton } from '@/src/features/ShareButton'
 
 export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -103,9 +102,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
 
               <LikeAlbumButton albumId={album.id} isLiked={isLiked} />
 
-              <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
-                <Share2 size={18} />
-              </button>
+              <ShareButton albumId={album.id} />
 
               <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
                 <MoreHorizontal size={18} />

@@ -1,1 +1,0 @@
-export { ShareArtistButton } from './ShareArtistButton'
