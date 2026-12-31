@@ -1,0 +1,1 @@
+export { ArtistMenuItems } from './ArtistMenuItems'

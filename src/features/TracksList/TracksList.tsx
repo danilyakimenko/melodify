@@ -1,15 +1,14 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Heart, MoreHorizontal, Pause, Play } from 'lucide-react'
+import { Heart, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { cn } from '@/src/shared/lib/utils'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/src/shared/ui/kit/dropdown-menu'
-import { TrackMenuItems } from '@/src/features/TrackMenuItems'
 import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
+import { TrackDropdown } from '@/src/features/TrackDropdown'
 
 interface TrackListItem {
   id: string
@@ -190,28 +189,12 @@ export const TracksList = ({
               />
             )}
             <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <button
-                    className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100"
-                    aria-label="Действия"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <MoreHorizontal size={18} />
-                  </button>
-                }
-              />
-              <DropdownMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
-                <TrackMenuItems
-                  track={track}
-                  isPlaying={playing}
-                  onPlay={() => playTrack(track, tracks)}
-                  isLiked={likedTracks?.has(track.id)}
-                  onOpenAddToPlaylist={() => setAddToPlaylistTrackId(track.id)}
-                />
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <TrackDropdown
+              track={track}
+              tracks={tracks}
+              isPlaying={playing}
+              likedTracks={likedTracks}
+            />
           </div>
         </div>
       </TrackContextMenu>
