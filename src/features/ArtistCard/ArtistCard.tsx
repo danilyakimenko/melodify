@@ -30,7 +30,7 @@ export const ArtistCard = ({ artist, variant = 'row' }: Props) => {
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
             <div className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-fuchsia-500 text-white opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100">
-              <Play size={18} fill="currentColor" className="ml-0.5" />
+              <ArtistCardPlayButton artistId={artist.id} />
             </div>
           </div>
 

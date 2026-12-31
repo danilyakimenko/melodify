@@ -9,6 +9,7 @@ import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
 import { ShareTrackButton } from '@/src/features/ShareTrackButton'
+import { ShareButton } from '@/src/features/ShareButton'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -83,7 +84,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
               <div className="flex items-center gap-3">
                 <LikeTrackButton trackId={track.id} />
                 <AddTrackToPlaylistButton trackId={track.id} />
-                <ShareTrackButton trackId={track.id} />
+                <ShareButton trackId={track.id} />
               </div>
             </div>
 

@@ -7,6 +7,9 @@ import Link from 'next/link'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { TrackContextMenu } from '@/src/features/TrackContextMenu'
 import { cn } from '@/src/shared/lib/utils'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/src/shared/ui/kit/dropdown-menu'
+import { TrackMenuItems } from '@/src/features/TrackMenuItems'
+import { AddToPlaylistModal } from '@/src/features/AddToPlaylistModal'
 
 interface TrackListItem {
   id: string
@@ -44,6 +47,7 @@ export const TracksList = ({
 }: Props) => {
   const { playTrack, isPlaying, currentTrack } = usePlayerStore()
   const [isExpanded, setIsExpanded] = useState(false)
+  const [addToPlaylistTrackId, setAddToPlaylistTrackId] = useState<string | null>(null)
 
   const firstTracks = tracks.slice(0, initialCount)
   const restTracks = tracks.slice(initialCount)
@@ -109,7 +113,11 @@ export const TracksList = ({
       >
         <div
           className="group grid grid-cols-[auto_1fr_1fr_auto] items-center gap-4 rounded-xl px-4 py-2 transition-colors hover:bg-white/5"
-          onDoubleClick={() => playTrack(track, tracks)}
+          onDoubleClick={(e) => {
+            // Игнорируем двойной клик по кнопкам и ссылкам
+            if ((e.target as HTMLElement).closest('button, a, [role="menu"]')) return
+            playTrack(track, tracks)
+          }}
         >
           {/* Номер / Кнопка Play / Эквалайзер */}
           <div className="flex w-8 items-center justify-center">
@@ -182,9 +190,28 @@ export const TracksList = ({
               />
             )}
             <span className="text-sm tabular-nums text-white/40">{track.duration}</span>
-            <button className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100">
-              <MoreHorizontal size={18} />
-            </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    className="text-white/40 opacity-0 transition-opacity hover:text-white group-hover:opacity-100"
+                    aria-label="Действия"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <MoreHorizontal size={18} />
+                  </button>
+                }
+              />
+              <DropdownMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
+                <TrackMenuItems
+                  track={track}
+                  isPlaying={playing}
+                  onPlay={() => playTrack(track, tracks)}
+                  isLiked={likedTracks?.has(track.id)}
+                  onOpenAddToPlaylist={() => setAddToPlaylistTrackId(track.id)}
+                />
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </TrackContextMenu>
@@ -230,6 +257,12 @@ export const TracksList = ({
           </button>
         </div>
       )}
+
+      <AddToPlaylistModal
+        trackId={addToPlaylistTrackId ?? ''}
+        open={addToPlaylistTrackId !== null}
+        onOpenChange={(open) => !open && setAddToPlaylistTrackId(null)}
+      />
     </div>
   )
 }

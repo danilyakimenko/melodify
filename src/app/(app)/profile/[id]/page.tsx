@@ -127,7 +127,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Список треков (Любимые) */}
-        <TracksList tracks={likedTracks} columnName="album" initialCount={6} />
+        <TracksList tracks={likedTracks} columnName="album" initialCount={10} />
 
         {/* Любимые альбомы */}
         {likedAlbums.length > 0 && (
