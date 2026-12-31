@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Settings, Star, Hash, Heart, GalleryVerticalEnd, Disc3, MicVocal, ListMusic } from 'lucide-react'
+import { Settings, Star, Hash, Heart, GalleryVerticalEnd, Disc3, MicVocal, ListMusic, LucideIcon } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
 import { SignOutButton } from '@/src/features/SignOutButton'
@@ -28,6 +28,18 @@ export default async function ProfilePage() {
     getLikedArtists(userId),
     getPlaylistsByUserId(userId)
   ])
+
+  const STATISTICS_ITEMS: {
+    href: string
+    icon: LucideIcon
+    length: number
+    title: string
+  }[] = [
+    { href: `/profile/${userId}/tracks`, icon: Heart, length: likedTracks.length, title: 'Треков' },
+    { href: `/profile/${userId}/playlists`, icon: ListMusic, length: playlists.length, title: 'Плейлистов' },
+    { href: `/profile/${userId}/albums`, icon: GalleryVerticalEnd, length: likedAlbums.length, title: 'Альбомов' },
+    { href: `/profile/${userId}/artists`, icon: Star, length: likedArtists.length, title: 'Артистов' },
+  ]
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white pb-40">
@@ -94,33 +106,18 @@ export default async function ProfilePage() {
         </div>
 
         {/* Статистика */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Link
-            href={`/profile/${userId}/tracks`}
-            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
-          >
-            <Heart size={20} className="mb-2 text-violet-400" />
-            <span className="text-2xl font-bold">{likedTracks.length}</span>
-            <span className="text-xs text-white/50 group-hover:underline">Треков</span>
-          </Link>
-
-          <Link
-            href={`/profile/${userId}/albums`}
-            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
-          >
-            <GalleryVerticalEnd size={20} className="mb-2 text-violet-400" />
-            <span className="text-2xl font-bold">{likedAlbums.length}</span>
-            <span className="text-xs text-white/50 group-hover:underline">Альбомов</span>
-          </Link>
-
-          <Link
-            href={`/profile/${userId}/artists`}
-            className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
-          >
-            <Star size={20} className="mb-2 text-yellow-400" />
-            <span className="text-2xl font-bold">{likedArtists.length}</span>
-            <span className="text-xs text-white/50 group-hover:underline">Артистов</span>
-          </Link>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
+          {STATISTICS_ITEMS.map(({ href, icon: Icon, length, title}) => (
+            <Link
+              href={href}
+              className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-colors hover:bg-white/10"
+              key={href}
+            >
+              <Icon size={20} className="mb-2 text-violet-400" />
+              <span className="text-2xl font-bold">{length}</span>
+              <span className="text-xs text-white/50 group-hover:underline">{title}</span>
+            </Link>
+          ))}
         </div>
 
         {/* Заголовок списка */}
