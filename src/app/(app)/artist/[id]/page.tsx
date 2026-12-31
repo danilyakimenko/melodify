@@ -19,6 +19,7 @@ import { formatWebsite } from '@/src/shared/lib/formatWebsite'
 import { ArtistSocials } from '@/src/features/ArtistSocials'
 import { LikeArtistButton } from '@/src/features/LikeArtistButton'
 import { isArtistLiked } from '@/src/services/liked/isArtistLiked'
+import { ShareArtistButton } from '@/src/features/ShareArtistButton'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
@@ -117,9 +118,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
 
              <LikeArtistButton artistId={artist.id} isLiked={isLiked} />
 
-              <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
-                <Share2 size={18} />
-              </button>
+              <ShareArtistButton artistId={artist.id} />
 
               <button className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 transition-colors hover:bg-white/10 hover:text-white">
                 <MoreHorizontal size={18} />

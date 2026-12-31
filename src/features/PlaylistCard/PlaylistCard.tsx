@@ -1,9 +1,8 @@
-// PlaylistCard.tsx
 'use client'
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, Play } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { PlaylistTabItem } from '@/src/features/LibrarySidebar/ui/LibraryList/LibraryTabs'
 import { PlaylistCardPlayButton } from '@/src/features/PlaylistCardPlayButton'
 
