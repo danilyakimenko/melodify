@@ -52,6 +52,7 @@ model Track {
   createdAt      DateTime        @default(now())
   playlistTracks PlaylistTrack[]
   canvasUrl      String?
+  youtubeVideoId String?
 }
 
 model User {

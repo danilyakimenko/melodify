@@ -7,18 +7,19 @@ import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 import { LikeTrackButton } from '@/src/features/LikeTrackButton'
 import { SyncedLyricsPanel } from '@/src/features/SyncedLyricsPanel'
 import { TrackVisual } from '@/src/features/TrackVisual'
+import { ArtistClipPanel } from '@/src/features/ArtistClipPanel'
 
 export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
 
   return (
-    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-110 flex-col gap-4 overflow-hidden border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl xl:flex">
+    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-120 flex-col gap-4 overflow-y-auto border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] xl:flex overscroll-contain">
       {/* Хедер */}
-      <div className="flex items-center justify-between">
+      <div className="flex shrink-0 items-center justify-between">
         <span className="text-sm font-semibold text-white/80">Сейчас играет</span>
-          <button className="text-white/40 hover:text-white transition-colors" aria-label="Ещё">
-            <MoreHorizontal size={18} />
-          </button>
+        <button className="text-white/40 transition-colors hover:text-white" aria-label="Ещё">
+          <MoreHorizontal size={18} />
+        </button>
       </div>
 
       {!currentTrack ? (
@@ -35,12 +36,12 @@ export const NowPlayingSidebar = () => {
       ) : (
         <>
           {/* Обложка */}
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+          <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-2xl">
             <TrackVisual image={currentTrack.image} canvasUrl={currentTrack.canvasUrl} alt={currentTrack.title} />
           </div>
 
           {/* Название и артист */}
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex shrink-0 items-start justify-between gap-2">
             <div className="min-w-0">
               <h2 className="truncate text-2xl font-bold text-white hover:underline">
                 <Link href={`/track/${currentTrack.id}`}>
@@ -54,14 +55,26 @@ export const NowPlayingSidebar = () => {
                 {currentTrack.artist.name}
               </Link>
             </div>
-            <LikeTrackButton trackId={currentTrack.id}  />
+            <LikeTrackButton trackId={currentTrack.id} />
           </div>
 
-          {/* Lyrics */}
-           <SyncedLyricsPanel />
+          {/* Lyrics — фиксируем высоту, чтобы не сжималась */}
+          <div className="h-[320px] shrink-0">
+            <SyncedLyricsPanel />
+          </div>
+
+          {/* YouTube клип артиста — под текстом */}
+          {currentTrack.youtubeVideoId && (
+            <div className="shrink-0">
+              <ArtistClipPanel
+                videoId={currentTrack.youtubeVideoId}
+                paused={false}
+              />
+            </div>
+          )}
 
           {/* Об артисте */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="shrink-0 rounded-2xl border border-white/10 bg-white/5 p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">Об исполнителе</h3>
 
             {/* Аватар + имя-ссылка + жанры/страна */}

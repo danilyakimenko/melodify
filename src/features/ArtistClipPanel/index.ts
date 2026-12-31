@@ -1,0 +1,1 @@
+export { ArtistClipPanel } from './ArtistClipPanel'

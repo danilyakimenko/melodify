@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { SyncedLyrics } from '@3sv1n/react-lyrics'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
-import { BsMusicNote } from 'react-icons/bs'
 
 export const SyncedLyricsPanel = () => {
   const { currentTrack, currentTime } = usePlayerStore()
@@ -55,7 +54,7 @@ export const SyncedLyricsPanel = () => {
   const renderContent = () => {
     if (!currentTrack) {
       return (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+        <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
           <p className="text-sm font-medium text-white/70">Ничего не играет</p>
           <p className="mt-1 text-xs text-white/40">
             Выберите трек, чтобы увидеть текст
@@ -66,7 +65,7 @@ export const SyncedLyricsPanel = () => {
 
     if (loading) {
       return (
-        <div className="flex flex-1 items-center justify-center">
+        <div className="flex h-full items-center justify-center">
           <p className="text-sm text-white/40">Загрузка текста...</p>
         </div>
       )
@@ -74,7 +73,7 @@ export const SyncedLyricsPanel = () => {
 
     if (error || (!lrc && !plain)) {
       return (
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
+        <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
           <p className="text-sm font-medium text-white/70">
             Нет текста для этого трека
           </p>
@@ -87,7 +86,7 @@ export const SyncedLyricsPanel = () => {
         <SyncedLyrics
           lrc={lrc}
           currentTime={currentTime}
-          className="relative z-10 flex flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain"
+          className="relative z-10 flex h-full min-h-0 flex-col gap-6 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain"
           lineClassName="text-lg md:text-xl leading-relaxed transition-colors duration-300"
           activeLineClassName="text-white font-semibold"
           passedLineClassName="text-white/40"
@@ -101,7 +100,7 @@ export const SyncedLyricsPanel = () => {
     }
 
     return (
-      <div className="relative z-10 flex flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain">
+      <div className="relative z-10 flex h-full min-h-0 flex-col gap-4 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain">
         <p className="text-[11px] font-medium uppercase tracking-wider text-white/30">
           Без синхронизации
         </p>
@@ -118,7 +117,7 @@ export const SyncedLyricsPanel = () => {
   }
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
+    <div className="relative flex h-full min-h-[200px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl">
       <div className="relative z-10 flex shrink-0 items-center justify-between px-4 pt-4 pb-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
           Lyrics

@@ -76,7 +76,7 @@ export const TrackVisual = ({
             e.stopPropagation()
             setShowCanvas((prev) => !prev)
           }}
-          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/80 opacity-0 backdrop-blur-md transition-all hover:bg-black/70 hover:text-white group-hover:opacity-100"
+          className="absolute right-2 top-2 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/80 opacity-0 backdrop-blur-md transition-all hover:bg-black/70 hover:text-white group-hover:opacity-100"
           aria-label={showCanvas ? 'Показать обложку' : 'Показать видео'}
           title={showCanvas ? 'Показать обложку' : 'Показать видео'}
         >
