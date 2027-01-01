@@ -4,7 +4,7 @@ import {
   MoreHorizontal,
   TrendingUp,
   Users,
-  Globe,
+  Globe, Heart,
 } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import { getArtistById } from '@/src/services/artists/getArtistById'
@@ -19,32 +19,38 @@ import { ArtistSocials } from '@/src/features/ArtistSocials'
 import { LikeArtistButton } from '@/src/features/LikeArtistButton'
 import { isArtistLiked } from '@/src/services/liked/isArtistLiked'
 import { ShareButton } from '@/src/features/ShareButton'
+import { AlbumSwiper } from '@/src/features/AlbumSwiper'
+import { getAlbumsFromArtist } from '@/src/services/albums/getAlbumsFromArtist'
+import { TrackSwiper } from '@/src/features/TrackSwiper'
+import { pluralizeTracks } from '@/src/shared/lib/pluralize'
+import Link from 'next/link'
 
 const socialSchema = z.object({ name: z.string(), url: z.string() })
 const socialsSchema = z.array(socialSchema)
 
 export default async function ArtistPage({ params }: { params: Promise<{ id: string}>}) {
   const { id } = await params
+  const session =  await getServerSession(authOptions)
+  const userId = session?.user?.id
+  if (!userId) redirect('/login')
 
-  const [artist, tracks, session] = await Promise.all([
+  const [artist, tracks, likedTracks] = await Promise.all([
     getArtistById(id),
     getTracksByArtistId(id),
-    getServerSession(authOptions)
+    getLikedTracksIds(userId),
   ])
 
   if (!artist) notFound()
 
-
+  const albumsFromArtist = await getAlbumsFromArtist(artist?.id)
   const parsedSocials = socialsSchema.safeParse(artist.socials ?? [])
   const socials = parsedSocials.success ? parsedSocials.data : []
-
-  const userId = session?.user?.id
-  if (!userId) redirect('/login')
-  const likedTracks = await getLikedTracksIds(userId)
   const isLiked = userId ? await isArtistLiked(userId, artist.id) : false
+  const likedArtistTracks = tracks.filter((t) => likedTracks.has(t.id))
+  const likedCount = likedArtistTracks.length
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white pb-32">
 
       {/* 1. Динамический фон от аватара артиста */}
       <div className="fixed inset-0 z-0 pointer-events-none">
@@ -157,13 +163,63 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
           </div>
         </div>
 
-        {/* Популярные треки */}
-        <div className="mt-16">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold tracking-tight">Популярные треки</h2>
+        {/* Популярные треки + блок «Вам понравилось» */}
+        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_280px]">
+          <div>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold tracking-tight">Популярные треки</h2>
+            </div>
+            <TracksList tracks={tracks} likedTracks={likedTracks} columnName="listeners" />
           </div>
 
-          <TracksList tracks={tracks} likedTracks={likedTracks} columnName="album" />
+          {likedCount > 0 && (
+            <aside className="flex flex-col gap-4">
+              <h3 className="text-lg font-bold text-white">Вам понравилось</h3>
+
+              <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
+                <div className="relative h-16 w-16 shrink-0">
+                  <Link href={`${artist?.id}/liked`} title={artist?.name}>
+                  <div className="relative h-full w-full overflow-hidden rounded-full border border-white/10">
+                      <Image
+                        src={artist.image ?? '/images/Default_Avatar.png'}
+                        alt={artist.name}
+                        fill
+                        className="object-cover"
+                      />
+                  </div>
+
+                  {/* Сердечко в правом нижнем углу */}
+                  <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#1a1a1a] ring-2 ring-[#1a1a1a]">
+                    <Heart size={14} fill="currentColor" className="text-fuchsia-400" />
+                  </span>
+                  </Link>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">
+                    <Link
+                      className="hover:underline"
+                      href={`${artist?.id}/liked`}
+                      title={artist?.name}
+                    >
+                      {likedCount} {pluralizeTracks(likedCount)}
+                    </Link>
+                  </p>
+                  <p className="truncate text-xs text-white/50">от {artist.name}</p>
+                </div>
+              </div>
+            </aside>
+          )}
+        </div>
+
+        {/* Альбомы */}
+        <div className="mt-12">
+          <AlbumSwiper albums={albumsFromArtist} />
+        </div>
+
+        {/* Треки */}
+        <div className="mt-12">
+          <TrackSwiper title="Треки" tracks={tracks} />
         </div>
       </div>
     </div>
