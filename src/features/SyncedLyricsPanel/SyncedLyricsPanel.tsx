@@ -3,16 +3,29 @@
 import { useEffect, useState } from 'react'
 import { SyncedLyrics } from '@3sv1n/react-lyrics'
 import { usePlayerStore } from '@/src/services/player/usePlayerStore'
+import { PlayerTrack } from '@/src/services/player/types'
 
-export const SyncedLyricsPanel = () => {
+interface Props {
+  track?: PlayerTrack | null
+}
+
+export const SyncedLyricsPanel = ({ track: externalTrack }: Props) => {
   const { currentTrack, currentTime } = usePlayerStore()
   const [lrc, setLrc] = useState<string | null>(null)
   const [plain, setPlain] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const track = externalTrack ?? currentTrack
+  const isSameTrack = currentTrack?.id === track?.id
+
+  const lineClass = 'text-lg md:text-xl leading-relaxed transition-colors duration-300'
+  const activeClass = isSameTrack ? 'text-white font-semibold' : 'text-white/50'
+  const passedClass = isSameTrack ? 'text-white/40' : 'text-white/50'
+  const futureClass = isSameTrack ? 'text-white/50' : 'text-white/50'
+
   useEffect(() => {
-    if (!currentTrack) {
+    if (!track) {
       setLrc(null)
       setPlain(null)
       return
@@ -25,8 +38,8 @@ export const SyncedLyricsPanel = () => {
     setPlain(null)
 
     const params = new URLSearchParams({
-      artist: currentTrack.artist.name,
-      name: currentTrack.title,
+      artist: track.artist.name,
+      name: track.title,
     })
 
     fetch(`/api/lyrics?${params.toString()}`)
@@ -49,10 +62,10 @@ export const SyncedLyricsPanel = () => {
     return () => {
       cancelled = true
     }
-  }, [currentTrack?.id])
+  }, [track?.id])
 
   const renderContent = () => {
-    if (!currentTrack) {
+    if (!track) {
       return (
         <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
           <p className="text-sm font-medium text-white/70">Ничего не играет</p>
@@ -85,16 +98,20 @@ export const SyncedLyricsPanel = () => {
       return (
         <SyncedLyrics
           lrc={lrc}
-          currentTime={currentTime}
+          currentTime={isSameTrack ? currentTime : 0}
           className="relative z-10 flex h-full min-h-0 flex-col gap-6 overflow-y-auto px-4 pb-4 scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] overscroll-contain"
-          lineClassName="text-lg md:text-xl leading-relaxed transition-colors duration-300"
-          activeLineClassName="text-white font-semibold"
-          passedLineClassName="text-white/40"
-          futureLineClassName="text-white/50"
-          onSeek={(time) => {
-            const audio = usePlayerStore.getState().audio
-            if (audio) audio.currentTime = time
-          }}
+          lineClassName={lineClass}
+          activeLineClassName={activeClass}
+          passedLineClassName={passedClass}
+          futureLineClassName={futureClass}
+          onSeek={
+            isSameTrack
+              ? (time) => {
+                const audio = usePlayerStore.getState().audio
+                if (audio) audio.currentTime = time
+              }
+              : undefined
+          }
         />
       )
     }
@@ -123,7 +140,7 @@ export const SyncedLyricsPanel = () => {
           Lyrics
         </span>
         <span className="text-[11px] font-medium tabular-nums text-white/30">
-          {formatTime(currentTime)}
+          {formatTime(isSameTrack ? currentTime : 0)}
         </span>
       </div>
 

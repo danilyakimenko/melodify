@@ -11,6 +11,7 @@ import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButto
 import { ShareButton } from '@/src/features/ShareButton'
 import { TrackDropdownButton } from '@/src/features/TrackDropdownButton'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
+import { SyncedLyricsPanel } from '@/src/features/SyncedLyricsPanel'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -27,7 +28,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
   if (!track) notFound()
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white pb-32">
       {/* Динамический фон от обложки */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         {track.image && (
@@ -107,17 +108,9 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
         <div className="mt-12 w-full max-w-4xl">
           <div className="mb-6 flex items-center gap-2">
             <h2 className="text-2xl font-bold">Текст песни</h2>
-            <span className="rounded bg-white/10 px-2 py-0.5 text-xs text-white/50">В разработке</span>
           </div>
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
-            <p className="whitespace-pre-line text-lg leading-loose text-white/80">
-              Здесь скоро появится текст этой песни. <br />
-              Пока что вы можете наслаждаться прослушиванием и визуализацией.
-              <br />
-              <br />
-              Neon lights are fading, in the city of dreams...
-            </p>
+          <div className="h-[600px]">
+            <SyncedLyricsPanel track={track} />
           </div>
         </div>
       </div>
