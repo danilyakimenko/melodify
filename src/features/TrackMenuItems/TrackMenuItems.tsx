@@ -30,6 +30,16 @@ export const TrackMenuItems = ({
 
   const handleToggleLike = async () => {
     await toggleLikedTrack(track.id)
+
+    if (isLiked) {
+      toast.add({
+        title: `Трек ${track?.title} удален из любимых треков.`
+      })
+    } else {
+      toast.add({
+        title: `Трек ${track?.title} добавлен в любимые треки.`
+      })
+    }
   }
 
   const handleShareTrack = async () => {
