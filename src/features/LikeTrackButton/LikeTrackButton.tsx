@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { useLikedStore } from '@/src/services/liked/useLikedStore'
 import { toggleLikedTrack } from '@/src/services/liked/toggleLikedTrack'
+import { toast } from '@/src/shared/ui/kit/toast'
+import { getTrackById } from '@/src/services/tracks/getTrackById'
 
 interface Props {
   trackId: string
@@ -21,6 +23,18 @@ export const LikeTrackButton = ({ trackId }: Props) => {
     startTransition(async () => {
       try {
         await toggleLikedTrack(trackId)
+        const track = await getTrackById(trackId)
+
+        if (isLiked) {
+          toast.add({
+            title: `Трек ${track?.title} удален из любимых треков.`
+          })
+        } else {
+          toast.add({
+            title: `Трек ${track?.title} добавлен в любимые треки.`
+          })
+        }
+
         router.refresh()
       } catch (error) {
         console.error(error)

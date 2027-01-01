@@ -138,13 +138,13 @@ export default async function ProfilePage() {
                 <h2 className="text-2xl font-bold tracking-tight">Любимые плейлисты</h2>
               </div>
               <Link
-                href={`/profile/${userId}/albums`}
+                href={`/profile/${userId}/playlists`}
                 className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Показать все
               </Link>
             </div>
-            <PlaylistSwiper hideHeader playlists={playlists} />
+            <PlaylistSwiper playlists={playlists} hideHeader />
           </section>
         )}
 

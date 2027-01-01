@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Disc3, Heart } from 'lucide-react'
 import { getServerSession } from 'next-auth'
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { authOptions } from '@/src/shared/api/authOptions'
 
 import { getArtistById } from '@/src/services/artists/getArtistById'
@@ -28,6 +28,8 @@ export default async function ArtistLikedTracksPage({
     getLikedAlbumsFromArtist(userId, id),
     getArtistById(id),
   ])
+
+  if (!artist) notFound()
 
   const likedTracksIds = new Set(likedTracks.map((t) => t.id))
 
