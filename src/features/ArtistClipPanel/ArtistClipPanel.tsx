@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { Play, Film } from 'lucide-react'
+import { cn } from '@/src/shared/lib/utils'
 
 interface Props {
   videoId: string | null
@@ -10,9 +11,16 @@ interface Props {
   image?: string | null
   /** Можно привязать к isPlaying трека, но по умолчанию не влияет на старт */
   paused?: boolean
+  /** Классы высоты для контейнера плеера. По умолчанию h-72 sm:h-80 */
+  heightClass?: string
 }
 
-export const ArtistClipPanel = ({ videoId, image, paused = false }: Props) => {
+export const ArtistClipPanel = ({
+  videoId,
+  image,
+  paused = false,
+  heightClass = 'h-72 sm:h-80',
+}: Props) => {
   const playerRef = useRef<any>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [isReady, setIsReady] = useState(false)
@@ -87,9 +95,9 @@ export const ArtistClipPanel = ({ videoId, image, paused = false }: Props) => {
   const fallbackPoster = image ?? '/images/Default_Track.jpg'
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex h-full flex-col gap-2">
       {/* Заголовок */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex shrink-0 items-center justify-between px-1">
         <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/60">
           <Film size={14} className="text-fuchsia-400" />
           Клип
@@ -100,7 +108,12 @@ export const ArtistClipPanel = ({ videoId, image, paused = false }: Props) => {
       </div>
 
       {/* Плеер / превью */}
-      <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-xl sm:h-80">
+      <div
+        className={cn(
+          'relative w-full overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-xl',
+          heightClass
+        )}
+      >
         {/* Контейнер для iframe */}
         <div ref={containerRef} className="h-full w-full" />
 
