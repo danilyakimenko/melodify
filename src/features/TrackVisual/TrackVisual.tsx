@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { Film, Image as ImageIcon } from 'lucide-react'
 import { cn } from '@/src/shared/lib/utils'
+import { usePlayerStore } from '@/src/services/player/usePlayerStore'
 
 interface Props {
   image: string | null
@@ -22,6 +23,8 @@ export const TrackVisual = ({
   defaultShowCanvas = true,
   hideToggle = false,
 }: Props) => {
+  const { isPlaying } = usePlayerStore()
+
   const videoRef = useRef<HTMLVideoElement>(null)
   const [showCanvas, setShowCanvas] = useState(defaultShowCanvas)
 
@@ -35,12 +38,12 @@ export const TrackVisual = ({
     const video = videoRef.current
     if (!video) return
 
-    if (canvasUrl && showCanvas) {
+    if (canvasUrl && showCanvas && isPlaying) {
       video.play().catch(() => {})
     } else {
       video.pause()
     }
-  }, [canvasUrl, showCanvas])
+  }, [canvasUrl, showCanvas, isPlaying])
 
   const hasVideo = Boolean(canvasUrl)
   const isVideoActive = hasVideo && showCanvas

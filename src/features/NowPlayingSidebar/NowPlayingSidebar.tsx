@@ -13,7 +13,7 @@ export const NowPlayingSidebar = () => {
   const { currentTrack } = usePlayerStore()
 
   return (
-    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-120 flex-col gap-4 overflow-y-auto border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] xl:flex overscroll-contain">
+    <aside className="fixed right-0 top-14 bottom-0 z-40 hidden w-120 flex-col gap-8 overflow-y-auto border-l border-white/10 bg-black/40 p-6 backdrop-blur-xl scrollbar-thin [scrollbar-color:rgba(255,255,255,0.2)_transparent] xl:flex overscroll-contain">
       {/* Хедер */}
       <div className="flex shrink-0 items-center justify-between">
         <span className="text-sm font-semibold text-white/80">Сейчас играет</span>
