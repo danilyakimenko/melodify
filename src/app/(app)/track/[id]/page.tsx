@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Disc3, Mic2 } from 'lucide-react'
+import { Disc3, Globe, Mic2, TrendingUp, Users } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/src/shared/api/authOptions'
@@ -13,6 +13,7 @@ import { TrackDropdownButton } from '@/src/features/TrackDropdownButton'
 import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 import { SyncedLyricsPanel } from '@/src/features/SyncedLyricsPanel'
 import { ArtistClipPanel } from '@/src/features/ArtistClipPanel'
+import { AboutArtistPanel } from '@/src/features/AboutArtistPanel'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -126,7 +127,11 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
               />
             </div>
           )}
-        </div>
+
+
+        {/* Об артисте */}
+          <AboutArtistPanel track={track} />
+      </div>
       </div>
     </div>
   )

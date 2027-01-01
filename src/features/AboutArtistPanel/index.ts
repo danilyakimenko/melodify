@@ -1,0 +1,1 @@
+export { AboutArtistPanel } from './AboutArtistPanel'
