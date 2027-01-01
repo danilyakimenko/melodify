@@ -10,7 +10,7 @@ export const getUserPlaylistsForSelect = async () => {
   if (!userId) return []
   return prisma.playlist.findMany({
     where: { userId },
-    select: { id: true, title: true },
+    select: { id: true, title: true, coverImage: true },
     orderBy: { updatedAt: 'desc' },
   })
 }

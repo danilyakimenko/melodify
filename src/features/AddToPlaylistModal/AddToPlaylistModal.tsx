@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { ListMusic } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -15,6 +14,7 @@ import { addTrackToPlaylist } from '@/src/services/playlists/addTrackToPlaylist'
 import { toast } from '@/src/shared/ui/kit/toast'
 import { getTrackById } from '@/src/services/tracks/getTrackById'
 import { getPlaylistById } from '@/src/services/playlists/getPlaylistById'
+import Image from 'next/image'
 
 interface Props {
   trackId: string
@@ -24,7 +24,7 @@ interface Props {
 
 export const AddToPlaylistModal = ({ trackId, open, onOpenChange }: Props) => {
   const router = useRouter()
-  const [playlists, setPlaylists] = useState<{ id: string; title: string }[] | null>(null)
+  const [playlists, setPlaylists] = useState<{ id: string; title: string; coverImage: string | null; }[] | null>(null)
   const [isPending, startTransition] = useTransition()
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export const AddToPlaylistModal = ({ trackId, open, onOpenChange }: Props) => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="mt-4">
+        <div className="mt-2">
           {playlists === null ? (
             <p className="text-sm text-white/50">Загрузка...</p>
           ) : playlists.length === 0 ? (
@@ -86,7 +86,13 @@ export const AddToPlaylistModal = ({ trackId, open, onOpenChange }: Props) => {
                   onClick={() => handleAdd(p.id)}
                   className="flex items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-white transition-colors hover:bg-white/10 disabled:opacity-50"
                 >
-                  <ListMusic size={18} className="text-white/50" />
+                  <Image
+                    className="rounded-md object-cover"
+                    src={p.coverImage ?? `/images/Default_Track.jpg`}
+                    width={48}
+                    height={48}
+                    alt={p.title}
+                  />
                   <span className="truncate">{p.title}</span>
                 </button>
               ))}
