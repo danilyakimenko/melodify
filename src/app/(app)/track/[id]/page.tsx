@@ -10,19 +10,21 @@ import { TrackPagePlayButton } from '@/src/features/TrackPagePlayButton'
 import { AddTrackToPlaylistButton } from '@/src/features/AddTrackToPlaylistButton'
 import { ShareButton } from '@/src/features/ShareButton'
 import { TrackDropdownButton } from '@/src/features/TrackDropdownButton'
+import { getLikedTracksIds } from '@/src/services/liked/getLikedTracksIds'
 
 export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
-  const [track, session] = await Promise.all([
+  const session = await getServerSession(authOptions)
+  const userId = session?.user?.id
+  if (!userId) redirect('/login')
+
+  const [track, likedTracksIds] = await Promise.all([
     getTrackById(id),
-    getServerSession(authOptions),
+    getLikedTracksIds(userId)
   ])
 
   if (!track) notFound()
-
-  const userId = session?.user?.id
-  if (!userId) redirect('/login')
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] text-white">
@@ -85,7 +87,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
                 <LikeTrackButton trackId={track.id} />
                 <AddTrackToPlaylistButton trackId={track.id} />
                 <ShareButton trackId={track.id} />
-                <TrackDropdownButton track={track} isPlaying={false} mode="rounded" />
+                <TrackDropdownButton track={track} mode="rounded" likedTracksIds={likedTracksIds} />
               </div>
             </div>
 

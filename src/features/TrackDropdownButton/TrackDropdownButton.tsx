@@ -16,20 +16,20 @@ import { cn } from '@/src/shared/lib/utils'
 interface Props {
   track: Track
   tracks?: Track[]
-  isPlaying: boolean
-  likedTracks?: Set<string>
+  likedTracksIds?: Set<string>
   mode?: 'transparent' | 'rounded'
 }
 
 export const TrackDropdownButton = ({
   track,
   tracks,
-  isPlaying,
-  likedTracks,
+  likedTracksIds,
   mode = 'transparent',
 }: Props) => {
-  const { playTrack } = usePlayerStore()
+  const { playTrack, isPlaying, currentTrack } = usePlayerStore()
   const [isAddToPlaylistOpen, setIsAddToPlaylistOpen] = useState(false)
+
+  const playing = isPlaying && currentTrack?.id === track.id
 
   return (
     <>
@@ -53,9 +53,9 @@ export const TrackDropdownButton = ({
         <DropdownMenuContent className="w-56 rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-xl">
           <TrackMenuItems
             track={track}
-            isPlaying={isPlaying}
+            isPlaying={playing}
             onPlay={() => playTrack(track, tracks)}
-            isLiked={likedTracks?.has(track.id)}
+            isLiked={likedTracksIds?.has(track.id)}
             onOpenAddToPlaylist={() => setIsAddToPlaylistOpen(true)}
           />
         </DropdownMenuContent>
